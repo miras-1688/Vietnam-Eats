@@ -455,7 +455,7 @@ window.APP = (function () {
         if (!j || !j.photos) return out;
         Object.keys(j.photos).forEach(function (id) {
           out[id] = (j.photos[id] || []).map(function (u) {
-            var name = u.split("/").pop();
+            var name = u.split("?")[0].split("/").pop();
             try { name = decodeURIComponent(name); } catch (e) {}
             return {
               url: u, thumb: u.replace("/images/", "/images/thumbs/"),

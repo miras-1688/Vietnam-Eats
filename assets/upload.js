@@ -32,7 +32,7 @@
   }
 
   function fileName(url) {
-    return decodeURIComponent(url.split("/").pop());
+    return decodeURIComponent(url.split("?")[0].split("/").pop());
   }
 
   /* ── 列表 ── */
