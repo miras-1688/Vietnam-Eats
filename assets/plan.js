@@ -11,6 +11,7 @@
   var view = "all";
   var query = "";
   var openId = null;
+  var shownPhoto = null;
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -404,6 +405,25 @@
     thumbs.id = "dThumbs";
     body.appendChild(thumbs);
 
+    var coverBtn = el("button", "btn hidden", "设为封面");
+    coverBtn.type = "button";
+    coverBtn.id = "dCover";
+    coverBtn.style.cssText = "align-self:flex-start;padding:.35rem .8rem;font-size:.75rem";
+    coverBtn.addEventListener("click", function () {
+      if (!openId || !shownPhoto) return;
+      var id = openId;
+      APP.coverByUrl(id, shownPhoto).then(function (ok) {
+        if (!ok) throw new Error("cover");
+        return APP.loadPhotos();
+      }).then(function () {
+        paintPhoto(id);
+        paintDrawerPhoto();
+        renderAlbum();
+        APP.toast("封面换了");
+      }).catch(function () { APP.toast("换不了，再试一次"); });
+    });
+    body.appendChild(coverBtn);
+
     var title = el("h2", null, it.vn);
     title.id = "drawerTitle";
     body.appendChild(title);
@@ -507,6 +527,7 @@
     if (!box) return;
     var it = APP.byId(openId);
     var list = (APP.photos[openId] || []);
+    shownPhoto = list.length ? list[0] : null;
     box.textContent = "";
     if (list.length) {
       var im = el("img");
@@ -517,6 +538,13 @@
     } else {
       box.appendChild(document.createTextNode("点这里选照片，或把图片拖进来"));
       document.getElementById("dDel").classList.add("hidden");
+    }
+
+    var cov = document.getElementById("dCover");
+    if (cov) {
+      cov.classList.toggle("hidden", list.length < 2);
+      cov.disabled = !list.length || shownPhoto === list[0];
+      cov.textContent = shownPhoto === list[0] ? "当前封面" : "设为封面";
     }
 
     var thumbs = document.getElementById("dThumbs");
@@ -536,6 +564,11 @@
       b.addEventListener("click", function () {
         var main = box.querySelector("img");
         if (main) main.src = u;
+        shownPhoto = u;
+        if (cov) {
+          cov.disabled = (u === list[0]);
+          cov.textContent = (u === list[0]) ? "当前封面" : "设为封面";
+        }
         Array.prototype.forEach.call(thumbs.children, function (x) {
           x.setAttribute("aria-pressed", x === b ? "true" : "false");
         });
