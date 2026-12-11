@@ -9,7 +9,7 @@
 Trang tĩnh thuần HTML/CSS/JS, không framework, không bước build, không backend.
 Mở trên điện thoại, thêm vào màn hình chính là dùng được như một ứng dụng.
 
-[**Mở bản online**](https://miras-1688.github.io/Vietnam-Eats/) · [Ảnh chụp](#ảnh-chụp) · [Cách dùng](#cách-dùng) · [Tự triển khai](#tự-triển-khai)
+[**Mở bản online**](https://miras-1688.github.io/Vietnam-Eats/) · [Giao diện](#giao-diện) · [Cách dùng](#cách-dùng) · [Tự triển khai](#tự-triển-khai)
 
 [简体中文](README.md) · [English](README.md#english) · **Tiếng Việt**
 
@@ -26,7 +26,7 @@ Mở trên điện thoại, thêm vào màn hình chính là dùng được như
 
 ---
 
-## Ảnh chụp
+## Giao diện
 
 ![trang chủ](docs/home.png)
 
@@ -45,15 +45,13 @@ Mở trên điện thoại, thêm vào màn hình chính là dùng được như
 - **Nhật ký ảnh**: ảnh được xử lý tự động, món có ảnh tự động tính là đã ăn
 - **Tiến độ**: vòng tròn + thanh tiến trình + thanh theo nhóm, cả ba chạy cùng nhau
 
-## Đã ăn
+## Món đã ăn
 
-Vài món trong danh sách đã ăn. Mở trang để xem cách ăn, giá và ăn ở đâu.
+Vài món đã ăn, đây là thẻ thật trong ứng dụng: ảnh, tên, giá, cách ăn.
 
-| <img src="docs/dish-pho-bo.jpg" width="230"> | <img src="docs/dish-bun-cha.jpg" width="230"> | <img src="docs/dish-bun-bo-hue.jpg" width="230"> |
+| <img src="docs/card-pho-bo.jpg" width="248"> | <img src="docs/card-bun-cha.jpg" width="248"> | <img src="docs/card-bun-bo-hue.jpg" width="248"> |
 |:--:|:--:|:--:|
-| **Phở bò**<br><sub>Hà Nội · 50–70k</sub> | **Bún chả**<br><sub>Hà Nội · 50–70k</sub> | **Bún bò Huế**<br><sub>Huế · 50–80k</sub> |
-| <img src="docs/dish-pho-ga.jpg" width="230"> | <img src="docs/dish-mien-ga.jpg" width="230"> | <img src="docs/dish-com-tam.jpg" width="230"> |
-| **Phở gà**<br><sub>toàn quốc · 45–60k</sub> | **Miến gà**<br><sub>toàn quốc · 45–65k</sub> | **Cơm tấm**<br><sub>Sài Gòn · 50–80k</sub> |
+| <img src="docs/card-pho-ga.jpg" width="248"> | <img src="docs/card-mien-ga.jpg" width="248"> | <img src="docs/card-com-tam.jpg" width="248"> |
 
 ## Cách dùng
 

@@ -9,7 +9,7 @@
 纯静态页面，无框架、无构建、无后端数据库。
 手机加到主屏幕就能用，数据存在你自己的云端空间。
 
-[在线打开](https://miras-1688.github.io/Vietnam-Eats/) · [截图](#截图) · [怎么用](#怎么用) · [自己部署](#部署自己的) · [改内容](#改内容)
+[在线打开](https://miras-1688.github.io/Vietnam-Eats/) · [页面展示](#页面展示) · [怎么用](#怎么用) · [自己部署](#部署自己的) · [改内容](#改内容)
 
 简体中文 · [English](#english) · [Tiếng Việt](README.vi.md)
 
@@ -34,7 +34,7 @@
 
 ---
 
-## 截图
+## 页面展示
 
 ![首页](docs/home.png)
 
@@ -43,15 +43,13 @@
 | ![食单页](docs/list.png) | ![手机传图页](docs/upload.png) |
 | 115 道菜，卡片 / 街区两种视图，点开看细节、打卡、记笔记 | 选一道菜 → 拍照 → 自动摆正、加白边、压到 1600×1200 |
 
-## 吃过的一些
+## 美食展示
 
-清单里已经吃过的几样。点开站点能看到每一道的做法、价位和在哪吃。
+清单里已经吃过的几样，每张是 App 里的真实卡片：图、名字、价位、怎么吃。
 
-| <img src="docs/dish-pho-bo.jpg" width="230"> | <img src="docs/dish-bun-cha.jpg" width="230"> | <img src="docs/dish-bun-bo-hue.jpg" width="230"> |
+| <img src="docs/card-pho-bo.jpg" width="248"> | <img src="docs/card-bun-cha.jpg" width="248"> | <img src="docs/card-bun-bo-hue.jpg" width="248"> |
 |:--:|:--:|:--:|
-| **Phở bò** 牛肉河粉<br><sub>河内 · 50–70k</sub> | **Bún chả** 烤肉米线<br><sub>河内 · 50–70k</sub> | **Bún bò Huế** 顺化牛肉粉<br><sub>顺化 · 50–80k</sub> |
-| <img src="docs/dish-pho-ga.jpg" width="230"> | <img src="docs/dish-mien-ga.jpg" width="230"> | <img src="docs/dish-com-tam.jpg" width="230"> |
-| **Phở gà** 鸡肉河粉<br><sub>全城 · 45–60k</sub> | **Miến gà** 鸡丝粉丝<br><sub>全城 · 45–65k</sub> | **Cơm tấm** 碎米饭<br><sub>西贡 · 50–80k</sub> |
+| <img src="docs/card-pho-ga.jpg" width="248"> | <img src="docs/card-mien-ga.jpg" width="248"> | <img src="docs/card-com-tam.jpg" width="248"> |
 
 ## 里面有什么
 
