@@ -25,6 +25,7 @@
 
 ![license](https://img.shields.io/badge/license-MIT-3DA639?style=flat-square)
 ![page](https://img.shields.io/badge/GitHub%20Pages-在线-2B2B2B?style=flat-square)
+![code](https://img.shields.io/badge/code-DeepSeek-4D6BFE?style=flat-square)
 
 </div>
 
@@ -141,6 +142,11 @@ A hand-written checklist of **115 Vietnamese dishes** — north, central and sou
 **Live:** https://miras-1688.github.io/Vietnam-Eats/
 
 Open it, add to home screen, set a password to sync across devices. Each visitor gets their own space; photos are stored per-user in Cloudflare KV and never in this repo.
+
+## 贡献者
+
+- **[@miras-1688](https://github.com/miras-1688)** — 清单内容、需求、测试
+- **DeepSeek** — 代码实现
 
 ## License
 

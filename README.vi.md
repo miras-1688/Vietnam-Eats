@@ -101,6 +101,11 @@ Toàn bộ món nằm trong `assets/data.js`:
 
 Repo **không chứa ảnh** — danh sách là của chung, ảnh thì mỗi người tự chụp.
 
+## Người đóng góp
+
+- **[@miras-1688](https://github.com/miras-1688)** — nội dung, ý tưởng, kiểm thử
+- **DeepSeek** — viết mã
+
 ## Giấy phép
 
 MIT.
