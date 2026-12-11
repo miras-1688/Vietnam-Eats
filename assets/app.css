@@ -894,6 +894,9 @@ footer a:hover{color:var(--fg)}
 }
 :root[data-theme="light"] .card{box-shadow:inset 0 1px 0 rgba(255,255,255,.9), var(--shadow)}
 
+/* 顶部已有总数，这行冗余 */
+#shown{display:none}
+
 @media (prefers-reduced-motion: reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
