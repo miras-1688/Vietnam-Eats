@@ -771,6 +771,8 @@ window.APP = (function () {
   function mountAuth() {
     var bar = document.querySelector(".topbar");
     if (!bar) return;
+    /* 传图页有自己的云同步面板，别叠两条 */
+    if (document.getElementById("cloudBox")) return;
 
     var strip = document.createElement("div");
     strip.className = "authbar" + (uid ? " on" : "");
