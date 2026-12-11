@@ -75,6 +75,8 @@ window.APP = (function () {
     filter: "all",
     region: "all",
     mode: "grid",
+    when: "all",
+    rank: {},
     sort: "default",
     target: "2026-12-15"
   };
@@ -96,6 +98,8 @@ window.APP = (function () {
       if (typeof o.filter === "string") state.filter = o.filter;
       if (typeof o.region === "string") state.region = o.region;
       if (typeof o.mode === "string") state.mode = o.mode;
+      if (typeof o.when === "string") state.when = o.when;
+      if (o.rank && typeof o.rank === "object") state.rank = o.rank;
       if (typeof o.sort === "string") state.sort = o.sort;
       if (typeof o.target === "string" && /^\d{4}-\d{2}-\d{2}$/.test(o.target)) state.target = o.target;
     }

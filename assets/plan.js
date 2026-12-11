@@ -208,6 +208,10 @@
   function matches(it) {
     if (state.filter !== "all" && (it.cat || "mine") !== state.filter) return false;
     if (state.region && state.region !== "all" && (it.region || "all") !== state.region) return false;
+    if (state.when && state.when !== "all") {
+      var w = whenOf(it);
+      if (w !== "any" && w !== state.when) return false;
+    }
     if (view === "left" && APP.isEaten(it.id)) return false;
     if (view === "done" && !APP.isEaten(it.id)) return false;
     if (query) {
@@ -312,11 +316,78 @@
     });
   }
 
+  /* ── 时段：按菜品类型推断，不用给 115 条都加字段 ── */
+  function whenOf(it) {
+    var id = it.id || "";
+    if (/^(oc-|thit-xien|bia-hoi|trung-vit|banh-trang-tron|night-market|student-night|lau-)/.test(id)) return "night";
+    if (/^(com-tam|com-ga|com-nieu|com-nha|com-lam|bun-cha|bun-rieu|bun-bo-hue|bun-nam-bo|bun-dau|hu-tieu|mi-quang|cao-lau|banh-xeo|banh-khot|bun-mam|bun-thit)/.test(id)) return "noon";
+    if (/^(pho-|banh-mi|banh-cuon|banh-uot|xoi-|banh-gio|banh-duc|mien-ga|mien-luon|chao)/.test(id)) return "morning";
+    return "any";
+  }
+
+  /* ── 两两对比：攒出自己的榜 ── */
+  function pickOpponent(id) {
+    var eaten = APP.allItems().filter(function (it) {
+      return it.id !== id && APP.isEaten(it.id);
+    });
+    if (!eaten.length) return null;
+    var manual = Object.keys(state.eaten).filter(function (k) { return k !== id; });
+    if (manual.length) {
+      manual.sort(function (a, b) { return state.eaten[b] - state.eaten[a]; });
+      var it = APP.byId(manual[0]);
+      if (it && it.id !== id) return it;
+    }
+    return eaten[Math.floor(Math.random() * eaten.length)];
+  }
+
+  function maybeCompare(id) {
+    var op = pickOpponent(id);
+    if (!op) return;
+    var a = APP.byId(id);
+    if (!a) return;
+
+    var wrap = document.createElement("div");
+    wrap.className = "authwrap";
+
+    function row(it) {
+      return '<button class="pick" data-w="' + it.id + '"><b>' + it.vn + "</b><span>" + it.zh + "</span></button>";
+    }
+    wrap.innerHTML =
+      '<div class="authbox">' +
+      "<h2>哪个更想再吃一次？</h2>" +
+      "<p>刚吃的和最近吃过的比一下。攒够十几次，你的私人榜就出来了。</p>" +
+      row(a) + row(op) +
+      '<button class="skip">跳过</button>' +
+      "</div>";
+    document.body.appendChild(wrap);
+    wrap.classList.add("open");
+
+    function close() { wrap.remove(); }
+
+    wrap.addEventListener("click", function (e) {
+      if (e.target === wrap || e.target.classList.contains("skip")) { close(); return; }
+      var b = e.target.closest(".pick");
+      if (!b) return;
+      var win = b.dataset.w;
+      var lose = win === id ? op.id : id;
+      var r = state.rank || (state.rank = {});
+      r[win] = (r[win] || 0) + 2;
+      r[lose] = (r[lose] || 0) - 1;
+      APP.saveNow();
+      if (navigator.vibrate) { try { navigator.vibrate(10); } catch (err) {} }
+      close();
+      APP.toast("记下了 · 切到「我的榜」看排名");
+    });
+  }
+
   function applyFilter() {
     var shown = 0, total = 0;
     var list = APP.allItems().slice();
     if (state.sort === "rating") {
       list.sort(function (a, b) { return (b.rating || 0) - (a.rating || 0); });
+    } else if (state.sort === "rank") {
+      var rk = state.rank || {};
+      list.sort(function (a, b) { return (rk[b.id] || 0) - (rk[a.id] || 0); });
     } else {
       // 原序：先 ITEMS 后自定义，保持稳定
       var order = {};
@@ -441,6 +512,7 @@
     var was = APP.isEaten(id);
     APP.setEaten(id, !was);
     if (navigator.vibrate) { try { navigator.vibrate(was ? 6 : 14); } catch (e) {} }
+    if (!was) setTimeout(function () { maybeCompare(id); }, 420);
     APP.toast(was ? "取消打卡：" + it.zh : "打卡：" + it.zh + (fromCard ? " · 吃掉一样" : ""));
     APP.saveNow();
     paintCardState(id);
@@ -864,6 +936,16 @@
       });
       applyFilter();
     });
+    document.getElementById("whenSeg").addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      state.when = b.dataset.w;
+      APP.save();
+      Array.prototype.forEach.call(this.children, function (x) {
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      applyFilter();
+    });
 
     var q = document.getElementById("q");
     var t = null;
@@ -972,6 +1054,9 @@
   });
   Array.prototype.forEach.call(document.getElementById("modeSeg").children, function (x) {
     x.setAttribute("aria-pressed", x.dataset.m === (state.mode || "grid") ? "true" : "false");
+  });
+  Array.prototype.forEach.call(document.getElementById("whenSeg").children, function (x) {
+    x.setAttribute("aria-pressed", x.dataset.w === (state.when || "all") ? "true" : "false");
   });
   /* 锚点滚到区块 */
   if (location.hash) {

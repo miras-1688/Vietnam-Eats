@@ -196,6 +196,18 @@ img{display:block;max-width:100%}
   float:right;color:var(--fg-3);font-size:1.2rem;line-height:1;
   width:28px;height:28px;margin:-.3rem -.3rem 0 0;
 }
+.authbox .pick{
+  display:block;width:100%;text-align:left;margin-bottom:.5rem;
+  padding:.7rem .8rem;border-radius:10px;
+  border:1px solid var(--line);background:var(--panel);color:var(--fg);
+  font-size:.9rem;line-height:1.35;transition:.18s;
+}
+.authbox .pick:hover{border-color:var(--green);background:var(--panel-2)}
+.authbox .pick b{display:block;font-family:var(--f-vn);font-size:1rem;font-weight:500}
+.authbox .pick span{font-size:.74rem;color:var(--fg-3)}
+.authbox .skip{
+  width:100%;padding:.5rem;font-size:.8rem;color:var(--fg-3);background:transparent;
+}
 
 /* ── 版式 ── */
 .layout{
