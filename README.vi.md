@@ -21,10 +21,8 @@ Mở trên điện thoại, thêm vào màn hình chính là dùng được như
 
 </div>
 
-> [!WARNING]
-> **Quên mật khẩu là mất dữ liệu.**
-> Ảnh và các món đã đánh dấu được lưu trong một không gian riêng, tạo ra từ mật khẩu của bạn.
-> Mật khẩu không được gửi lên máy chủ và không có cách khôi phục. Dùng cùng một mật khẩu trên máy khác là cách duy nhất để lấy lại.
+> [!NOTE]
+> Mở là dùng được, không cần đăng ký, không cần cài. Muốn đồng bộ lên cloud thì đặt một mật khẩu; không đặt cũng được, dữ liệu chỉ nằm trên thiết bị này.
 
 ---
 
@@ -55,6 +53,8 @@ Mở [bản online](https://miras-1688.github.io/Vietnam-Eats/), trong Safari/Ch
 2. **Trang danh sách** — chạm vào món, xem cách ăn, bấm "đánh dấu"
 3. **Trang tải ảnh** — chạm món → `＋` → chụp ảnh
 4. Không có mạng vẫn chụp được: ảnh lưu tạm trên máy và **tự tải lên khi có mạng**
+
+> Mật khẩu không được gửi lên máy chủ, chỉ dùng để tạo một mã không gian riêng — nên **quên là mất**, không có cách khôi phục.
 
 ## Tự triển khai
 
