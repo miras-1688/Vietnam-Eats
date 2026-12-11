@@ -711,6 +711,12 @@ img{display:block;max-width:100%}
   a,button{-webkit-tap-highlight-color:transparent}
   .card:active{transform:scale(.992)}
   .row:active{transform:scale(.995)}
+
+  /* 筛选压成一行，横向滑 */
+  .tools-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:.4rem}
+  .tools-row::-webkit-scrollbar{display:none}
+  .tools-row > *{flex:0 0 auto}
+  #shown{display:none}
 }
 
 footer{
