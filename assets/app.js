@@ -27,7 +27,8 @@ window.APP = (function () {
       }
     } catch (e) {}
   })();
-  function api(path) { return apiBase + path; }
+  /* 登录了走云端 Worker，没登录就走本机相对路径（node server 或 404 降级） */
+  function api(path) { return uid ? apiBase + path : path; }
   function apiHeaders(extra) {
     var h = extra || {};
     if (uid) h["X-User"] = uid;
@@ -446,7 +447,6 @@ window.APP = (function () {
   }
 
   function loadServer() {
-    if (!hasCloud()) { serverOk = false; return Promise.resolve({}); }
     return fetch(api("/api/photos"), { cache: "no-store", headers: apiHeaders() })
       .then(function (r) {
         serverOk = r.ok;
