@@ -11,7 +11,7 @@
 
 [在线打开](https://miras-1688.github.io/Vietnam-Eats/) · [截图](#截图) · [怎么用](#怎么用) · [自己部署](#部署自己的) · [改内容](#改内容)
 
-简体中文 · [English](#english)
+简体中文 · [English](#english) · [Tiếng Việt](README.vi.md)
 
 ![菜品](https://img.shields.io/badge/菜品-115-D9A94A?style=flat-square)
 ![覆盖](https://img.shields.io/badge/覆盖-北部·中部·南部-D9A94A?style=flat-square)
