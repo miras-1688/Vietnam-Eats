@@ -233,7 +233,6 @@ window.APP = (function () {
     var ctx = cv.getContext("2d");
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var stars = [], w = 0, h = 0;
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function isDark() { return document.documentElement.getAttribute("data-theme") !== "light"; }
 
@@ -256,7 +255,7 @@ window.APP = (function () {
       cv.width = Math.round(w * dpr);
       cv.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var n = Math.round(Math.min(110, (w * h) / 16000));
+      var n = Math.round(Math.min(70, (w * h) / 26000));
       stars = [];
       for (var i = 0; i < n; i++) {
         stars.push({
@@ -268,17 +267,6 @@ window.APP = (function () {
       }
       draw();
     }
-
-    var ticking = false;
-    window.addEventListener("scroll", function () {
-      if (reduce || ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () {
-        var y = window.scrollY || 0;
-        cv.style.transform = "translate3d(0," + (-y * 0.1).toFixed(1) + "px,0)";
-        ticking = false;
-      });
-    }, { passive: true });
 
     var rt = null;
     window.addEventListener("resize", function () {

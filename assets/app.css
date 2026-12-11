@@ -439,6 +439,9 @@ img{display:block;max-width:100%}
   background:var(--card-bg);overflow:hidden;
   transition:border-color .22s,background .22s,transform .22s,box-shadow .22s;
   animation:cardIn .45s both;
+  /* 屏幕外的卡片不参与布局与绘制，长列表滚动才顺 */
+  content-visibility:auto;
+  contain-intrinsic-size:auto 340px;
 }
 @keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .card:hover{border-color:var(--line-2);background:var(--card-hover);transform:translateY(-2px)}
