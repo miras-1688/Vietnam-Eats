@@ -43,16 +43,15 @@
 | ![食单页](docs/list.png) | ![手机传图页](docs/upload.png) |
 | 115 道菜，卡片 / 街区两种视图，点开看细节、打卡、记笔记 | 选一道菜 → 拍照 → 自动摆正、加白边、压到 1600×1200 |
 
-### 吃过的一些
+## 吃过的一些
 
-| 菜 | 在哪 · 价 | 一句话 |
-|---|---|---|
-| **Phở bò** 牛肉河粉 | 河内 · 50–70k | 早饭吃，汤要滚烫；想要油条就喊 `quẩy` |
-| **Bún chả** 烤肉米线 | 河内 · 50–70k | 中午吃，炭火烤肉泡在青木瓜蘸汁里 |
-| **Bánh cuốn** 蒸粉卷 | 河内 · 30–45k | 现蒸的米皮卷肉末木耳，出锅撒炸葱 |
-| **Cơm gà xối mỡ** 油淋鸡饭 | 西贡 · 60–90k | 白切鸡浇滚油烫脆皮，配鸡油饭和酸菜 |
-| **Gỏi cuốn** 蒸春卷 | 全城 · 10–20k/条 | 米纸卷虾和香草，蘸花生酱，清淡 |
-| **Gia** 米其林一星套餐 | 文庙 · 3.5M/人 | 12 道品鉴菜单，每三个月换一次 |
+清单里已经吃过的几样。点开站点能看到每一道的做法、价位和在哪吃。
+
+| <img src="docs/dish-pho-bo.jpg" width="230"> | <img src="docs/dish-bun-cha.jpg" width="230"> | <img src="docs/dish-bun-bo-hue.jpg" width="230"> |
+|:--:|:--:|:--:|
+| **Phở bò** 牛肉河粉<br><sub>河内 · 50–70k</sub> | **Bún chả** 烤肉米线<br><sub>河内 · 50–70k</sub> | **Bún bò Huế** 顺化牛肉粉<br><sub>顺化 · 50–80k</sub> |
+| <img src="docs/dish-pho-ga.jpg" width="230"> | <img src="docs/dish-mien-ga.jpg" width="230"> | <img src="docs/dish-com-tam.jpg" width="230"> |
+| **Phở gà** 鸡肉河粉<br><sub>全城 · 45–60k</sub> | **Miến gà** 鸡丝粉丝<br><sub>全城 · 45–65k</sub> | **Cơm tấm** 碎米饭<br><sub>西贡 · 50–80k</sub> |
 
 ## 里面有什么
 
