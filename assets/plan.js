@@ -332,6 +332,7 @@
     if (!it) return;
     var was = APP.isEaten(id);
     APP.setEaten(id, !was);
+    if (navigator.vibrate) { try { navigator.vibrate(was ? 6 : 14); } catch (e) {} }
     APP.toast(was ? "取消打卡：" + it.zh : "打卡：" + it.zh + (fromCard ? " · 吃掉一样" : ""));
     APP.saveNow();
     paintCardState(id);

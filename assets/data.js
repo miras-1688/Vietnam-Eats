@@ -224,7 +224,35 @@ window.HN = (function () {
     { id: "banh-troi", vn: "Bánh trôi", zh: "汤圆", cat: "sweet", region: "bac", area: "全城", price: "15–25k", rating: 3,
       tip: "糯米团包黑芝麻或绿豆沙，煮在姜糖水里。三月三（Tết Hàn Thực）吃。" },
     { id: "trai-cay", vn: "Trái cây theo mùa", zh: "当季水果", cat: "sweet", region: "all", area: "市场", price: "—", rating: 4,
-      tip: "现在正是柚子、柿子、火龙果、百香果。市场买比超市便宜一半。" }
+      tip: "现在正是柚子、柿子、火龙果、百香果。市场买比超市便宜一半。" },
+
+    /* ── 各地特色 ── */
+    { id: "mien-luon", vn: "Miến lươn", zh: "鳝鱼粉丝", cat: "noodle", region: "trung", area: "义安", price: "50–80k", rating: 4,
+      tip: "鳝鱼先炸再煮，汤浓带胡椒，配粉丝和炸葱。中部人的早饭，比 phở 重口。" },
+    { id: "pho-chua", vn: "Phở chua", zh: "酸河粉", cat: "noodle", region: "bac", area: "高平 / 谅山", price: "40–60k", rating: 4,
+      tip: "凉拌的河粉：酸甜汁配叉烧、炸猪皮和花生，没有汤。北部山区的吃法。" },
+    { id: "bun-sua", vn: "Bún sứa", zh: "海蜇米线", cat: "noodle", region: "trung", area: "芽庄", price: "50–80k", rating: 4,
+      tip: "海蜇脆生生的，汤清，配鱼饼和香草。海边城市才有，别在内陆点。" },
+    { id: "banh-uot-long-ga", vn: "Bánh ướt lòng gà", zh: "鸡杂米皮", cat: "noodle", region: "nam", area: "南部", price: "45–70k", rating: 4,
+      tip: "米皮上铺整副鸡杂（肝、心、肠），浇鱼露汁，配一大把香草。米皮和鸡杂一起吃才对吧。" },
+    { id: "bun-nuoc-leo", vn: "Bún nước lèo", zh: "高棉鱼汤米线", cat: "noodle", region: "nam", area: "朔庄", price: "50–80k", rating: 4,
+      tip: "高棉人的鱼汤米线，汤里加椰浆和香茅，配虾、猪肉和鱼饼。湄公河一带常见。" },
+    { id: "nem-lui", vn: "Nem lụi", zh: "香茅烤肉串", cat: "snack", region: "trung", area: "顺化", price: "30–50k", rating: 4,
+      tip: "猪肉裹在香茅杆上烤，自己用米纸卷着加香草、青芒果，蘸浓酱。" },
+    { id: "goi-bo-kho", vn: "Nộm bò khô", zh: "牛肉干青木瓜沙拉", cat: "snack", region: "all", area: "全城", price: "30–50k", rating: 5,
+      tip: "青木瓜丝拌牛肉干、花生和酸甜汁，装一袋给你。下午三点最想吃的就是这个。" },
+    { id: "banh-mi-cha-ca", vn: "Bánh mì chả cá", zh: "鱼饼法棍", cat: "snack", region: "trung", area: "会安", price: "25–40k", rating: 4,
+      tip: "会安特产：法棍夹现炸鱼饼、香草和辣椒酱。跟普通 bánh mì 不是一个东西。" },
+    { id: "banh-goi", vn: "Bánh gối", zh: "枕头酥角", cat: "snack", region: "bac", area: "老街", price: "10–20k", rating: 3,
+      tip: "炸成枕头形的酥角，里面是肉末和粉丝。越北越常见。" },
+    { id: "com-lam", vn: "Cơm lam", zh: "竹筒饭", cat: "rice", region: "trung", area: "西原", price: "30–50k", rating: 3,
+      tip: "糯米装进竹筒烤，带竹香，配烤肉和盐。中部山区的主食。" },
+    { id: "banh-tet", vn: "Bánh tét", zh: "圆柱粽", cat: "rice", region: "nam", area: "南部", price: "40–70k", rating: 3,
+      tip: "圆柱形的粽，糯米包绿豆和肥肉，用蕉叶扎紧煮一夜。南部过年吃这个，不是方形的 bánh chưng。" },
+    { id: "che-thai", vn: "Chè Thái", zh: "泰式甜汤", cat: "sweet", region: "nam", area: "全城", price: "25–40k", rating: 4,
+      tip: "水果、椰浆、珍珠和果冻混在一碗，冰的。比传统 chè 更甜、料更多。" },
+    { id: "ca-phe-sua-chua", vn: "Cà phê sữa chua", zh: "酸奶咖啡", cat: "drink", region: "bac", area: "河内", price: "35–50k", rating: 4,
+      tip: "咖啡里加一勺酸奶，酸味压住苦，河内的喝法。第一口会愣一下。" }
   ];
 
   var CATS = [

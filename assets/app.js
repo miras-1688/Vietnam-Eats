@@ -841,11 +841,39 @@ window.APP = (function () {
     wrap.addEventListener("click", function (e) { if (e.target === wrap) close(); });
   }
 
+  /* ── 手机底部导航 ── */
+  function mountTabs() {
+    var path = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+    var TABS = [
+      { href: "index.html", label: "首页",
+        icon: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/>' },
+      { href: "plan.html", label: "食单",
+        icon: '<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>' },
+      { href: "upload.html", label: "传图",
+        icon: '<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/>' }
+    ];
+    var bar = document.createElement("nav");
+    bar.className = "tabbar";
+    bar.setAttribute("aria-label", "主导航");
+    TABS.forEach(function (t) {
+      var a = document.createElement("a");
+      a.href = t.href;
+      if (path === t.href) { a.className = "on"; a.setAttribute("aria-current", "page"); }
+      a.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" ' +
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + t.icon + "</svg>" +
+        "<span>" + t.label + "</span>";
+      bar.appendChild(a);
+    });
+    document.body.appendChild(bar);
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", mountAuth);
   } else {
     mountAuth();
   }
+  mountTabs();
 
   /* 断网拍的照片：回到有网就补传 */
   window.addEventListener("online", function () { flushPending(); });
