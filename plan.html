@@ -85,10 +85,15 @@
           <button type="button" data-s="default" aria-pressed="true">原序</button>
           <button type="button" data-s="rating" aria-pressed="false">评分</button>
         </div>
+        <div class="seg" id="modeSeg">
+          <button type="button" data-m="grid" aria-pressed="true">卡片</button>
+          <button type="button" data-m="hood" aria-pressed="false">街区</button>
+        </div>
       </div>
     </div>
 
     <section class="grid" id="grid" aria-label="食单"></section>
+    <section class="hood hidden" id="hoodView" aria-label="按街区"></section>
     <p class="album-empty hidden" id="gridEmpty">这个筛选下什么都没有。</p>
     <div id="addWrap"></div>
 

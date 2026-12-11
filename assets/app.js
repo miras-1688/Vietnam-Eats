@@ -73,6 +73,7 @@ window.APP = (function () {
     custom: [],
     filter: "all",
     region: "all",
+    mode: "grid",
     sort: "default",
     target: "2026-12-15"
   };
@@ -93,6 +94,7 @@ window.APP = (function () {
       if (Array.isArray(o.custom)) state.custom = o.custom;
       if (typeof o.filter === "string") state.filter = o.filter;
       if (typeof o.region === "string") state.region = o.region;
+      if (typeof o.mode === "string") state.mode = o.mode;
       if (typeof o.sort === "string") state.sort = o.sort;
       if (typeof o.target === "string" && /^\d{4}-\d{2}-\d{2}$/.test(o.target)) state.target = o.target;
     }

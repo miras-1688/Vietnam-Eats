@@ -217,6 +217,101 @@
     return true;
   }
 
+  /* ── 街区视图 ── */
+  var HOODS = ["河内", "顺化", "会安", "岘港", "芽庄", "海防", "义安",
+               "西北山区", "东北山区", "湄公河三角洲", "西原", "全国都有"];
+
+  function hoodOf(it) {
+    var a = it.area || "";
+    if (/河内|西湖|纸桥|还剑|文庙/.test(a)) return "河内";
+    if (/顺化/.test(a)) return "顺化";
+    if (/会安/.test(a)) return "会安";
+    if (/岘港/.test(a)) return "岘港";
+    if (/芽庄|宁和|归仁/.test(a)) return "芽庄";
+    if (/海防/.test(a)) return "海防";
+    if (/义安|荣市/.test(a)) return "义安";
+    if (/老街/.test(a)) return "西北山区";
+    if (/高平|谅山/.test(a)) return "东北山区";
+    if (/西贡/.test(a)) return "西贡";
+    if (/朔庄|湄公河|茶荣|南部/.test(a)) return "湄公河三角洲";
+    if (/西原/.test(a)) return "西原";
+    return "全国都有";
+  }
+
+  function renderHood(items) {
+    var host = document.getElementById("hoodView");
+    host.textContent = "";
+
+    var groups = {};
+    items.forEach(function (it) {
+      var h = hoodOf(it);
+      (groups[h] = groups[h] || []).push(it);
+    });
+
+    var order = HOODS.filter(function (h) { return groups[h] && groups[h].length; });
+    Object.keys(groups).forEach(function (h) {
+      if (order.indexOf(h) < 0) order.push(h);
+    });
+
+    if (!order.length) {
+      var p = el("p", "album-empty");
+      p.textContent = "这个筛选下什么都没有。";
+      host.appendChild(p);
+      return;
+    }
+
+    order.forEach(function (h, gi) {
+      var list = groups[h];
+      var doneN = list.filter(function (it) { return APP.isEaten(it.id); }).length;
+
+      var d = document.createElement("details");
+      d.className = "hgroup";
+      if (gi < 2) d.open = true;
+
+      var s = document.createElement("summary");
+      var name = document.createElement("span");
+      name.textContent = h;
+      var cnt = document.createElement("span");
+      cnt.className = "cnt";
+      cnt.textContent = doneN + "/" + list.length;
+      s.appendChild(name);
+      s.appendChild(cnt);
+      d.appendChild(s);
+
+      list.forEach(function (it) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "hrow" + (APP.isEaten(it.id) ? " done" : "");
+
+        var th = el("span", "hth");
+        var url = APP.photoOf(it.id);
+        if (url) {
+          var im = document.createElement("img");
+          im.src = APP.thumb(url);
+          im.loading = "lazy";
+          im.alt = "";
+          im.onerror = function () { im.onerror = null; im.src = url; };
+          th.appendChild(im);
+        } else {
+          th.textContent = "·";
+        }
+        b.appendChild(th);
+
+        var nm = el("span", "hn");
+        nm.appendChild(el("span", "vn", it.vn));
+        nm.appendChild(el("span", "zh", it.zh + (it.price && it.price !== "—" ? " · " + it.price : "")));
+        b.appendChild(nm);
+
+        if (APP.isEaten(it.id)) b.appendChild(el("span", "tk", "✓"));
+
+        b.addEventListener("click", function () { openDrawer(it.id); });
+        d.appendChild(b);
+      });
+
+      host.appendChild(d);
+    });
+  }
+
   function applyFilter() {
     var shown = 0, total = 0;
     var list = APP.allItems().slice();
@@ -239,6 +334,19 @@
     document.getElementById("shown").textContent = "显示 " + shown + " / " + total;
     document.getElementById("gridEmpty").classList.toggle("hidden", shown > 0);
     syncChips();
+
+    var hoodEl = document.getElementById("hoodView");
+    var gridEl = document.getElementById("grid");
+    if (state.mode === "hood") {
+      gridEl.classList.add("hidden");
+      document.getElementById("gridEmpty").classList.add("hidden");
+      hoodEl.classList.remove("hidden");
+      renderHood(list.filter(matches));
+    } else {
+      hoodEl.classList.add("hidden");
+      gridEl.classList.remove("hidden");
+    }
+
     refreshStats();
   }
 
@@ -746,6 +854,16 @@
       });
       applyFilter();
     });
+    document.getElementById("modeSeg").addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      state.mode = b.dataset.m;
+      APP.save();
+      Array.prototype.forEach.call(this.children, function (x) {
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      applyFilter();
+    });
 
     var q = document.getElementById("q");
     var t = null;
@@ -851,6 +969,9 @@
   });
   Array.prototype.forEach.call(document.getElementById("regionSeg").children, function (x) {
     x.setAttribute("aria-pressed", x.dataset.r === (state.region || "all") ? "true" : "false");
+  });
+  Array.prototype.forEach.call(document.getElementById("modeSeg").children, function (x) {
+    x.setAttribute("aria-pressed", x.dataset.m === (state.mode || "grid") ? "true" : "false");
   });
   /* 锚点滚到区块 */
   if (location.hash) {
