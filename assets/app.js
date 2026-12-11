@@ -226,35 +226,14 @@ window.APP = (function () {
     });
   }
 
-  /* ── 星野 ── */
+  /* ── 星野：只画一次，滚动时用 transform 做视差，不再每帧重绘 ── */
   function initSky() {
     var cv = document.getElementById("sky");
     if (!cv || !cv.getContext) return;
     var ctx = cv.getContext("2d");
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var stars = [], w = 0, h = 0, raf = null;
+    var stars = [], w = 0, h = 0;
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    function resize() {
-      w = cv.clientWidth; h = cv.clientHeight;
-      cv.width = Math.round(w * dpr);
-      cv.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var n = Math.round(Math.min(170, (w * h) / 11000));
-      stars = [];
-      for (var i = 0; i < n; i++) {
-        stars.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          r: Math.random() * 1.3 + 0.25,
-          a: Math.random() * 0.55 + 0.15,
-          vx: (Math.random() - 0.5) * 0.045,
-          vy: (Math.random() - 0.5) * 0.045,
-          tw: Math.random() * Math.PI * 2
-        });
-      }
-      draw();
-    }
 
     function isDark() { return document.documentElement.getAttribute("data-theme") !== "light"; }
 
@@ -263,36 +242,51 @@ window.APP = (function () {
       var dark = isDark();
       for (var i = 0; i < stars.length; i++) {
         var s = stars[i];
-        var alpha = s.a * (dark ? 1 : 0.55);
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fillStyle = dark
-          ? "rgba(255,248,230," + alpha + ")"
-          : "rgba(26,23,18," + alpha * 0.5 + ")";
+          ? "rgba(255,248,230," + s.a + ")"
+          : "rgba(26,23,18," + (s.a * 0.5) + ")";
         ctx.fill();
       }
     }
 
-    function loop() {
-      for (var i = 0; i < stars.length; i++) {
-        var s = stars[i];
-        s.x += s.vx; s.y += s.vy; s.tw += 0.006;
-        if (s.x < -5) s.x = w + 5; if (s.x > w + 5) s.x = -5;
-        if (s.y < -5) s.y = h + 5; if (s.y > h + 5) s.y = -5;
+    function resize() {
+      w = cv.clientWidth; h = cv.clientHeight;
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(110, (w * h) / 16000));
+      stars = [];
+      for (var i = 0; i < n; i++) {
+        stars.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.3 + 0.25,
+          a: Math.random() * 0.55 + 0.15
+        });
       }
       draw();
-      raf = requestAnimationFrame(loop);
     }
 
-    resize();
-    window.addEventListener("resize", resize);
-    if (!reduce) {
-      raf = requestAnimationFrame(loop);
-      document.addEventListener("visibilitychange", function () {
-        if (document.hidden) { cancelAnimationFrame(raf); raf = null; }
-        else if (!raf) raf = requestAnimationFrame(loop);
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (reduce || ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        var y = window.scrollY || 0;
+        cv.style.transform = "translate3d(0," + (-y * 0.1).toFixed(1) + "px,0)";
+        ticking = false;
       });
-    }
+    }, { passive: true });
+
+    var rt = null;
+    window.addEventListener("resize", function () {
+      clearTimeout(rt);
+      rt = setTimeout(resize, 220);
+    });
+
+    resize();
     document.getElementById("themeBtn") && document.getElementById("themeBtn")
       .addEventListener("click", function () { setTimeout(draw, 30); });
   }

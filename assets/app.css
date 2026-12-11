@@ -758,31 +758,30 @@ footer a:hover{color:var(--fg)}
   }
 }
 
-/* 通用玻璃面 */
-.topbar,.toolbar,.tabbar,.authbar,.drawer,.authbox,.sheet,.toast{
+/* 通用玻璃面：只留给固定的小面积元素，别给大面积滚动区 */
+.tabbar,.drawer,.authbox,.sheet,.toast{
   background:var(--glass);
-  -webkit-backdrop-filter:blur(22px) saturate(180%);
-  backdrop-filter:blur(22px) saturate(180%);
+  -webkit-backdrop-filter:blur(16px) saturate(170%);
+  backdrop-filter:blur(16px) saturate(170%);
   border-color:var(--glass-line);
   box-shadow:
     inset 0 1px 0 var(--glass-hi),
-    inset 0 -1px 0 rgba(0,0,0,.12),
     0 10px 30px -18px rgba(0,0,0,.8);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
-  .topbar,.toolbar,.tabbar,.authbar,.drawer,.authbox,.sheet,.toast{background:var(--solid)}
+  .tabbar,.drawer,.authbox,.sheet,.toast{background:var(--solid)}
 }
 
-/* 顶栏 / 筛选条：更薄，只留底边一条光 */
+/* 顶栏 / 筛选条：半透明但不模糊（这两个是滚动时最贵的） */
 .topbar{
-  background:color-mix(in srgb, var(--glass) 78%, transparent);
-  box-shadow:inset 0 -1px 0 var(--glass-line);
-  border-bottom:1px solid transparent;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  border-bottom:1px solid var(--glass-line);
+  box-shadow:none;
 }
 .toolbar{
-  background:color-mix(in srgb, var(--glass) 82%, transparent);
-  box-shadow:inset 0 -1px 0 var(--glass-line);
-  border-bottom:1px solid transparent;
+  background:color-mix(in srgb, var(--bg) 92%, transparent);
+  border-bottom:1px solid var(--glass-line);
+  box-shadow:none;
 }
 
 /* 登录条：小圆角玻璃片，带左上高光 */
@@ -829,16 +828,16 @@ footer a:hover{color:var(--fg)}
 /* 抽屉 / 弹窗：更厚的玻璃 */
 .drawer{
   background:var(--glass-strong);
-  -webkit-backdrop-filter:blur(30px) saturate(190%);
-  backdrop-filter:blur(30px) saturate(190%);
+  -webkit-backdrop-filter:blur(18px) saturate(180%);
+  backdrop-filter:blur(18px) saturate(180%);
   border-left:1px solid var(--glass-line);
 }
 .authbox{
   background:
     linear-gradient(155deg, var(--glass-sheen), transparent 45%),
     var(--glass-strong);
-  -webkit-backdrop-filter:blur(30px) saturate(190%);
-  backdrop-filter:blur(30px) saturate(190%);
+  -webkit-backdrop-filter:blur(18px) saturate(180%);
+  backdrop-filter:blur(18px) saturate(180%);
   border:1px solid var(--glass-line);
   border-radius:22px;
 }
@@ -846,16 +845,14 @@ footer a:hover{color:var(--fg)}
   background:
     linear-gradient(170deg, var(--glass-sheen), transparent 40%),
     var(--glass-strong);
-  -webkit-backdrop-filter:blur(30px) saturate(190%);
-  backdrop-filter:blur(30px) saturate(190%);
+  -webkit-backdrop-filter:blur(18px) saturate(180%);
+  backdrop-filter:blur(18px) saturate(180%);
   border-top:1px solid var(--glass-line);
 }
 
-/* 控件：玻璃胶囊 */
+/* 控件：玻璃胶囊（不加模糊，只做通透感） */
 .chip{
-  background:color-mix(in srgb, var(--glass) 70%, transparent);
-  -webkit-backdrop-filter:blur(10px);
-  backdrop-filter:blur(10px);
+  background:color-mix(in srgb, var(--glass) 72%, transparent);
   box-shadow:inset 0 1px 0 var(--glass-hi);
   border-color:var(--glass-line);
 }
@@ -865,16 +862,12 @@ footer a:hover{color:var(--fg)}
 }
 .seg{
   background:color-mix(in srgb, var(--glass) 55%, transparent);
-  -webkit-backdrop-filter:blur(14px);
-  backdrop-filter:blur(14px);
   border-color:var(--glass-line);
   border-radius:10px;
   box-shadow:inset 0 1px 0 var(--glass-hi);
 }
 .iconbtn{
   background:color-mix(in srgb, var(--glass) 70%, transparent);
-  -webkit-backdrop-filter:blur(14px);
-  backdrop-filter:blur(14px);
   box-shadow:inset 0 1px 0 var(--glass-hi);
   transition:transform .18s cubic-bezier(.3,1.4,.5,1),border-color .2s,background .2s;
 }
