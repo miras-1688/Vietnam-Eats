@@ -730,6 +730,170 @@ footer a:hover{color:var(--fg)}
 
 .hidden{display:none!important}
 
+/* ═══════════════════════════════════════════════
+   液态玻璃（Liquid Glass）
+   半透明 + 背景模糊 + 边缘高光 + 按压回弹
+   ═══════════════════════════════════════════════ */
+:root{
+  --glass:rgba(18,23,19,.55);
+  --glass-strong:rgba(24,30,25,.80);
+  --glass-line:rgba(255,255,255,.13);
+  --glass-hi:rgba(255,255,255,.22);
+  --glass-sheen:rgba(255,255,255,.06);
+}
+:root[data-theme="light"]{
+  --glass:rgba(255,255,255,.62);
+  --glass-strong:rgba(255,255,255,.86);
+  --glass-line:rgba(26,23,18,.09);
+  --glass-hi:rgba(255,255,255,.95);
+  --glass-sheen:rgba(255,255,255,.55);
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --glass:rgba(255,255,255,.62);
+    --glass-strong:rgba(255,255,255,.86);
+    --glass-line:rgba(26,23,18,.09);
+    --glass-hi:rgba(255,255,255,.95);
+    --glass-sheen:rgba(255,255,255,.55);
+  }
+}
+
+/* 通用玻璃面 */
+.topbar,.toolbar,.tabbar,.authbar,.drawer,.authbox,.sheet,.toast{
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);
+  backdrop-filter:blur(22px) saturate(180%);
+  border-color:var(--glass-line);
+  box-shadow:
+    inset 0 1px 0 var(--glass-hi),
+    inset 0 -1px 0 rgba(0,0,0,.12),
+    0 10px 30px -18px rgba(0,0,0,.8);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
+  .topbar,.toolbar,.tabbar,.authbar,.drawer,.authbox,.sheet,.toast{background:var(--solid)}
+}
+
+/* 顶栏 / 筛选条：更薄，只留底边一条光 */
+.topbar{
+  background:color-mix(in srgb, var(--glass) 78%, transparent);
+  box-shadow:inset 0 -1px 0 var(--glass-line);
+  border-bottom:1px solid transparent;
+}
+.toolbar{
+  background:color-mix(in srgb, var(--glass) 82%, transparent);
+  box-shadow:inset 0 -1px 0 var(--glass-line);
+  border-bottom:1px solid transparent;
+}
+
+/* 登录条：小圆角玻璃片，带左上高光 */
+.authbar{
+  border:1px solid var(--glass-line);
+  border-radius:16px;
+  background:
+    linear-gradient(150deg, var(--glass-sheen), transparent 42%),
+    var(--glass);
+  box-shadow:
+    inset 0 1px 0 var(--glass-hi),
+    0 8px 24px -18px rgba(0,0,0,.7);
+}
+
+/* 底部导航：悬浮药丸 + 选中态玻璃块 */
+@media (max-width:720px){
+  .tabbar{
+    left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));
+    padding:0 0 env(safe-area-inset-bottom,0px);
+    border:1px solid var(--glass-line);
+    border-radius:24px;
+    background:var(--glass-strong);
+    box-shadow:
+      inset 0 1px 0 var(--glass-hi),
+      0 16px 40px -22px rgba(0,0,0,.9);
+  }
+  .tabbar a{
+    position:relative;padding:.58rem 0 .5rem;border-radius:20px;
+    transition:transform .18s cubic-bezier(.3,1.4,.5,1),color .18s;
+  }
+  .tabbar a::before{
+    content:"";position:absolute;inset:.22rem .3rem;border-radius:16px;
+    background:linear-gradient(160deg, var(--glass-sheen), transparent 55%);
+    opacity:0;transition:opacity .2s;
+  }
+  .tabbar a.on::before{opacity:1;background:linear-gradient(160deg, color-mix(in srgb, var(--gold) 22%, transparent), transparent 60%)}
+  .tabbar a.on{color:var(--gold)}
+  .tabbar a:active{transform:scale(.92)}
+  .tabbar span,.tabbar svg{position:relative;z-index:1}
+  body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+  .toast{bottom:calc(1.6rem + 76px + env(safe-area-inset-bottom,0px))}
+}
+
+/* 抽屉 / 弹窗：更厚的玻璃 */
+.drawer{
+  background:var(--glass-strong);
+  -webkit-backdrop-filter:blur(30px) saturate(190%);
+  backdrop-filter:blur(30px) saturate(190%);
+  border-left:1px solid var(--glass-line);
+}
+.authbox{
+  background:
+    linear-gradient(155deg, var(--glass-sheen), transparent 45%),
+    var(--glass-strong);
+  -webkit-backdrop-filter:blur(30px) saturate(190%);
+  backdrop-filter:blur(30px) saturate(190%);
+  border:1px solid var(--glass-line);
+  border-radius:22px;
+}
+.sheet{
+  background:
+    linear-gradient(170deg, var(--glass-sheen), transparent 40%),
+    var(--glass-strong);
+  -webkit-backdrop-filter:blur(30px) saturate(190%);
+  backdrop-filter:blur(30px) saturate(190%);
+  border-top:1px solid var(--glass-line);
+}
+
+/* 控件：玻璃胶囊 */
+.chip{
+  background:color-mix(in srgb, var(--glass) 70%, transparent);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  box-shadow:inset 0 1px 0 var(--glass-hi);
+  border-color:var(--glass-line);
+}
+.chip[aria-pressed="true"]{
+  background:var(--gold);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 4px 14px -8px var(--gold);
+}
+.seg{
+  background:color-mix(in srgb, var(--glass) 55%, transparent);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border-color:var(--glass-line);
+  border-radius:10px;
+  box-shadow:inset 0 1px 0 var(--glass-hi);
+}
+.iconbtn{
+  background:color-mix(in srgb, var(--glass) 70%, transparent);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  box-shadow:inset 0 1px 0 var(--glass-hi);
+  transition:transform .18s cubic-bezier(.3,1.4,.5,1),border-color .2s,background .2s;
+}
+.iconbtn:active{transform:scale(.9)}
+
+/* 按钮：按压回弹 */
+.btn,.authbox .pick,.tickbtn{
+  transition:transform .18s cubic-bezier(.3,1.4,.5,1),border-color .2s,background .2s;
+}
+.btn:active,.authbox .pick:active,.tickbtn:active{transform:scale(.97)}
+
+/* 卡片：只给一条上缘高光，保持可读 */
+.card{
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.05),
+    var(--shadow);
+}
+:root[data-theme="light"] .card{box-shadow:inset 0 1px 0 rgba(255,255,255,.9), var(--shadow)}
+
 @media (prefers-reduced-motion: reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
