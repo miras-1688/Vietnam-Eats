@@ -1,26 +1,54 @@
+<div align="center">
+
+<img src="assets/icon-512.png" width="120" alt="斗笠图标">
+
 # 越南食单 · Vietnam Eats
 
-**在越南吃什么，一份可以照着打卡的清单。**
+**115 道越南吃食 · 北中南三区 · 边吃边打卡**
 
-102 道菜，按北部 / 中部 / 南部分区，配 7 条走法、点单提示，边吃边拍照记下来。
+纯静态页面，无框架、无构建、无后端数据库。
+手机加到主屏幕就能用，数据存在你自己的云端空间。
 
-[**→ 在线打开**](https://miras-1688.github.io/Vietnam-Eats/) · [怎么用](#怎么用) · [自己部署](#部署自己的)
+[在线打开](https://miras-1688.github.io/Vietnam-Eats/) · [截图](#截图) · [怎么用](#怎么用) · [自己部署](#部署自己的) · [改内容](#改内容)
 
-![首页](docs/home.png)
+简体中文 · [English](#english)
+
+![菜品](https://img.shields.io/badge/菜品-115-D9A94A?style=flat-square)
+![覆盖](https://img.shields.io/badge/覆盖-北部·中部·南部-D9A94A?style=flat-square)
+![走法](https://img.shields.io/badge/走法-7-D9A94A?style=flat-square)
+![分类](https://img.shields.io/badge/分类-粉面·主菜·小吃·饮品·甜点-2B2B2B?style=flat-square)
+
+![静态](https://img.shields.io/badge/纯静态-无构建步-2B2B2B?style=flat-square)
+![零依赖](https://img.shields.io/badge/依赖-0-2B2B2B?style=flat-square)
+![云同步](https://img.shields.io/badge/云同步-Cloudflare%20KV-F38020?style=flat-square)
+![手机](https://img.shields.io/badge/手机-底部导航·离线传图-54BA97?style=flat-square)
+
+![license](https://img.shields.io/badge/license-MIT-3DA639?style=flat-square)
+![page](https://img.shields.io/badge/GitHub%20Pages-在线-2B2B2B?style=flat-square)
+
+</div>
+
+> [!WARNING]
+> **密码忘了就找不回来。**
+> 你的照片和打卡存在「密码 → 一串编号 → 云端空间」这条链路上，密码本身不上传，服务器也没有备份。
+> 换设备时用同一个密码就能回来，忘了就再也没有入口。
 
 ---
 
-## 三个页面
+## 截图
+
+![首页](docs/home.png)
 
 | 食单 | 手机传图 |
 |---|---|
 | ![食单页](docs/list.png) | ![手机传图页](docs/upload.png) |
-| 102 道菜，按地区 + 分类筛，卡片点开看细节、打卡、记笔记 | 选一道菜 → 拍照 → 自动摆正、加白边、压到 1600×1200 |
+| 115 道菜，卡片 / 街区两种视图，点开看细节、打卡、记笔记 | 选一道菜 → 拍照 → 自动摆正、加白边、压到 1600×1200 |
 
 ## 里面有什么
 
-- **102 道菜**，五个分类：粉面 29 / 主菜 13 / 街头小吃 30 / 咖啡饮品 13 / 甜点 17
+- **115 道菜**，五个分类：粉面 / 主菜 / 街头小吃 / 咖啡饮品 / 甜点水果
 - 每道都写了：越南语名、中文名、在哪、大概多少钱、**怎么吃**
+- **两种视图**：卡片流，或按城市折叠的**街区视图**（河内 9/25、顺化、会安…）
 - **地区筛选**：北部 34 / 中部 19 / 南部 19，其余全国都有
 - **7 条走法**：老城一条线、西湖一条线、顺化小吃一日、会安岘港、西贡一日、学生区、勇气清单
 - **点单提示**：不要香菜 `không rau`、少甜 `ít đường`、phở 卖完就关门
@@ -34,9 +62,7 @@
 1. **登录同步**（页面顶部那条）——输一个密码，照片和打卡就存到云端，换设备输同一个密码就接着用
 2. **食单页**点菜 → 看怎么吃 → 右下角「打卡」
 3. **手机传图页**点菜 → `＋` → 拍照
-4. 没网也能拍：先存手机里，联网后自动补传
-
-> 密码不上传，只在你设备里算成一个空间编号。**忘了就找不回来**，别人也看不到你的内容。
+4. 没网也能拍：先存手机里，联网后**自动补传**
 
 ## 部署自己的
 
@@ -110,7 +136,7 @@ tools/                                 图标、照片加工、缩略图、上�
 
 ## English
 
-A hand-written checklist of **102 Vietnamese dishes** — 34 north, 19 central, 19 south — with 7 walking routes, ordering tips and a photo journal. Static HTML/CSS/JS, no framework, no build step.
+A hand-written checklist of **115 Vietnamese dishes** — north, central and south — with 7 walking routes, ordering tips and a photo journal. Static HTML/CSS/JS, no framework, no build step.
 
 **Live:** https://miras-1688.github.io/Vietnam-Eats/
 
