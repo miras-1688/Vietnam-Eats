@@ -45,6 +45,16 @@ Mở trên điện thoại, thêm vào màn hình chính là dùng được như
 - **Nhật ký ảnh**: ảnh được xử lý tự động, món có ảnh tự động tính là đã ăn
 - **Tiến độ**: vòng tròn + thanh tiến trình + thanh theo nhóm, cả ba chạy cùng nhau
 
+## Đã ăn
+
+Vài món trong danh sách đã ăn. Mở trang để xem cách ăn, giá và ăn ở đâu.
+
+| <img src="docs/dish-pho-bo.jpg" width="230"> | <img src="docs/dish-bun-cha.jpg" width="230"> | <img src="docs/dish-bun-bo-hue.jpg" width="230"> |
+|:--:|:--:|:--:|
+| **Phở bò**<br><sub>Hà Nội · 50–70k</sub> | **Bún chả**<br><sub>Hà Nội · 50–70k</sub> | **Bún bò Huế**<br><sub>Huế · 50–80k</sub> |
+| <img src="docs/dish-pho-ga.jpg" width="230"> | <img src="docs/dish-mien-ga.jpg" width="230"> | <img src="docs/dish-com-tam.jpg" width="230"> |
+| **Phở gà**<br><sub>toàn quốc · 45–60k</sub> | **Miến gà**<br><sub>toàn quốc · 45–65k</sub> | **Cơm tấm**<br><sub>Sài Gòn · 50–80k</sub> |
+
 ## Cách dùng
 
 Mở [bản online](https://miras-1688.github.io/Vietnam-Eats/), trong Safari/Chrome chọn **Thêm vào màn hình chính**.
