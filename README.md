@@ -26,6 +26,17 @@
 |---|---|---|
 | 浏览北部、中部、南部和各城市街区，查看越南语菜名、参考价位与吃法 | 从河内老城到顺化、会安和西贡，挑一条顺路的吃法 | 收藏想吃的菜、打卡已吃的菜，拍照写成自己的美食日记 |
 
+## 美食展示｜真实菜品案例
+
+这些是食单里已经打卡的六道菜品卡片。照片区域做了轻度提亮和色彩校正，菜名、价位和卡片说明保留原样。
+
+| **牛肉河粉 · Phở bò** | **烤肉米线 · Bún chả** | **顺化牛肉粉 · Bún bò Huế** |
+|:--:|:--:|:--:|
+| <img src="docs/showcase/pho-bo.jpg" width="220" alt="越南牛肉河粉 Phở bò 菜品卡片案例"> | <img src="docs/showcase/bun-cha.jpg" width="220" alt="越南烤肉米线 Bún chả 菜品卡片案例"> | <img src="docs/showcase/bun-bo-hue.jpg" width="220" alt="顺化牛肉粉 Bún bò Huế 菜品卡片案例"> |
+| **鸡肉河粉 · Phở gà** | **鸡丝粉丝 · Miến gà** | **碎米饭 · Cơm tấm** |
+|:--:|:--:|:--:|
+| <img src="docs/showcase/pho-ga.jpg" width="220" alt="越南鸡肉河粉 Phở gà 菜品卡片案例"> | <img src="docs/showcase/mien-ga.jpg" width="220" alt="越南鸡丝粉丝 Miến gà 菜品卡片案例"> | <img src="docs/showcase/com-tam.jpg" width="220" alt="越南碎米饭 Cơm tấm 菜品卡片案例"> |
+
 ## 页面一览
 
 | 食单与街区视图 | 手机传图 |
