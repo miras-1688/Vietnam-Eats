@@ -500,6 +500,18 @@ img{display:block;max-width:100%}
 }
 .card.done .tickbtn .box{background:var(--jade);border-color:var(--jade);color:#06120D}
 .card.done .tickbtn .box::after{content:"✓"}
+.wishbtn{
+  display:inline-flex;align-items:center;gap:.25rem;
+  padding:.3rem .5rem;border-radius:7px;font-size:.72rem;
+  border:1px solid var(--line);color:var(--fg-3);transition:.2s;
+}
+.wishbtn:hover{border-color:var(--gold);color:var(--gold)}
+.wishbtn[aria-pressed="true"]{
+  background:color-mix(in srgb, var(--gold) 16%, transparent);
+  border-color:color-mix(in srgb, var(--gold) 45%, transparent);
+  color:var(--gold);font-weight:600;
+}
+.card.wanted{border-color:color-mix(in srgb, var(--gold) 45%, var(--line))}
 .tickbtn.stamp{animation:stamp .35s cubic-bezier(.3,1.6,.5,1)}
 @keyframes stamp{0%{transform:scale(1)}45%{transform:scale(.86)}100%{transform:scale(1)}}
 
@@ -716,10 +728,13 @@ img{display:block;max-width:100%}
   .row:active{transform:scale(.995)}
 
   /* 筛选压成一行，横向滑 */
-  .tools-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:.4rem}
-  .tools-row::-webkit-scrollbar{display:none}
+  .tools-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--gold) transparent;gap:.4rem;padding-bottom:.35rem}
+  .tools-row::-webkit-scrollbar{display:block;height:3px}
+  .tools-row::-webkit-scrollbar-thumb{background:var(--gold);border-radius:4px}
+  .tools-row::-webkit-scrollbar-track{background:transparent}
   .tools-row > *{flex:0 0 auto}
-  #shown{display:none}
+  #regionSeg{margin-left:0!important}
+  #shown{display:block;flex:0 0 auto;font-size:.68rem;white-space:nowrap;color:var(--gold)}
 }
 
 footer{
@@ -890,8 +905,8 @@ footer a:hover{color:var(--fg)}
 }
 :root[data-theme="light"] .card{box-shadow:inset 0 1px 0 rgba(255,255,255,.9), var(--shadow)}
 
-/* 顶部已有总数，这行冗余 */
-#shown{display:none}
+/* 手机端也显示结果数，并提示横向滑动可查看更多筛选 */
+#shown{display:block}
 
 @media (prefers-reduced-motion: reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -902,3 +917,18 @@ footer a:hover{color:var(--fg)}
   min-height:120px;padding:1.1rem;text-align:center;
   border:1px dashed var(--line);border-radius:var(--r);color:var(--fg-3);
 }
+
+/* 首页手机首屏：入口保持三列，推荐更早进入视野 */
+@media (max-width:620px){
+  body.home .stage{padding-block:1rem 1.1rem}
+  body.home .mark{width:54px;height:54px;margin-bottom:.55rem}
+  body.home .tagline{margin-top:.45rem}
+  body.home .stage-rule{margin:1rem 0}
+  body.home .entries{grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+  body.home .entry{min-height:70px;justify-content:center;padding:.7rem .62rem}
+  body.home .entry .en{font-size:.92rem}
+  body.home .entry .ec{display:none}
+  body.home .subnav{margin-top:.85rem}
+  body.home .picks{margin-top:1.5rem}
+}
+.seg button .cnt{margin-left:.15rem;font-size:.65rem;opacity:.75;font-variant-numeric:tabular-nums}
