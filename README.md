@@ -12,18 +12,7 @@
 
 <sub>纯静态 HTML / CSS / JavaScript · 不用注册 · 首次联网打开后可离线查看 · MIT</sub>
 
-![菜品](https://img.shields.io/badge/菜品-115-D9A94A?style=flat-square)
-![覆盖](https://img.shields.io/badge/覆盖-北部·中部·南部-D9A94A?style=flat-square)
-![走法](https://img.shields.io/badge/走法-7-D9A94A?style=flat-square)
-![分类](https://img.shields.io/badge/分类-粉面·主菜·小吃·饮品·甜点-2B2B2B?style=flat-square)
-
-![静态](https://img.shields.io/badge/纯静态-无构建步-2B2B2B?style=flat-square)
-![零依赖](https://img.shields.io/badge/依赖-0-2B2B2B?style=flat-square)
-![云同步](https://img.shields.io/badge/云同步-Cloudflare%20KV-F38020?style=flat-square)
-![手机](https://img.shields.io/badge/手机-底部导航·离线传图-54BA97?style=flat-square)
-
-![license](https://img.shields.io/badge/license-MIT-3DA639?style=flat-square)
-![page](https://img.shields.io/badge/GitHub%20Pages-在线-2B2B2B?style=flat-square)
+<img src="docs/keywords-glass.svg" width="920" alt="关键词：115道越南美食，北中南覆盖，7条路线，五类菜品，纯静态、零依赖，支持云同步和离线传图">
 
 <a href="https://miras-1688.github.io/Vietnam-Eats/">
   <img src="docs/home.png" width="920" alt="越南食单首页实机预览，展示越南菜推荐、旅行路线与个人打卡进度">
