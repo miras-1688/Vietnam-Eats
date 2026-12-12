@@ -99,8 +99,8 @@ Windows 也可以双击 `start.bat` 启动本地服务。手机连同一个 Wi-F
   tip: "圆米粉、牛腱和猪脚，汤里加了香茅和虾酱，比 phở 辣得多。" }
 ```
 
-- `cat)：`noodle` `rice` `snack` `drink` `sweet`
-- `region)：`bac` 北 / `trung` 中 / `nam` 南 / `all` 全国
+- `cat`：`noodle` / `rice` / `snack` / `drink` / `sweet`
+- `region`：`bac` 北 / `trung` 中 / `nam` 南 / `all` 全国
 - `id` 决定照片文件名，例如 `images/pho-bo.jpg`
 
 ## 照片
