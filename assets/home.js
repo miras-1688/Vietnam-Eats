@@ -93,12 +93,17 @@
     /* ── 今天吃哪样：优先没吃过的 ── */
     var seed = Math.floor(Date.now() / 86400000);
     var pool = items.filter(function (it) { return !APP.isEaten(it.id); });
+    var wanted = pool.filter(function (it) { return !!(state.wanted && state.wanted[it.id]); });
     if (!pool.length) pool = items.slice();
-    pool = pool.slice().sort(function (a, b) {
+    var wantedIds = {};
+    wanted.forEach(function (it) { wantedIds[it.id] = true; });
+    var extras = pool.filter(function (it) { return !wantedIds[it.id]; }).sort(function (a, b) {
       var ha = (a.id.charCodeAt(0) * 31 + a.id.length * 7 + seed) % 997;
       var hb = (b.id.charCodeAt(0) * 31 + b.id.length * 7 + seed) % 997;
       return ha - hb;
-    }).slice(0, 6);
+    });
+    pool = wanted.concat(extras).slice(0, 6);
+    if (wanted.length) document.getElementById("picksTitle").textContent = "接下来想吃";
 
     var pickRow = document.getElementById("picks");
     pool.forEach(function (it) {
