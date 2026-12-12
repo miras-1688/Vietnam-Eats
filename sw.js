@@ -1,5 +1,5 @@
 /* Offline shell for the static checklist. Personal data stays in IndexedDB / the sync API. */
-const CACHE_NAME = "vietnam-eats-shell-v1";
+const CACHE_NAME = "vietnam-eats-shell-v2";
 const SHELL = [
   "./",
   "./index.html",
