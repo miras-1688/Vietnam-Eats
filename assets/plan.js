@@ -626,6 +626,18 @@
       body.appendChild(sp);
     }
 
+    var mapArea = (it.area || "").split(/[\/·]/)[0].trim();
+    if (!mapArea || /^(全城|全国|夜市|早市|街头|市场|本地人家)/.test(mapArea)) {
+      mapArea = ({ bac: "河内", trung: "越南中部", nam: "越南南部", all: "越南" })[it.region || "all"];
+    }
+    var mapQuery = it.shop || [it.vn, mapArea].filter(Boolean).join(" ");
+    var mapLink = el("a", "btn", "在 Google 地图中搜索");
+    mapLink.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(mapQuery);
+    mapLink.target = "_blank";
+    mapLink.rel = "noopener noreferrer";
+    mapLink.setAttribute("aria-label", "在 Google 地图中搜索" + it.vn + "：" + mapQuery);
+    body.appendChild(mapLink);
+
     var nb = el("div", "note-block");
     nb.appendChild(el("label", null, "记一笔"));
     var ta = el("textarea");
@@ -806,6 +818,8 @@
   /* ── 走法 ── */
   function renderRoutes() {
     var wrap = document.getElementById("routesWrap");
+    var heading = document.querySelector("#routes .section-head h2");
+    if (heading) heading.textContent = HN.ROUTES.length + " 条走法";
     HN.ROUTES.forEach(function (r) {
       var d = el("div", "route");
       d.appendChild(el("h3", null, r.n));
@@ -948,6 +962,31 @@
     });
 
     var q = document.getElementById("q");
+    var reset = document.getElementById("resetFilters");
+    if (reset) reset.addEventListener("click", function () {
+      state.filter = "all";
+      state.region = "all";
+      state.when = "all";
+      state.sort = "default";
+      state.mode = "grid";
+      view = "all";
+      query = "";
+      q.value = "";
+      syncChips();
+      [
+        ["regionSeg", "r", "all"],
+        ["viewSeg", "v", "all"],
+        ["sortSeg", "s", "default"],
+        ["modeSeg", "m", "grid"],
+        ["whenSeg", "w", "all"]
+      ].forEach(function (spec) {
+        Array.prototype.forEach.call(document.getElementById(spec[0]).children, function (x) {
+          x.setAttribute("aria-pressed", x.dataset[spec[1]] === spec[2] ? "true" : "false");
+        });
+      });
+      APP.save();
+      applyFilter();
+    });
     var t = null;
     q.addEventListener("input", function () {
       clearTimeout(t);

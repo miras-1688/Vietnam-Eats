@@ -101,12 +101,15 @@
 
     <section class="grid" id="grid" aria-label="食单"></section>
     <section class="hood hidden" id="hoodView" aria-label="按街区"></section>
-    <p class="album-empty hidden" id="gridEmpty">这个筛选下什么都没有。</p>
+    <div class="filter-empty hidden" id="gridEmpty">
+      <p>没有符合条件的菜。试试清除筛选条件。</p>
+      <button class="btn" id="resetFilters" type="button">清除筛选</button>
+    </div>
     <div id="addWrap"></div>
 
     <section class="section" id="routes">
       <div class="section-head">
-        <h2>四条走法</h2>
+        <h2>7 条走法</h2>
         <span class="sub">按街区串成一串，一次出门吃一条</span>
       </div>
       <p class="lead">点路线里的菜名，会跳到那张卡片。比按单子随机挑省事。</p>
@@ -157,7 +160,7 @@
         </svg>
         <div class="ring-num">
           <b id="doneNum">0</b>
-          <span>共 <span id="totalNum">52</span> 样</span>
+          <span>共 <span id="totalNum">115</span> 样</span>
           <span id="daysNum" style="display:block;margin-top:.2rem"></span>
         </div>
       </div>

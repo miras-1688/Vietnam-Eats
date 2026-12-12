@@ -896,3 +896,9 @@ footer a:hover{color:var(--fg)}
 @media (prefers-reduced-motion: reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+.filter-empty{
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.65rem;
+  min-height:120px;padding:1.1rem;text-align:center;
+  border:1px dashed var(--line);border-radius:var(--r);color:var(--fg-3);
+}

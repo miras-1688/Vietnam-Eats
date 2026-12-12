@@ -161,19 +161,21 @@
 <main class="up">
   <details class="cloud" id="cloudBox">
     <summary><span id="cloudTag">云同步</span></summary>
-    <p>设一个密码，照片和打卡就存到云端，换设备输同一个密码就能接着用。<br>
-      密码不上传，只在你手机里算成一个空间编号。</p>
-    <input id="pw" type="password" placeholder="密码（忘了就找不回来）" autocomplete="new-password">
+    <p>密码只在本机计算空间编号，不会上传。默认服务中，同步码是云端空间的访问钥匙，拿到它的人可以读写数据；自建 Worker 设置 SHARED_KEY 后，API 还会校验 X-Key。首次登录会把本机的打卡和未同步照片导入该空间。请用长随机密码并妥善保管同步码。</p>
+    <input id="pw" type="password" placeholder="同步密码（建议 16 位以上随机密码）" autocomplete="new-password">
+    <button id="pwGenerate" type="button" class="ghost">生成随机密码</button>
     <button id="pwSave" type="button">保存并重载</button>
     <button id="codeCopy" type="button" class="ghost">复制同步码</button>
     <p id="apiNow"></p>
-    <p style="margin-top:1rem">已经有同步码了？直接粘进来，跳过密码。</p>
-    <input id="codeIn" placeholder="同步码（40 位字母数字）" autocomplete="off">
+    <p style="margin-top:1rem">已有同步码？直接粘贴即可；它可以在其他设备恢复这个空间。</p>
+    <input id="codeIn" placeholder="同步码（40 位十六进制）" autocomplete="off">
     <button id="codeSave" type="button" class="ghost">用这个同步码</button>
     <details class="adv">
-      <summary>用自己的 Worker 地址</summary>
+      <summary>自建 Worker（可选）</summary>
+      <p>填入你的 Worker 地址。若设置了 SHARED_KEY，API 操作还要填同一个 X-Key；图片链接仍由同步码保护。密钥只保存在本机浏览器。</p>
       <input id="apiUrl" placeholder="https://xxx.workers.dev" autocomplete="off">
-      <button id="apiSave" type="button">保存地址</button>
+      <input id="apiKey" type="password" placeholder="可选 X-Key（仅自建 Worker）" autocomplete="new-password">
+      <button id="apiSave" type="button">保存地址与密钥</button>
     </details>
   </details>
 

@@ -215,47 +215,7 @@
     picker.click();
   }
 
-  /* ── 图像处理：摆正 → 裁切填满 → 白边 ── */
-  function loadImage(file) {
-    return new Promise(function (resolve, reject) {
-      var url = URL.createObjectURL(file);
-      var img = new Image();
-      img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
-      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("decode")); };
-      img.src = url;
-    });
-  }
-
-  function frame(img, W, H, M) {
-    var c = document.createElement("canvas");
-    c.width = W; c.height = H;
-    var g = c.getContext("2d");
-    g.fillStyle = "#ffffff";
-    g.fillRect(0, 0, W, H);
-    var aw = W - 2 * M, ah = H - 2 * M;
-    var s = Math.max(aw / img.width, ah / img.height);
-    var dw = img.width * s, dh = img.height * s;
-    g.save();
-    g.beginPath(); g.rect(M, M, aw, ah); g.clip();
-    g.drawImage(img, M + (aw - dw) / 2, M + (ah - dh) / 2, dw, dh);
-    g.restore();
-    return c;
-  }
-
-  function toBlob(canvas, q) {
-    return new Promise(function (r) { canvas.toBlob(r, "image/jpeg", q); });
-  }
-
-  function post(url, blob) {
-    return fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "image/jpeg" },
-      body: blob
-    }).then(function (r) {
-      if (!r.ok) throw new Error("upload " + r.status);
-      return r.json();
-    });
-  }
+  /* 共用图片处理器，让拖放和手机上传使用相同的限制与画质。 */
 
   picker.addEventListener("change", function () {
     var file = picker.files && picker.files[0];
@@ -265,12 +225,8 @@
     if (btn) btn.classList.add("busy");
     toast("处理中…");
 
-    loadImage(file).then(function (img) {
-      var big = frame(img, 1600, 1200, 72);
-      var small = frame(img, 480, 360, 22);
-      return Promise.all([toBlob(big, 0.85), toBlob(small, 0.82)]);
-    }).then(function (blobs) {
-      return APP.addPhoto(id, blobs[0], blobs[1]);
+    APP.processImage(file).then(function (blobs) {
+      return APP.addPhoto(id, blobs.big, blobs.small);
     }).then(function (res) {
       return APP.loadPhotos().then(function () { return res; });
     }).then(function (res) {
@@ -280,9 +236,12 @@
       if (navigator.vibrate) navigator.vibrate(18);
     }).catch(function (e) {
       if (btn) btn.classList.remove("busy");
-      toast(e && String(e.message).indexOf("storage") >= 0
-        ? "这个浏览器不让存，换个浏览器试试"
-        : "这张图读不了，换一张试试");
+      var reason = e && e.message;
+      toast(reason === "file-too-large"
+        ? "图片不能超过 25 MB，请先压缩后再试"
+        : reason && reason.indexOf("storage") >= 0
+          ? "这个浏览器不让存，换个浏览器试试"
+          : "这张图读不了，换一张试试");
     });
   });
 
@@ -307,7 +266,9 @@
   if (pwEl) {
     var nowEl = document.getElementById("apiNow");
     var apiUrlEl = document.getElementById("apiUrl");
+    var apiKeyEl = document.getElementById("apiKey");
     apiUrlEl.value = APP.apiBase;
+    apiKeyEl.value = APP.apiKey || "";
 
     var boxEl = document.getElementById("cloudBox");
     var tagEl = document.getElementById("cloudTag");
@@ -317,7 +278,7 @@
       boxEl.classList.toggle("off", !on);
       if (on) {
         tagEl.textContent = "已连接 · 同步码 " + APP.uid.slice(0, 8) + "…";
-        nowEl.textContent = "照片和打卡都在云端，换设备输同一个密码即可。";
+        nowEl.textContent = "已连接云端。默认服务用同步码保护空间；自建 Worker 可额外要求 X-Key。";
       } else {
         tagEl.textContent = "未登录 —— 点这里，数据才能同步";
         nowEl.textContent = "";
@@ -325,23 +286,33 @@
     }
     refreshCloud();
 
+    document.getElementById("pwGenerate").addEventListener("click", function () {
+      if (!window.crypto || !crypto.getRandomValues) { toast("当前浏览器不支持随机密码生成"); return; }
+      var bytes = new Uint8Array(32);
+      crypto.getRandomValues(bytes);
+      pwEl.value = Array.prototype.map.call(bytes, function (b) {
+        return ("0" + b.toString(16)).slice(-2);
+      }).join("");
+      pwEl.focus();
+      toast("已生成 64 位随机密码；保存后记得复制同步码");
+    });
     document.getElementById("pwSave").addEventListener("click", function () {
       var pw = pwEl.value.trim();
       if (pw.length < 4) { toast("密码至少 4 位"); return; }
       if (!window.crypto || !crypto.subtle) { toast("这个浏览器不支持加密，用下面的同步码"); return; }
-      try {
-        APP.setPassword(pw).then(function (id) {
+      APP.passwordId(pw).then(function (nextId) {
+        if (APP.hasCloud() && nextId !== APP.uid &&
+            !window.confirm("这个密码会切换到另一份云端空间；本机当前打卡会同步到新空间，旧空间数据不会删除。继续吗？")) return;
+        return APP.setPassword(pw).then(function (id) {
           toast("已连接 " + id.slice(0, 8));
           location.reload();
-        }, function (e) { toast("失败了：" + (e && e.message)); });
-      } catch (e) {
-        toast("失败了：" + e.message);
-      }
+        });
+      }).catch(function (e) { toast("失败了：" + (e && e.message)); });
     });
     document.getElementById("codeSave").addEventListener("click", function () {
       var c = document.getElementById("codeIn").value.trim();
       APP.setUid(c).then(function () { location.reload(); })
-        .catch(function () { toast("同步码不对，是 40 位字母数字"); });
+        .catch(function () { toast("同步码不对，应为 40 位十六进制字符"); });
     });
     document.getElementById("codeCopy").addEventListener("click", function () {
       if (!APP.hasCloud()) { toast("先设密码"); return; }
@@ -356,6 +327,7 @@
     });
     document.getElementById("apiSave").addEventListener("click", function () {
       APP.setApi(apiUrlEl.value.trim());
+      APP.setApiKey(apiKeyEl.value);
       location.reload();
     });
   }
@@ -363,4 +335,8 @@
   APP.loadPhotos().then(function () {
     return APP.pullState();
   }).then(render);
+
+  window.addEventListener("hn-synced", function () {
+    APP.loadPhotos().then(render);
+  });
 })();

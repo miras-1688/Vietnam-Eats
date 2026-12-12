@@ -6,8 +6,7 @@
 
 **115 道越南吃食 · 北中南三区 · 边吃边打卡**
 
-纯静态页面，无框架、无构建、无后端数据库。
-手机加到主屏幕就能用，数据存在你自己的云端空间。
+纯静态页面，无框架、无构建。手机加到主屏幕就能用；在线打开一次后，菜单和路线也能离线查看。打卡保存在本机，可选云同步。
 
 [在线打开](https://miras-1688.github.io/Vietnam-Eats/) · [页面展示](#页面展示) · [怎么用](#怎么用) · [自己部署](#部署自己的) · [改内容](#改内容)
 
@@ -30,7 +29,7 @@
 </div>
 
 > [!NOTE]
-> 打开就能用，不用注册、不用装。想同步到云端就设一个密码，不设也行——数据只留在这台设备上。
+> 打开就能用，不用注册、不用装。打卡默认存在本机；想跨设备同步，再设置云端空间。
 
 ---
 
@@ -56,7 +55,7 @@
 - **115 道菜**，五个分类：粉面 / 主菜 / 街头小吃 / 咖啡饮品 / 甜点水果
 - 每道都写了：越南语名、中文名、在哪、大概多少钱、**怎么吃**
 - **两种视图**：卡片流，或按城市折叠的**街区视图**（河内 9/25、顺化、会安…）
-- **地区筛选**：北部 34 / 中部 19 / 南部 19，其余全国都有
+- **地区筛选**：北部 37 / 中部 24 / 南部 23，其余全国都有
 - **7 条走法**：老城一条线、西湖一条线、顺化小吃一日、会安岘港、西贡一日、学生区、勇气清单
 - **点单提示**：不要香菜 `không rau`、少甜 `ít đường`、phở 卖完就关门
 - **照片日记**：拍完自动处理，有照片的菜自动算吃过
@@ -66,12 +65,12 @@
 
 打开 [在线版](https://miras-1688.github.io/Vietnam-Eats/)，Safari / Chrome 里 **添加到主屏幕**，之后就当 App 用。
 
-1. **登录同步**（页面顶部那条）——输一个密码，照片和打卡就存到云端，换设备输同一个密码就接着用
+1. **登录同步**——使用同一同步密码或同步码，在设备间同步打卡与照片
 2. **食单页**点菜 → 看怎么吃 → 右下角「打卡」
 3. **手机传图页**点菜 → `＋` → 拍照
-4. 没网也能拍：先存手机里，联网后**自动补传**
+4. 首次在线打开后，页面、菜单和路线会缓存；离线照片先留在本机，联网后自动补传
 
-> 密码不上传，只在你设备里算成一个空间编号——所以**忘了就找不回来**，服务器没有备份。不设密码也能用，只是数据留在这台设备。
+> 密码本身不上传，但由它算出的同步码会随请求发送。默认共享服务中，同步码就是空间访问钥匙；自建 Worker 还可用 `SHARED_KEY` 保护 API 操作。照片链接仍依赖同步码保密。请使用随机长密码，把同步码存进密码管理器；忘记后服务器无法找回。
 
 ## 部署自己的
 
@@ -79,16 +78,18 @@
 2. Settings → Pages → Branch 选 `main`，目录 `/`
 3. 完事。纯静态，不需要服务器——**路人打开就能打卡、能传图**（存在他们自己设备上）
 
-想要跨设备的云同步，再部署一个 Cloudflare Worker（免费额度够个人用）：
+想要跨设备的云同步，再部署一个 Cloudflare Worker（免费额度够个人用）。个人 Worker 可选开启 API 密钥保护：
 
 ```bash
 cd worker
+cp wrangler.toml.example wrangler.toml
 npx wrangler login
 npx wrangler kv namespace create FOOD   # 把返回的 id 填进 wrangler.toml
+npx wrangler secret put SHARED_KEY   # 可选：设置 /api/* 额外密钥
 npx wrangler deploy
 ```
 
-把 `assets/app.js` 里的 `DEFAULT_API` 换成你的 Worker 地址，push 一次即可。
+在「手机传图 → 云同步 → 自建 Worker」里填写 Worker 地址；若设置了 `SHARED_KEY`，也填入同一个 X-Key。密钥只保存在本机浏览器。
 
 ## 本地跑
 
@@ -119,7 +120,7 @@ Windows 也可以双击 `start.bat`，它会打印一个局域网地址，手机
 
 ## 照片
 
-仓库里**不带照片**——清单是公共的，照片各拍各的。你拍的在你自己设备或你自己的云端空间里。
+仓库里的六张菜品卡片图是文档示例；**个人相册照片不会提交到仓库**，只保存在你的设备或可选的云端空间。
 
 想让照片和站点风格一致，有脚本：
 
@@ -145,11 +146,11 @@ tools/                                 图标、照片加工、缩略图、上�
 
 ## English
 
-A hand-written checklist of **115 Vietnamese dishes** — north, central and south — with 7 walking routes, ordering tips and a photo journal. Static HTML/CSS/JS, no framework, no build step.
+A Vietnamese food checklist with 115 dishes, seven routes, check-ins and a photo journal. Static HTML/CSS/JS with no build step; after the first online visit, the pages, menu and routes are available offline.
 
 **Live:** https://miras-1688.github.io/Vietnam-Eats/
 
-Open it, add to home screen, set a password to sync across devices. Each visitor gets their own space; photos are stored per-user in Cloudflare KV and never in this repo.
+Cloud sync is optional. The sync code is a bearer credential: anyone who has it can read and change that space. Use a long random password and keep the code in a password manager. Personal photos are not committed to this repository.
 
 ## 贡献者
 

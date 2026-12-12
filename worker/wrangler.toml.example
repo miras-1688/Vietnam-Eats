@@ -7,6 +7,5 @@ compatibility_date = "2025-01-01"
 binding = "FOOD"
 id = "在这里填 KV 命名空间 id"
 
-# 可选：设一个共享密钥，前端要带 X-Key 才给访问
-# [vars]
-# SHARED_KEY = "换成一串你自己的随机字符"
+# 可选：保护私有 Worker 的 /api/* 接口（同步码仍需妥善保管）
+# npx wrangler secret put SHARED_KEY

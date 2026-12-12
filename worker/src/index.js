@@ -1,7 +1,8 @@
 /**
  * Vietnam Eats · Cloudflare Worker
  * KV 绑定的名字：FOOD
- * 环境变量：SHARED_KEY（可选，设了就要带 X-Key 头）
+ * 可选机密：SHARED_KEY（保护 /api/*，用 `wrangler secret put SHARED_KEY` 设置）
+ * X-User 是空间访问码；请妥善保管。图片 URL 仍由该访问码保护。
  *
  * 接口和本地 server.js 一致，前端换 base URL 即可。
  */
@@ -31,6 +32,13 @@ function idOf(name) {
   return stem.includes("__") ? stem.split("__")[0] : stem;
 }
 
+function sameSecret(a, b) {
+  if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -44,6 +52,9 @@ export default {
 
     if (path.startsWith("/api/")) {
       if (!/^[a-f0-9]{16,64}$/.test(uid)) return json({ error: "no user" }, 401);
+      if (env.SHARED_KEY && !sameSecret(request.headers.get("X-Key"), env.SHARED_KEY)) {
+        return json({ error: "bad key" }, 403);
+      }
     }
     /* 图片路径也要归属校验，避免猜到别人文件名 */
     const imgUser = (url.searchParams.get("u") || "").toLowerCase();
@@ -57,7 +68,7 @@ export default {
         const v = await env.FOOD.get("u" + imgUid + ":t:" + name, "arrayBuffer");
         if (!v) return new Response("404", { status: 404, headers: CORS });
         return new Response(v, {
-          headers: { ...CORS, "Content-Type": "image/jpeg", "Cache-Control": "public, max-age=86400" }
+          headers: { ...CORS, "Content-Type": "image/jpeg", "Cache-Control": "private, max-age=86400" }
         });
       }
       if (path.startsWith("/images/")) {
@@ -65,7 +76,7 @@ export default {
         const v = await env.FOOD.get("u" + imgUid + ":p:" + name, "arrayBuffer");
         if (!v) return new Response("404", { status: 404, headers: CORS });
         return new Response(v, {
-          headers: { ...CORS, "Content-Type": "image/jpeg", "Cache-Control": "public, max-age=86400" }
+          headers: { ...CORS, "Content-Type": "image/jpeg", "Cache-Control": "private, max-age=86400" }
         });
       }
 

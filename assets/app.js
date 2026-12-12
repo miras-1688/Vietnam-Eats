@@ -12,6 +12,7 @@ window.APP = (function () {
     try { return localStorage.getItem(k) || ""; } catch (e) { return ""; }
   }
   var apiBase = (getCfg("hn-api") || DEFAULT_API).replace(/\/+$/, "");
+  var apiKey = getCfg("hn-key");
   var uid = getCfg("hn-uid");
 
   /* 带 ?u=<同步码> 打开就直接登录，登录后把参数从地址栏抹掉 */
@@ -31,7 +32,10 @@ window.APP = (function () {
   function api(path) { return uid ? apiBase + path : path; }
   function apiHeaders(extra) {
     var h = extra || {};
-    if (uid) h["X-User"] = uid;
+    if (uid) {
+      h["X-User"] = uid;
+      if (apiKey) h["X-Key"] = apiKey;
+    }
     return h;
   }
   function hasCloud() { return !!uid; }
@@ -39,14 +43,26 @@ window.APP = (function () {
     try { localStorage.setItem("hn-api", (base || DEFAULT_API).replace(/\/+$/, "")); } catch (e) {}
     apiBase = (base || DEFAULT_API).replace(/\/+$/, "");
   }
+  function setApiKey(key) {
+    apiKey = String(key || "").trim();
+    try {
+      if (apiKey) localStorage.setItem("hn-key", apiKey);
+      else localStorage.removeItem("hn-key");
+    } catch (e) {}
+  }
   /* 把密码变成一串固定长度的 id，密码本身不落盘 */
-  function setPassword(pw) {
+  function passwordId(pw) {
     var enc = new TextEncoder().encode("vn-eats|" + pw);
     return crypto.subtle.digest("SHA-256", enc).then(function (buf) {
       var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) {
         return ("0" + b.toString(16)).slice(-2);
       }).join("");
-      uid = hex.slice(0, 40);
+      return hex.slice(0, 40);
+    });
+  }
+  function setPassword(pw) {
+    return passwordId(pw).then(function (nextUid) {
+      uid = nextUid;
       try { localStorage.setItem("hn-uid", uid); } catch (e) {}
       serverOk = false;
       return uid;
@@ -106,14 +122,14 @@ window.APP = (function () {
   }
   var t = null;
   function pushState() {
-    if (!serverOk) return;
+    if (!serverOk) return Promise.resolve(false);
     try {
-      fetch(api("/api/state"), {
+      return fetch(api("/api/state"), {
         method: "POST",
         headers: apiHeaders({ "Content-Type": "application/json" }),
         body: JSON.stringify(state)
-      }).catch(function () {});
-    } catch (e) {}
+      }).then(function (r) { return r.ok; }).catch(function () { return false; });
+    } catch (e) { return Promise.resolve(false); }
   }
   function save() {
     state.updatedAt = Date.now();
@@ -136,7 +152,9 @@ window.APP = (function () {
     return fetch(api("/api/state"), { cache: "no-store", headers: apiHeaders() })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (remote) {
-        if (!remote || !remote.eaten) return;
+        if (!remote || !remote.eaten) {
+          return pushState();
+        }
         var lt = state.updatedAt || 0, rt = remote.updatedAt || 0;
         if (rt > lt) {
           state.eaten = remote.eaten || {};
@@ -147,7 +165,7 @@ window.APP = (function () {
           state.updatedAt = rt;
           try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
         } else if (lt > rt) {
-          pushState();
+          return pushState();
         }
       })
       .catch(function () {});
@@ -322,6 +340,7 @@ window.APP = (function () {
   var thumbMap = {};   // url -> thumbUrl
   var entries = {};    // id -> [{url, thumb, source, key, name, ts}]
   var serverOk = false; // 上次探测：本地服务在不在
+  var flushInFlight = false;
 
   function openDB() {
     if (dbP) return dbP;
@@ -402,6 +421,7 @@ window.APP = (function () {
       var byId = {};
       recs.forEach(function (rec) {
         if (!rec || !rec.blob) return;
+        if (rec.owner && uid && rec.owner !== uid) return;
         if (!byId[rec.id]) byId[rec.id] = [];
         byId[rec.id].push(rec);
       });
@@ -513,7 +533,8 @@ window.APP = (function () {
   function saveLocal(id, big, small, pending) {
     var name = id + "__" + Date.now().toString(36) + ".jpg";
     return withTimeout(dbPut("photos", {
-      key: name, id: id, ts: Date.now(), blob: big, thumb: small, pending: !!pending
+      key: name, id: id, ts: Date.now(), blob: big, thumb: small,
+      pending: !!pending, owner: pending && uid ? uid : ""
     }), 3000, false)
       .then(function (ok) {
         if (!ok) throw new Error("storage");
@@ -541,6 +562,8 @@ window.APP = (function () {
     return new Promise(function (r) { canvas.toBlob(r, "image/jpeg", q); });
   }
   function processImage(file) {
+    if (!file || typeof file.size !== "number") return Promise.reject(new Error("no-file"));
+    if (file.size > 25 * 1024 * 1024) return Promise.reject(new Error("file-too-large"));
     return new Promise(function (resolve, reject) {
       var url = URL.createObjectURL(file);
       var img = new Image();
@@ -564,7 +587,8 @@ window.APP = (function () {
 
   /* 联网后把待传的照片补上去 */
   function flushPending() {
-    if (!hasCloud()) return Promise.resolve(0);
+    if (!hasCloud() || flushInFlight) return Promise.resolve(0);
+    flushInFlight = true;
     return fetch(api("/api/photos"), { cache: "no-store", headers: apiHeaders() })
       .then(function (r) { return r.ok; })
       .catch(function () { return false; })
@@ -572,7 +596,10 @@ window.APP = (function () {
         if (!ok) return 0;
         serverOk = true;
         return dbAll("photos").then(function (recs) {
-          var todo = (recs || []).filter(function (r) { return r && r.pending; });
+          var todo = (recs || []).filter(function (r) {
+            if (!r || !r.blob || (r.owner && r.owner !== uid)) return false;
+            return !!r.pending || !r.owner;
+          });
           var done = 0;
           return todo.reduce(function (chain, rec) {
             return chain.then(function () {
@@ -601,7 +628,12 @@ window.APP = (function () {
           try { window.dispatchEvent(new CustomEvent("hn-synced", { detail: { n: n } })); } catch (e) {}
           toast(n + " 张照片补传好了");
         }
+        flushInFlight = false;
         return n;
+      })
+      .catch(function () {
+        flushInFlight = false;
+        return 0;
       });
   }
 
@@ -660,32 +692,61 @@ window.APP = (function () {
 
   /* ── 搜索 ── */
   function searchItems(q) {
-    q = (q || "").trim().toLowerCase();
+    q = (q || "").trim();
     if (!q) return [];
     var norm = function (s) {
       return (s || "").toLowerCase()
         .normalize("NFD").replace(/[̀-ͯ]/g, "")
-        .replace(/đ/g, "d");
+        .replace(/đ/g, "d").replace(/\s+/g, " ").trim();
     };
-    var nq = norm(q);
-    return allItems().filter(function (it) {
-      return norm(it.vn).indexOf(nq) > -1
-        || norm(it.zh).indexOf(nq) > -1
-        || norm(it.area).indexOf(nq) > -1
-        || norm(it.vn).replace(/\s+/g, "").indexOf(nq.replace(/\s+/g, "")) > -1;
-    }).slice(0, 7);
+    var nq = norm(q), compactQ = nq.replace(/\s/g, "");
+    return allItems().map(function (it, index) {
+      var fields = [
+        { value: it.vn, weight: 0 },
+        { value: it.zh, weight: 1 },
+        { value: it.area, weight: 2 },
+        { value: it.shop, weight: 3 },
+        { value: it.tip, weight: 4 }
+      ];
+      var score = Infinity;
+      fields.forEach(function (field) {
+        if (!field.value) return;
+        var value = norm(field.value);
+        var compact = value.replace(/\s/g, "");
+        if (value === nq || compact === compactQ) score = Math.min(score, field.weight);
+        else if (value.indexOf(nq) === 0 || compact.indexOf(compactQ) === 0) {
+          score = Math.min(score, 10 + field.weight);
+        } else if (value.indexOf(nq) > -1 || compact.indexOf(compactQ) > -1) {
+          score = Math.min(score, 20 + field.weight);
+        }
+      });
+      return { item: it, index: index, score: score };
+    }).filter(function (hit) {
+      return hit.score < Infinity;
+    }).sort(function (a, b) {
+      return a.score - b.score || a.index - b.index;
+    }).slice(0, 7).map(function (hit) {
+      return hit.item;
+    });
   }
 
   function mountSearch(input, opts) {
     opts = opts || {};
     var box = document.createElement("div");
     box.className = "suggest hidden";
+    box.id = (input.id || "search") + "-suggest";
+    box.setAttribute("role", "listbox");
+    input.setAttribute("aria-autocomplete", "list");
+    input.setAttribute("aria-controls", box.id);
+    input.setAttribute("aria-expanded", "false");
     input.parentNode.appendChild(box);
     var active = -1, results = [];
 
     function render(list) {
       results = list;
       active = -1;
+      input.setAttribute("aria-expanded", "true");
+      input.removeAttribute("aria-activedescendant");
       box.textContent = "";
       if (!list.length) {
         var e = document.createElement("div");
@@ -697,6 +758,8 @@ window.APP = (function () {
           var b = document.createElement("button");
           b.type = "button";
           b.dataset.i = i;
+          b.id = box.id + "-" + i;
+          b.setAttribute("role", "option");
           var v = document.createElement("span"); v.className = "sv"; v.textContent = it.vn;
           var z = document.createElement("span"); z.className = "sz"; z.textContent = it.zh;
           b.appendChild(v); b.appendChild(z);
@@ -706,7 +769,12 @@ window.APP = (function () {
       }
       box.classList.remove("hidden");
     }
-    function hide() { box.classList.add("hidden"); active = -1; }
+    function hide() {
+      box.classList.add("hidden");
+      input.setAttribute("aria-expanded", "false");
+      input.removeAttribute("aria-activedescendant");
+      active = -1;
+    }
     function pick(it) {
       hide(); input.value = "";
       if (opts.onPick) opts.onPick(it);
@@ -717,6 +785,7 @@ window.APP = (function () {
       Array.prototype.forEach.call(box.children, function (c, i) {
         if (c.dataset) c.setAttribute("aria-selected", i === active ? "true" : "false");
       });
+      if (results[active]) input.setAttribute("aria-activedescendant", box.id + "-" + active);
     }
     input.addEventListener("input", function () {
       var q = input.value.trim();
@@ -791,7 +860,7 @@ window.APP = (function () {
       '<div class="authbox">' +
       '<button class="x" type="button" aria-label="关闭">×</button>' +
       '<h2>进入你的食单</h2>' +
-      '<p>输入你设过的密码，回到自己的照片和打卡。<br>没设过就现在设一个，别人看不到你的内容。</p>' +
+      '<p>输入同步密码，回到自己的照片和打卡。首次使用可在「手机传图」页生成随机密码；同步码不要分享给别人。</p>' +
       '<input type="password" id="authPw" placeholder="密码（至少 4 位）" autocomplete="current-password">' +
       '<button class="go" type="button">进入</button>' +
       '<p class="err"></p>' +
@@ -867,14 +936,21 @@ window.APP = (function () {
   window.addEventListener("online", function () { flushPending(); });
   setTimeout(function () { if (hasCloud()) flushPending(); }, 3000);
 
+  /* First visit online caches the app shell so the checklist opens without a connection. */
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    navigator.serviceWorker.register(new URL("./sw.js", document.baseURI).href)
+      .catch(function () {});
+  }
+
   return {
     get state() { return state; },
     allItems: allItems, byId: byId, catName: catName, doneCount: doneCount,
     isEaten: isEaten, setEaten: setEaten, setAxis: setAxis,
     load: load, save: save, saveNow: saveNow, pullState: pullState,
-    setApi: setApi, setPassword: setPassword, setUid: setUid, signOut: signOut, hasCloud: hasCloud,
+    setApi: setApi, setApiKey: setApiKey, passwordId: passwordId, setPassword: setPassword, setUid: setUid, signOut: signOut, hasCloud: hasCloud,
     get uid() { return uid; },
     get apiBase() { return apiBase; },
+    get apiKey() { return apiKey; },
     initTheme: initTheme, initSky: initSky,
     toast: toast, openLightbox: openLightbox, closeLightbox: closeLightbox,
     loadPhotos: loadPhotos, photoOf: photoOf, photoEntries: photoEntries, thumb: thumb,

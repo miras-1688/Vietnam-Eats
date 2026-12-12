@@ -6,8 +6,8 @@
 
 **115 món ăn Việt · ba miền Bắc – Trung – Nam · ăn đến đâu đánh dấu đến đó**
 
-Trang tĩnh thuần HTML/CSS/JS, không framework, không bước build, không backend.
-Mở trên điện thoại, thêm vào màn hình chính là dùng được như một ứng dụng.
+Trang tĩnh thuần HTML/CSS/JS, không framework, không bước build.
+Sau lần mở online đầu tiên, có thể xem danh sách và lộ trình khi offline.
 
 [**Mở bản online**](https://miras-1688.github.io/Vietnam-Eats/) · [Giao diện](#giao-diện) · [Cách dùng](#cách-dùng) · [Tự triển khai](#tự-triển-khai)
 
@@ -60,9 +60,9 @@ Mở [bản online](https://miras-1688.github.io/Vietnam-Eats/), trong Safari/Ch
 1. **Đăng nhập đồng bộ** (thanh trên cùng) — nhập một mật khẩu, ảnh và các món đã ăn sẽ lưu lên cloud
 2. **Trang danh sách** — chạm vào món, xem cách ăn, bấm "đánh dấu"
 3. **Trang tải ảnh** — chạm món → `＋` → chụp ảnh
-4. Không có mạng vẫn chụp được: ảnh lưu tạm trên máy và **tự tải lên khi có mạng**
+4. Sau lần mở online đầu tiên, danh sách và lộ trình có thể xem offline; ảnh mới được giữ trên máy rồi **tự tải lên khi có mạng**
 
-> Mật khẩu không được gửi lên máy chủ, chỉ dùng để tạo một mã không gian riêng — nên **quên là mất**, không có cách khôi phục.
+> Mật khẩu không được gửi lên máy chủ, nhưng mã đồng bộ được gửi theo yêu cầu và là chìa khóa truy cập không gian. Với dịch vụ mặc định, ai có mã đều có thể truy cập và thay đổi dữ liệu; Worker riêng có thể dùng `SHARED_KEY` để bảo vệ các API. Hãy dùng mật khẩu ngẫu nhiên dài, lưu mã trong trình quản lý mật khẩu. Máy chủ không thể khôi phục nếu bạn quên.
 
 ## Tự triển khai
 
@@ -74,12 +74,14 @@ Muốn đồng bộ nhiều thiết bị thì triển khai thêm một Cloudflar
 
 ```bash
 cd worker
+cp wrangler.toml.example wrangler.toml
 npx wrangler login
 npx wrangler kv namespace create FOOD   # điền id trả về vào wrangler.toml
+npx wrangler secret put SHARED_KEY     # tùy chọn: bảo vệ API riêng
 npx wrangler deploy
 ```
 
-Đổi `DEFAULT_API` trong `assets/app.js` thành địa chỉ Worker của bạn, push một lần là xong.
+Trong trang tải ảnh → đồng bộ cloud → Worker riêng, nhập địa chỉ Worker và X-Key nếu bạn đã đặt `SHARED_KEY`.
 
 ## Chạy trên máy
 
@@ -107,7 +109,7 @@ Toàn bộ món nằm trong `assets/data.js`:
 
 ## Ảnh
 
-Repo **không chứa ảnh** — danh sách là của chung, ảnh thì mỗi người tự chụp.
+Repo có ảnh minh họa cho tài liệu; **ảnh cá nhân của bạn không được đưa lên repo**, chỉ lưu trên thiết bị hoặc cloud tùy chọn.
 
 ## Người đóng góp
 
