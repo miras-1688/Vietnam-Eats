@@ -30,12 +30,18 @@
 
 这些是食单里已经打卡的六道菜品卡片。照片区域做了轻度提亮和色彩校正，菜名、价位和卡片说明保留原样。
 
-| **牛肉河粉 · Phở bò** | **烤肉米线 · Bún chả** | **顺化牛肉粉 · Bún bò Huế** |
-|:--:|:--:|:--:|
-| <img src="docs/showcase/pho-bo.jpg" width="220" alt="越南牛肉河粉 Phở bò 菜品卡片案例"> | <img src="docs/showcase/bun-cha.jpg" width="220" alt="越南烤肉米线 Bún chả 菜品卡片案例"> | <img src="docs/showcase/bun-bo-hue.jpg" width="220" alt="顺化牛肉粉 Bún bò Huế 菜品卡片案例"> |
-| **鸡肉河粉 · Phở gà** | **鸡丝粉丝 · Miến gà** | **碎米饭 · Cơm tấm** |
-|:--:|:--:|:--:|
-| <img src="docs/showcase/pho-ga.jpg" width="220" alt="越南鸡肉河粉 Phở gà 菜品卡片案例"> | <img src="docs/showcase/mien-ga.jpg" width="220" alt="越南鸡丝粉丝 Miến gà 菜品卡片案例"> | <img src="docs/showcase/com-tam.jpg" width="220" alt="越南碎米饭 Cơm tấm 菜品卡片案例"> |
+<table>
+  <tr>
+    <td align="center"><strong>牛肉河粉 · Phở bò</strong><br><img src="docs/showcase/pho-bo.jpg" width="220" alt="越南牛肉河粉 Phở bò 菜品卡片案例"></td>
+    <td align="center"><strong>烤肉米线 · Bún chả</strong><br><img src="docs/showcase/bun-cha.jpg" width="220" alt="越南烤肉米线 Bún chả 菜品卡片案例"></td>
+    <td align="center"><strong>顺化牛肉粉 · Bún bò Huế</strong><br><img src="docs/showcase/bun-bo-hue.jpg" width="220" alt="顺化牛肉粉 Bún bò Huế 菜品卡片案例"></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>鸡肉河粉 · Phở gà</strong><br><img src="docs/showcase/pho-ga.jpg" width="220" alt="越南鸡肉河粉 Phở gà 菜品卡片案例"></td>
+    <td align="center"><strong>鸡丝粉丝 · Miến gà</strong><br><img src="docs/showcase/mien-ga.jpg" width="220" alt="越南鸡丝粉丝 Miến gà 菜品卡片案例"></td>
+    <td align="center"><strong>碎米饭 · Cơm tấm</strong><br><img src="docs/showcase/com-tam.jpg" width="220" alt="越南碎米饭 Cơm tấm 菜品卡片案例"></td>
+  </tr>
+</table>
 
 ## 页面一览
 
