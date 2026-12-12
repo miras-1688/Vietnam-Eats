@@ -20,6 +20,19 @@
 
 简体中文 · [English](#english) · [Tiếng Việt](README.vi.md)
 
+![菜品](https://img.shields.io/badge/菜品-115-D9A94A?style=flat-square)
+![覆盖](https://img.shields.io/badge/覆盖-北部·中部·南部-D9A94A?style=flat-square)
+![走法](https://img.shields.io/badge/走法-7-D9A94A?style=flat-square)
+![分类](https://img.shields.io/badge/分类-粉面·主菜·小吃·饮品·甜点-2B2B2B?style=flat-square)
+
+![静态](https://img.shields.io/badge/纯静态-无构建步-2B2B2B?style=flat-square)
+![零依赖](https://img.shields.io/badge/依赖-0-2B2B2B?style=flat-square)
+![云同步](https://img.shields.io/badge/云同步-Cloudflare%20KV-F38020?style=flat-square)
+![手机](https://img.shields.io/badge/手机-底部导航·离线传图-54BA97?style=flat-square)
+
+![license](https://img.shields.io/badge/license-MIT-3DA639?style=flat-square)
+![page](https://img.shields.io/badge/GitHub%20Pages-在线-2B2B2B?style=flat-square)
+
 </div>
 
 | 🥢 按地区和街区找菜 | 🗺️ 跟着路线去吃 | 📸 留下每一顿 |
@@ -28,7 +41,7 @@
 
 ## 美食展示｜真实菜品案例
 
-这些是食单里已经打卡的六道菜品卡片。照片区域做了轻度提亮和色彩校正，菜名、价位和卡片说明保留原样。
+从牛肉河粉到顺化牛肉粉，看看越南各地的经典风味。每张菜品卡都附有越南语名称、参考价位和实用吃法提示。
 
 <table>
   <tr>
