@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" viewBox="0 0 920 420" role="img" aria-labelledby="title desc">
+<title id="title">越南食单玻璃风格介绍</title>
+<desc id="desc">越南美食清单：115道菜，覆盖北部、中部、南部，有7条路线、五类菜品、收藏打卡、离线传图与可选云同步。</desc>
+<defs>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eef8ff" stop-opacity=".17"/><stop offset=".48" stop-color="#94cfff" stop-opacity=".08"/><stop offset="1" stop-color="#f4c85c" stop-opacity=".13"/></linearGradient>
+ <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".76"/><stop offset=".45" stop-color="#c8e5ff" stop-opacity=".22"/><stop offset=".75" stop-color="#efc259" stop-opacity=".56"/><stop offset="1" stop-color="#fff" stop-opacity=".38"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4d987" stop-opacity=".88"/><stop offset="1" stop-color="#c48d2c" stop-opacity=".68"/></linearGradient>
+ <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#fff" stop-opacity=".66"/><stop offset=".78" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <filter id="glow" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="8"/></filter>
+ <filter id="shadow" x="-20%" y="-25%" width="140%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#020617" flood-opacity=".35"/></filter>
+</defs>
+<g filter="url(#glow)" opacity=".7"><ellipse cx="280" cy="65" rx="240" ry="42" fill="#59c5ff" fill-opacity=".18"/><ellipse cx="660" cy="185" rx="190" ry="30" fill="#efbf57" fill-opacity=".14"/></g>
+<g filter="url(#shadow)">
+ <rect class="panel" x="20" y="8" width="880" height="132" rx="26"/>
+ <path class="panel-shine" d="M46 9H874"/>
+ <text class="tagline" x="460" y="48" text-anchor="middle">越南旅行的下一顿，从这里开始。</text>
+ <text class="summary" x="460" y="75" text-anchor="middle">115 道越南美食 · 北中南分区 · 7 条城市路线 · 收藏、打卡和照片日记</text>
+ <rect class="cta" x="352" y="91" width="216" height="34" rx="17"/>
+ <path class="cta-shine" d="M370 92H550"/>
+ <text class="cta-text" x="460" y="113" text-anchor="middle">立即打开在线食单　↗</text>
+</g>
+<g transform="translate(118 154)">
+ <rect class="chip" width="120" height="34" rx="14"/>
+ <path class="shine" d="M13 1.4H107"/>
+ <path class="divider" d="M48 9V25"/>
+ <text class="label" x="12" y="22">菜品</text>
+ <text class="value" x="56" y="22">115</text>
+</g>
+<g transform="translate(250 154)">
+ <rect class="chip" width="190" height="34" rx="14"/>
+ <path class="shine" d="M13 1.4H177"/>
+ <path class="divider" d="M48 9V25"/>
+ <text class="label" x="12" y="22">覆盖</text>
+ <text class="value" x="56" y="22">北部·中部·南部</text>
+</g>
+<g transform="translate(452 154)">
+ <rect class="chip" width="92" height="34" rx="14"/>
+ <path class="shine" d="M13 1.4H79"/>
+ <path class="divider" d="M48 9V25"/>
+ <text class="label" x="12" y="22">走法</text>
+ <text class="value" x="56" y="22">7</text>
+</g>
+<g transform="translate(556 154)">
+ <rect class="chip" width="246" height="34" rx="14"/>
+ <path class="shine" d="M13 1.4H233"/>
+ <path class="divider" d="M48 9V25"/>
+ <text class="label" x="12" y="22">分类</text>
+ <text class="value" x="56" y="22">粉面·主菜·小吃·饮品·甜点</text>
+</g>
+<g transform="translate(116 197)">
+ <rect class="chip" width="166" height="34" rx="14"/>
+ <path class="shine" d="M13 1.4H153"/>
+ <path class="divider" d="M62 9V25"/>
+ <text class="label" x="12" y="22">纯静态</text>
+ <text class="value" x="70" y="22">无构建步</text>
+</g>
+<g transform="translate(294 197)">
+ <rect class="chip" width="96" height="34" rx="14"/>
+ <path class="shine" d="M13 1.4H83"/>
+ <path class="divider" d="M46 9V25"/>
+ <text class="label" x="12" y="22">依赖</text>
+ <text class="value" x="54" y="22">0</text>
+</g>
+<g transform="translate(402 197)">
+ <rect class="chip" width="190" height="34" rx="14"/>
+ <path class="shine" d="M13 1.4H177"/>
+ <path class="divider" d="M58 9V25"/>
+ <text class="label" x="12" y="22">云同步</text>
+ <text class="value" x="66" y="22">Cloudflare KV</text>
+</g>
+<g transform="translate(604 197)">
+ <rect class="chip" width="210" height="34" rx="14"/>
+ <path class="shine" d="M13 1.4H197"/>
+ <path class="divider" d="M48 9V25"/>
+ <text class="label" x="12" y="22">手机</text>
+ <text class="value" x="56" y="22">底部导航·离线传图</text>
+</g>
+<g transform="translate(284 240)">
+ <rect class="chip" width="136" height="34" rx="14"/>
+ <path class="shine" d="M13 1.4H123"/>
+ <path class="divider" d="M58 9V25"/>
+ <text class="label" x="12" y="22">license</text>
+ <text class="value" x="66" y="22">MIT</text>
+</g>
+<g transform="translate(436 240)">
+ <rect class="chip" width="206" height="34" rx="14"/>
+ <path class="shine" d="M13 1.4H193"/>
+ <path class="divider" d="M112 9V25"/>
+ <text class="label" x="12" y="22">GitHub Pages</text>
+ <text class="value" x="120" y="22">在线</text>
+</g>
+<g transform="translate(24 291)">
+ <rect class="card" width="280" height="112" rx="20"/><circle class="icon-ring" cx="37" cy="35" r="17"/>
+ <path class="icon" d="M37 24c-5 0-9 4-9 9 0 7 9 16 9 16s9-9 9-16c0-5-4-9-9-9zm0 12a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
+ <text class="card-title" x="64" y="40">按地区和街区找菜</text>
+ <text class="card-copy" x="18" y="72"><tspan x="18">查看越南语菜名、参考价位和吃法提示，</tspan><tspan x="18" dy="18">按北部、中部、南部或城市街区筛选。</tspan></text>
+</g>
+<g transform="translate(320 291)">
+ <rect class="card" width="280" height="112" rx="20"/><circle class="icon-ring" cx="37" cy="35" r="17"/>
+ <path class="icon" d="M28 42l8-12 7 7 8-12M28 42h24M28 42v-5"/>
+ <circle class="icon-dot" cx="28" cy="42" r="3"/><circle class="icon-dot" cx="36" cy="30" r="3"/><circle class="icon-dot" cx="43" cy="37" r="3"/><circle class="icon-dot" cx="51" cy="25" r="3"/>
+ <text class="card-title" x="64" y="40">跟着路线去吃</text>
+ <text class="card-copy" x="18" y="72"><tspan x="18">从河内老城到顺化、会安和西贡，</tspan><tspan x="18" dy="18">挑一条顺路的城市美食路线。</tspan></text>
+</g>
+<g transform="translate(616 291)">
+ <rect class="card" width="280" height="112" rx="20"/><circle class="icon-ring" cx="37" cy="35" r="17"/>
+ <path class="icon" d="M27 31h5l3-4h8l3 4h5v16H27z"/><circle class="icon" cx="39" cy="39" r="5"/>
+ <text class="card-title" x="64" y="40">留下每一顿</text>
+ <text class="card-copy" x="18" y="72"><tspan x="18">收藏想吃的菜，打卡吃过的菜，</tspan><tspan x="18" dy="18">再用照片写成自己的美食日记。</tspan></text>
+</g>
+<style>
+ .panel,.card,.chip{fill:url(#glass);stroke:url(#edge);stroke-width:1.15}
+ .panel,.card,.chip{filter:url(#shadow)}
+ .panel-shine,.shine{fill:none;stroke:url(#shine);stroke-width:1.2;stroke-linecap:round}
+ .card{fill-opacity:.94}
+ .cta{fill:url(#gold);stroke:#fff4d5;stroke-opacity:.72;stroke-width:1}
+ .cta-shine{fill:none;stroke:#fff;stroke-opacity:.62;stroke-width:1;stroke-linecap:round}
+ .tagline{fill:#fff9eb;font:700 24px Arial,"Microsoft YaHei",sans-serif}
+ .summary{fill:#d8e6f2;font:500 14px Arial,"Microsoft YaHei",sans-serif}
+ .cta-text{fill:#1d2530;font:700 14px Arial,"Microsoft YaHei",sans-serif}
+ .label{fill:#d7e6f3;font:500 12px Arial,"Microsoft YaHei",sans-serif}
+ .value{fill:#fff8e8;font:600 12px Arial,"Microsoft YaHei",sans-serif}
+ .divider{fill:none;stroke:#fff;stroke-opacity:.23;stroke-width:1}
+ .card-title{fill:#fff8e8;font:650 15px Arial,"Microsoft YaHei",sans-serif}
+ .card-copy{fill:#d6e3ee;font:400 12px Arial,"Microsoft YaHei",sans-serif}
+ .icon-ring{fill:#e5b84d;fill-opacity:.15;stroke:#f0cb6c;stroke-opacity:.64}
+ .icon{fill:none;stroke:#f5d27a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ .icon-dot{fill:#f5d27a}
+</style>
+</svg>
