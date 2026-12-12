@@ -86,6 +86,7 @@ window.APP = (function () {
   var state = {
     eaten: {},
     uneaten: {},
+    wanted: {},
     notes: {},
     custom: [],
     filter: "all",
@@ -109,6 +110,7 @@ window.APP = (function () {
     if (o && typeof o === "object") {
       if (o.eaten && typeof o.eaten === "object") state.eaten = o.eaten;
       if (o.uneaten && typeof o.uneaten === "object") state.uneaten = o.uneaten;
+      if (o.wanted && typeof o.wanted === "object") state.wanted = o.wanted;
       if (o.notes && typeof o.notes === "object") state.notes = o.notes;
       if (Array.isArray(o.custom)) state.custom = o.custom;
       if (typeof o.filter === "string") state.filter = o.filter;
@@ -159,6 +161,7 @@ window.APP = (function () {
         if (rt > lt) {
           state.eaten = remote.eaten || {};
           state.uneaten = remote.uneaten || {};
+          state.wanted = remote.wanted || {};
           state.notes = remote.notes || {};
           state.custom = remote.custom || [];
           if (remote.target) state.target = remote.target;
