@@ -104,6 +104,15 @@
       tick.classList.add("stamp");
       setTimeout(function () { tick.classList.remove("stamp"); }, 360);
     });
+    var want = el("button", "wishbtn", "♡ 想吃");
+    want.type = "button";
+    want.setAttribute("aria-label", "把 " + it.zh + " 加入想吃清单");
+    want.setAttribute("aria-pressed", "false");
+    want.addEventListener("click", function (e) {
+      e.stopPropagation();
+      toggleWanted(it.id);
+    });
+    foot.appendChild(want);
     foot.appendChild(tick);
 
     var mini = el("div", "mini");
@@ -172,6 +181,14 @@
     if (!c) return;
     var done = APP.isEaten(id);
     c.classList.toggle("done", done);
+    var wanted = !!(state.wanted && state.wanted[id]);
+    c.classList.toggle("wanted", wanted);
+    var wish = c.querySelector(".wishbtn");
+    if (wish) {
+      wish.setAttribute("aria-pressed", wanted ? "true" : "false");
+      wish.textContent = wanted ? "♥ 已想吃" : "♡ 想吃";
+      wish.setAttribute("aria-label", wanted ? "从想吃清单移除" : "加入想吃清单");
+    }
     var tick = c.querySelector(".tickbtn");
     tick.setAttribute("aria-pressed", done ? "true" : "false");
     tick.lastChild.textContent = done ? "已吃" : "打卡";
@@ -214,6 +231,7 @@
     }
     if (view === "left" && APP.isEaten(it.id)) return false;
     if (view === "done" && !APP.isEaten(it.id)) return false;
+    if (view === "want" && !(state.wanted && state.wanted[it.id])) return false;
     if (query) {
       var q = norm(query);
       if (norm(it.vn).indexOf(q) < 0 && norm(it.zh).indexOf(q) < 0 && norm(it.area).indexOf(q) < 0) return false;
@@ -259,7 +277,9 @@
 
     if (!order.length) {
       var p = el("p", "album-empty");
-      p.textContent = "这个筛选下什么都没有。";
+      p.textContent = view === "want"
+        ? "还没有想吃的菜。点开卡片，把想尝的菜加入清单。"
+        : "这个筛选下什么都没有。";
       host.appendChild(p);
       return;
     }
@@ -402,8 +422,18 @@
       cards[it.id].classList.toggle("hidden", !ok);
       if (ok) shown++;
     });
-    document.getElementById("shown").textContent = "显示 " + shown + " / " + total;
-    document.getElementById("gridEmpty").classList.toggle("hidden", shown > 0);
+    document.getElementById("shown").textContent = "显示 " + shown + "/" + total + " · 横滑 →";
+    var wishCount = document.getElementById("wantCount");
+    if (wishCount) {
+      wishCount.textContent = APP.allItems().filter(function (it) {
+        return !!(state.wanted && state.wanted[it.id]);
+      }).length;
+    }
+    var empty = document.getElementById("gridEmpty");
+    empty.textContent = view === "want" && shown === 0
+      ? "还没有想吃的菜。点卡片上的「♡ 想吃」加入清单。"
+      : "没有符合条件的菜。试试清除筛选条件。";
+    empty.classList.toggle("hidden", shown > 0);
     syncChips();
 
     var hoodEl = document.getElementById("hoodView");
@@ -506,6 +536,20 @@
   }
 
   /* ── 打卡 ── */
+  function toggleWanted(id) {
+    var it = APP.byId(id);
+    if (!it) return;
+    if (!state.wanted || typeof state.wanted !== "object") state.wanted = {};
+    var on = !state.wanted[id];
+    if (on) state.wanted[id] = Date.now();
+    else delete state.wanted[id];
+    APP.saveNow();
+    paintCardState(id);
+    applyFilter();
+    if (openId === id) paintDrawerState();
+    APP.toast(on ? "加入想吃清单：" + it.zh : "已从想吃清单移除：" + it.zh);
+  }
+
   function toggleEaten(id, fromCard) {
     var it = APP.byId(id);
     if (!it) return;
@@ -660,6 +704,12 @@
     dTick.addEventListener("click", function () { toggleEaten(id); });
     acts.appendChild(dTick);
 
+    var dWant = el("button", "btn", "♡ 加入想吃");
+    dWant.type = "button";
+    dWant.id = "dWant";
+    dWant.addEventListener("click", function () { toggleWanted(id); });
+    acts.appendChild(dWant);
+
     var dPhoto = el("button", "btn", "换照片");
     dPhoto.type = "button";
     dPhoto.addEventListener("click", function () { pickPhoto(id); });
@@ -712,6 +762,12 @@
     var done = APP.isEaten(openId);
     dTick.textContent = done ? "已吃 · 点一下取消" : "打卡吃掉";
     dTick.className = "btn " + (done ? "jade" : "gold");
+    var dWant = document.getElementById("dWant");
+    if (dWant) {
+      var wanted = !!(state.wanted && state.wanted[openId]);
+      dWant.textContent = wanted ? "♥ 已想吃 · 点一下移除" : "♡ 加入想吃清单";
+      dWant.className = "btn " + (wanted ? "gold" : "");
+    }
   }
 
   function paintDrawerPhoto() {
@@ -879,6 +935,7 @@
       try { o = JSON.parse(raw); } catch (e) { APP.toast("这段读不出来"); return; }
       if (!o || typeof o !== "object" || !o.eaten) { APP.toast("格式不对"); return; }
       state.eaten = o.eaten;
+      state.wanted = o.wanted || {};
       state.notes = o.notes || {};
       if (Array.isArray(o.custom)) {
         var have = {};
@@ -903,7 +960,7 @@
         return;
       }
       clearTimeout(t); armed = false; b.textContent = "清空";
-      state.eaten = {}; state.notes = {}; state.custom = [];
+      state.eaten = {}; state.wanted = {}; state.notes = {}; state.custom = [];
       APP.saveNow();
       renderGrid();
       APP.toast("已清空");
