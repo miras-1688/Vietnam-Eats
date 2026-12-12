@@ -12,14 +12,6 @@
 
 <sub>纯静态 HTML / CSS / JavaScript · 不用注册 · 首次联网打开后可离线查看 · MIT</sub>
 
-<a href="https://miras-1688.github.io/Vietnam-Eats/">
-  <img src="docs/home.png" width="920" alt="越南食单首页实机预览，展示越南菜推荐、旅行路线与个人打卡进度">
-</a>
-
-<sub>打开网页就能浏览菜品和路线；在手机上添加到主屏幕，随走随查。</sub>
-
-简体中文 · [English](#english) · [Tiếng Việt](README.vi.md)
-
 ![菜品](https://img.shields.io/badge/菜品-115-D9A94A?style=flat-square)
 ![覆盖](https://img.shields.io/badge/覆盖-北部·中部·南部-D9A94A?style=flat-square)
 ![走法](https://img.shields.io/badge/走法-7-D9A94A?style=flat-square)
@@ -32,6 +24,14 @@
 
 ![license](https://img.shields.io/badge/license-MIT-3DA639?style=flat-square)
 ![page](https://img.shields.io/badge/GitHub%20Pages-在线-2B2B2B?style=flat-square)
+
+<a href="https://miras-1688.github.io/Vietnam-Eats/">
+  <img src="docs/home.png" width="920" alt="越南食单首页实机预览，展示越南菜推荐、旅行路线与个人打卡进度">
+</a>
+
+<sub>打开网页就能浏览菜品和路线；在手机上添加到主屏幕，随走随查。</sub>
+
+简体中文 · [English](#english) · [Tiếng Việt](README.vi.md)
 
 </div>
 
