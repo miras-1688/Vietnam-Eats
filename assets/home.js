@@ -28,9 +28,9 @@
 
     var days = APP.daysLeft();
     var dEl = document.getElementById("daysNum");
-    if (days > 0) dEl.textContent = "还有 " + days + " 天";
-    else if (days === 0) dEl.textContent = "就是今天走";
-    else if (days < 0) dEl.textContent = "已过 " + (-days) + " 天";
+    if (days > 0) dEl.textContent = I18N.tf("还有 {0} 天", days);
+    else if (days === 0) dEl.textContent = I18N.t("就是今天走");
+    else if (days < 0) dEl.textContent = I18N.tf("已过 {0} 天", -days);
 
     /* ── 分类进度条 ── */
     var bars = document.getElementById("bars");
@@ -41,7 +41,7 @@
       var d = list.filter(function (it) { return APP.isEaten(it.id); }).length;
       var row = document.createElement("div");
       row.className = "bar-row";
-      var n = document.createElement("span"); n.textContent = c.n;
+      var n = document.createElement("span"); n.textContent = APP.catName(c.k);
       var v = document.createElement("span"); v.className = "n"; v.textContent = d + "/" + list.length;
       var tr = document.createElement("div"); tr.className = "bar-track";
       var fi = document.createElement("i"); fi.className = "bar-fill";
@@ -52,7 +52,7 @@
     });
 
     /* ── 三区分布 ── */
-    var regNames = { bac: "北部", trung: "中部", nam: "南部" };
+    var regNames = { bac: I18N.t("北部"), trung: I18N.t("中部"), nam: I18N.t("南部") };
     var regBits = [];
     ["bac", "trung", "nam"].forEach(function (k) {
       var n = items.filter(function (it) { return it.region === k; }).length;
@@ -73,7 +73,9 @@
     if (!eatenList.length) {
       var li = document.createElement("li");
       li.className = "none";
-      li.textContent = done > 0 ? "有照片的已经算吃过了（共 " + done + " 样）" : "还没打卡。去食单点第一个。";
+      li.textContent = done > 0
+        ? I18N.tf("有照片的已经算吃过了（共 {0} 样）", done)
+        : I18N.t("还没打卡。去食单点第一个。");
       recent.appendChild(li);
     } else {
       eatenList.forEach(function (x) {
@@ -81,7 +83,7 @@
         var a = document.createElement("a");
         a.className = "rn";
         a.href = "plan.html?focus=" + encodeURIComponent(x.id);
-        a.textContent = x.it.zh;
+        a.textContent = APP.nameOf(x.it);
         var t = document.createElement("span");
         t.className = "rt";
         t.textContent = APP.ago(x.t);
@@ -103,7 +105,7 @@
       return ha - hb;
     });
     pool = wanted.concat(extras).slice(0, 6);
-    if (wanted.length) document.getElementById("picksTitle").textContent = "接下来想吃";
+    if (wanted.length) document.getElementById("picksTitle").textContent = I18N.t("接下来想吃");
 
     var pickRow = document.getElementById("picks");
     pool.forEach(function (it) {
@@ -111,12 +113,12 @@
       b.className = "pick";
       b.href = "plan.html?focus=" + encodeURIComponent(it.id);
       var v = document.createElement("span"); v.className = "pv"; v.textContent = it.vn;
-      var z = document.createElement("span"); z.className = "pz"; z.textContent = it.zh + " · " + (it.area || "");
+      var z = document.createElement("span"); z.className = "pz"; z.textContent = APP.nameOf(it) + " · " + APP.areaOf(it);
       b.appendChild(v); b.appendChild(z);
       pickRow.appendChild(b);
     });
 
-    document.getElementById("fTarget").textContent = "离越 " + state.target;
+    document.getElementById("fTarget").textContent = I18N.tf("离越 {0}", state.target);
   }
 
   APP.loadPhotos().then(APP.pullState).then(start);

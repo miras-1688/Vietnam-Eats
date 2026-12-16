@@ -29,7 +29,7 @@
   function buildChips() {
     chipsWrap.textContent = "";
     HN.CATS.forEach(function (c) {
-      var b = el("button", "chip", c.n);
+      var b = el("button", "chip", APP.catName(c.k));
       b.type = "button";
       b.dataset.f = c.k;
       b.setAttribute("aria-pressed", state.filter === c.k ? "true" : "false");
@@ -68,17 +68,18 @@
 
     var top = el("div", "card-top");
     top.appendChild(el("span", null, APP.catName(it.cat)));
-    if (it.area) { top.appendChild(el("span", null, "·")); top.appendChild(el("span", null, it.area)); }
+    var area = APP.areaOf(it);
+    if (area) { top.appendChild(el("span", null, "·")); top.appendChild(el("span", null, area)); }
     if (it.badge) {
-      var bd = el("span", "badge" + (it.badge === "当季" ? " season" : ""), it.badge);
+      var bd = el("span", "badge" + (it.badge === "当季" ? " season" : ""), APP.badgeOf(it));
       top.appendChild(bd);
     }
-    if (it.price && it.price !== "—") top.appendChild(el("span", "price", it.price));
+    if (it.price && it.price !== "—") top.appendChild(el("span", "price", APP.priceOf(it)));
     body.appendChild(top);
 
     var names = el("div", "card-names");
     names.appendChild(el("span", "vn", it.vn));
-    names.appendChild(el("span", "zh", it.zh));
+    names.appendChild(el("span", "zh", APP.nameOf(it)));
     body.appendChild(names);
 
     if (it.rating) {
@@ -90,23 +91,23 @@
       body.appendChild(st);
     }
 
-    if (it.tip) body.appendChild(el("p", "card-tip", it.tip));
+    if (it.tip) body.appendChild(el("p", "card-tip", APP.tipOf(it)));
 
     var foot = el("div", "card-foot");
     var tick = el("button", "tickbtn");
     tick.type = "button";
     var box = el("span", "box");
     tick.appendChild(box);
-    tick.appendChild(document.createTextNode("打卡"));
+    tick.appendChild(document.createTextNode(I18N.t("打卡")));
     tick.addEventListener("click", function (e) {
       e.stopPropagation();
       toggleEaten(it.id, true);
       tick.classList.add("stamp");
       setTimeout(function () { tick.classList.remove("stamp"); }, 360);
     });
-    var want = el("button", "wishbtn", "♡ 想吃");
+    var want = el("button", "wishbtn", I18N.t("♡ 想吃"));
     want.type = "button";
-    want.setAttribute("aria-label", "把 " + it.zh + " 加入想吃清单");
+    want.setAttribute("aria-label", I18N.tf("把 {0} 加入想吃清单", APP.nameOf(it)));
     want.setAttribute("aria-pressed", "false");
     want.addEventListener("click", function (e) {
       e.stopPropagation();
@@ -118,18 +119,18 @@
     var mini = el("div", "mini");
     var pbtn = el("button", null, "＋");
     pbtn.type = "button";
-    pbtn.title = "加照片";
-    pbtn.setAttribute("aria-label", "给 " + it.zh + " 加照片");
+    pbtn.title = I18N.t("加照片");
+    pbtn.setAttribute("aria-label", I18N.tf("给 {0} 加照片", APP.nameOf(it)));
     pbtn.addEventListener("click", function (e) {
       e.stopPropagation();
       pickPhoto(it.id);
     });
     mini.appendChild(pbtn);
 
-    var nbtn = el("button", null, "✎");
+    var nbtn = el("button", "notebtn");
     nbtn.type = "button";
-    nbtn.title = "记一笔";
-    nbtn.setAttribute("aria-label", "给 " + it.zh + " 记一笔");
+    nbtn.title = I18N.t("记一笔");
+    nbtn.setAttribute("aria-label", I18N.tf("给 {0} 记一笔", APP.nameOf(it)));
     nbtn.appendChild(el("span", "ndot"));
     if (state.notes[it.id]) nbtn.classList.add("has-note");
     nbtn.addEventListener("click", function (e) {
@@ -186,13 +187,13 @@
     var wish = c.querySelector(".wishbtn");
     if (wish) {
       wish.setAttribute("aria-pressed", wanted ? "true" : "false");
-      wish.textContent = wanted ? "♥ 已想吃" : "♡ 想吃";
-      wish.setAttribute("aria-label", wanted ? "从想吃清单移除" : "加入想吃清单");
+      wish.textContent = I18N.t(wanted ? "♥ 已想吃" : "♡ 想吃");
+      wish.setAttribute("aria-label", I18N.t(wanted ? "从想吃清单移除" : "加入想吃清单"));
     }
     var tick = c.querySelector(".tickbtn");
     tick.setAttribute("aria-pressed", done ? "true" : "false");
-    tick.lastChild.textContent = done ? "已吃" : "打卡";
-    var nb = c.querySelector(".mini button[title='记一笔']");
+    tick.lastChild.textContent = I18N.t(done ? "已吃" : "打卡");
+    var nb = c.querySelector(".mini .notebtn");
     if (nb) nb.classList.toggle("has-note", !!state.notes[id]);
   }
 
@@ -217,7 +218,7 @@
       ph.appendChild(img);
     }
     img.src = APP.thumb(url);
-    img.alt = it ? it.zh : "";
+    img.alt = it ? APP.nameOf(it) : "";
     img.onerror = function () { img.onerror = null; img.src = url; };
   }
 
@@ -234,7 +235,9 @@
     if (view === "want" && !(state.wanted && state.wanted[it.id])) return false;
     if (query) {
       var q = norm(query);
-      if (norm(it.vn).indexOf(q) < 0 && norm(it.zh).indexOf(q) < 0 && norm(it.area).indexOf(q) < 0) return false;
+      if (norm(it.vn).indexOf(q) < 0 && norm(APP.nameOf(it)).indexOf(q) < 0 &&
+          norm(it.zh).indexOf(q) < 0 && norm(it.area).indexOf(q) < 0 &&
+          norm(APP.areaOf(it)).indexOf(q) < 0) return false;
     }
     return true;
   }
@@ -278,8 +281,8 @@
     if (!order.length) {
       var p = el("p", "album-empty");
       p.textContent = view === "want"
-        ? "还没有想吃的菜。点开卡片，把想尝的菜加入清单。"
-        : "这个筛选下什么都没有。";
+        ? I18N.t("还没有想吃的菜。点开卡片，把想尝的菜加入清单。")
+        : I18N.t("这个筛选下什么都没有。");
       host.appendChild(p);
       return;
     }
@@ -294,7 +297,7 @@
 
       var s = document.createElement("summary");
       var name = document.createElement("span");
-      name.textContent = h;
+      name.textContent = I18N.hoodName(h);
       var cnt = document.createElement("span");
       cnt.className = "cnt";
       cnt.textContent = doneN + "/" + list.length;
@@ -323,7 +326,7 @@
 
         var nm = el("span", "hn");
         nm.appendChild(el("span", "vn", it.vn));
-        nm.appendChild(el("span", "zh", it.zh + (it.price && it.price !== "—" ? " · " + it.price : "")));
+        nm.appendChild(el("span", "zh", APP.nameOf(it) + (it.price && it.price !== "—" ? " · " + APP.priceOf(it) : "")));
         b.appendChild(nm);
 
         if (APP.isEaten(it.id)) b.appendChild(el("span", "tk", "✓"));
@@ -370,14 +373,14 @@
     wrap.className = "authwrap";
 
     function row(it) {
-      return '<button class="pick" data-w="' + it.id + '"><b>' + it.vn + "</b><span>" + it.zh + "</span></button>";
+      return '<button class="pick" data-w="' + it.id + '"><b>' + it.vn + "</b><span>" + APP.safeName(APP.nameOf(it)) + "</span></button>";
     }
     wrap.innerHTML =
       '<div class="authbox">' +
-      "<h2>哪个更想再吃一次？</h2>" +
-      "<p>刚吃的和最近吃过的比一下。攒够十几次，你的私人榜就出来了。</p>" +
+      "<h2>" + I18N.t("哪个更想再吃一次？") + "</h2>" +
+      "<p>" + I18N.t("刚吃的和最近吃过的比一下。攒够十几次，你的私人榜就出来了。") + "</p>" +
       row(a) + row(op) +
-      '<button class="skip">跳过</button>' +
+      '<button class="skip">' + I18N.t("跳过") + "</button>" +
       "</div>";
     document.body.appendChild(wrap);
     wrap.classList.add("open");
@@ -396,7 +399,7 @@
       APP.saveNow();
       if (navigator.vibrate) { try { navigator.vibrate(10); } catch (err) {} }
       close();
-      APP.toast("记下了 · 切到「我的榜」看排名");
+      APP.toast(I18N.t("记下了 · 切到「我的榜」看排名"));
     });
   }
 
@@ -422,7 +425,7 @@
       cards[it.id].classList.toggle("hidden", !ok);
       if (ok) shown++;
     });
-    document.getElementById("shown").textContent = "显示 " + shown + "/" + total + " · 横滑 →";
+    document.getElementById("shown").textContent = I18N.tf("显示 {0}/{1} · 横滑 →", shown, total);
     var wishCount = document.getElementById("wantCount");
     if (wishCount) {
       wishCount.textContent = APP.allItems().filter(function (it) {
@@ -431,8 +434,8 @@
     }
     var empty = document.getElementById("gridEmpty");
     empty.textContent = view === "want" && shown === 0
-      ? "还没有想吃的菜。点卡片上的「♡ 想吃」加入清单。"
-      : "没有符合条件的菜。试试清除筛选条件。";
+      ? I18N.t("还没有想吃的菜。点卡片上的「♡ 想吃」加入清单。")
+      : I18N.t("没有符合条件的菜。试试清除筛选条件。");
     empty.classList.toggle("hidden", shown > 0);
     syncChips();
 
@@ -463,7 +466,7 @@
     HN.CATS.forEach(function (c) {
       if (c.k === "all" || c.k === "mine") return;
       var row = el("div", "bar-row");
-      var n = el("span", null, c.n);
+      var n = el("span", null, APP.catName(c.k));
       var v = el("span", "n", "—");
       var tr = el("div", "bar-track");
       var fi = el("i", "bar-fill");
@@ -516,23 +519,23 @@
     if (days > 0) {
       var per = left / days;
       dEl.textContent = per >= 1
-        ? "还剩 " + left + " 样 · 每天 " + Math.ceil(per) + " 样"
-        : "还剩 " + left + " 样 · 还有 " + days + " 天";
+        ? I18N.tf("还剩 {0} 样 · 每天 {1} 样", left, Math.ceil(per))
+        : I18N.tf("还剩 {0} 样 · 还有 {1} 天", left, days);
     } else if (days === 0) {
-      dEl.textContent = "还剩 " + left + " 样 · 今天走";
+      dEl.textContent = I18N.tf("还剩 {0} 样 · 今天走", left);
     } else if (days < 0) {
-      dEl.textContent = "还剩 " + left + " 样";
+      dEl.textContent = I18N.tf("还剩 {0} 样", left);
     } else {
-      dEl.textContent = "还剩 " + left + " 样";
+      dEl.textContent = I18N.tf("还剩 {0} 样", left);
     }
 
     var bars = document.getElementById("bars");
     if (!bars.children.length) buildBars();
     updateBars(counts);
 
-    document.getElementById("fCount").textContent = done + " / " + items.length + " 已吃";
+    document.getElementById("fCount").textContent = I18N.tf("{0} / {1} 已吃", done, items.length);
     document.getElementById("phSub").textContent =
-      "共 " + items.length + " 样 · 已吃 " + done + " 样 · 点卡片看细节，加照片";
+      I18N.tf("共 {0} 样 · 已吃 {1} 样 · 点卡片看细节，加照片", items.length, done);
   }
 
   /* ── 打卡 ── */
@@ -547,7 +550,7 @@
     paintCardState(id);
     applyFilter();
     if (openId === id) paintDrawerState();
-    APP.toast(on ? "加入想吃清单：" + it.zh : "已从想吃清单移除：" + it.zh);
+    APP.toast(on ? I18N.tf("加入想吃清单：{0}", APP.nameOf(it)) : I18N.tf("已从想吃清单移除：{0}", APP.nameOf(it)));
   }
 
   function toggleEaten(id, fromCard) {
@@ -557,7 +560,7 @@
     APP.setEaten(id, !was);
     if (navigator.vibrate) { try { navigator.vibrate(was ? 6 : 14); } catch (e) {} }
     if (!was) setTimeout(function () { maybeCompare(id); }, 420);
-    APP.toast(was ? "取消打卡：" + it.zh : "打卡：" + it.zh + (fromCard ? " · 吃掉一样" : ""));
+    APP.toast(was ? I18N.tf("取消打卡：{0}", APP.nameOf(it)) : (fromCard ? I18N.tf("打卡：{0} · 吃掉一样", APP.nameOf(it)) : I18N.tf("打卡：{0}", APP.nameOf(it))));
     APP.saveNow();
     paintCardState(id);
     refreshStats();
@@ -578,9 +581,9 @@
   function pickPhoto(id) { pickTarget = id; filePick.click(); }
 
   function uploadFor(id, file) {
-    if (!/^image\//.test(file.type || "")) { APP.toast("只能放图片"); return; }
-    if (file.size > 25 * 1024 * 1024) { APP.toast("太大了，25MB 以内"); return; }
-    APP.toast("处理中…");
+    if (!/^image\//.test(file.type || "")) { APP.toast(I18N.t("只能放图片")); return; }
+    if (file.size > 25 * 1024 * 1024) { APP.toast(I18N.t("太大了，25MB 以内")); return; }
+    APP.toast(I18N.t("处理中…"));
     APP.processImage(file).then(function (b) {
       return APP.addPhoto(id, b.big, b.small);
     }).then(function (res) {
@@ -590,9 +593,9 @@
       renderAlbum();
       refreshStats();
       if (openId === id) paintDrawerPhoto();
-      APP.toast(res.where === "local" ? "存在这台设备了" : "传好了");
+      APP.toast(I18N.t(res.where === "local" ? "存在这台设备了" : "传好了"));
     }).catch(function (e) {
-      APP.toast("照片没传上：" + (e && e.message ? e.message : "读取失败"));
+      APP.toast(I18N.t("照片没传上：") + (e && e.message ? e.message : I18N.t("读取失败")));
     });
   }
 
@@ -607,10 +610,10 @@
     drawer.textContent = "";
 
     var head = el("div", "drawer-head");
-    head.appendChild(el("span", "dt", "食单 · " + APP.catName(it.cat)));
+    head.appendChild(el("span", "dt", I18N.tf("食单 · {0}", APP.catName(it.cat))));
     var x = el("button", "x", "×");
     x.type = "button";
-    x.setAttribute("aria-label", "关闭");
+    x.setAttribute("aria-label", I18N.t("关闭"));
     x.addEventListener("click", closeDrawer);
     head.appendChild(x);
     drawer.appendChild(head);
@@ -621,7 +624,7 @@
     img.id = "dImg";
     img.addEventListener("click", function () {
       var shown = img.querySelector("img");
-      if (shown) APP.openLightbox(shown.src, it.zh);
+      if (shown) APP.openLightbox(shown.src, APP.nameOf(it));
       else pickPhoto(id);
     });
     body.appendChild(img);
@@ -630,7 +633,7 @@
     thumbs.id = "dThumbs";
     body.appendChild(thumbs);
 
-    var coverBtn = el("button", "btn hidden", "设为封面");
+    var coverBtn = el("button", "btn hidden", I18N.t("设为封面"));
     coverBtn.type = "button";
     coverBtn.id = "dCover";
     coverBtn.style.cssText = "align-self:flex-start;padding:.35rem .8rem;font-size:.75rem";
@@ -644,48 +647,48 @@
         paintPhoto(id);
         paintDrawerPhoto();
         renderAlbum();
-        APP.toast("封面换了");
-      }).catch(function () { APP.toast("换不了，再试一次"); });
+        APP.toast(I18N.t("封面换了"));
+      }).catch(function () { APP.toast(I18N.t("换不了，再试一次")); });
     });
     body.appendChild(coverBtn);
 
     var title = el("h2", null, it.vn);
     title.id = "drawerTitle";
     body.appendChild(title);
-    body.appendChild(el("p", "dz", it.zh));
+    body.appendChild(el("p", "dz", APP.nameOf(it)));
 
     var kv = el("dl", "kv");
-    [["在哪", it.area || "—"], ["大概价", it.price || "—"],
-     ["评分", it.rating ? "★".repeat(it.rating) + "☆".repeat(5 - it.rating) : "—"]]
+    [[I18N.t("在哪"), APP.areaOf(it) || "—"], [I18N.t("大概价"), APP.priceOf(it) || "—"],
+     [I18N.t("评分"), it.rating ? "★".repeat(it.rating) + "☆".repeat(5 - it.rating) : "—"]]
       .forEach(function (row) {
         kv.appendChild(el("dt", null, row[0]));
         kv.appendChild(el("dd", null, row[1]));
       });
     body.appendChild(kv);
 
-    if (it.tip) body.appendChild(el("p", null, it.tip));
+    if (it.tip) body.appendChild(el("p", null, APP.tipOf(it)));
     if (it.shop) {
-      var sp = el("p", null, "参考：" + it.shop);
+      var sp = el("p", null, I18N.tf("参考：{0}", APP.shopOf(it)));
       sp.style.cssText = "font-size:.82rem;color:var(--fg-3);border-left:2px solid var(--line-2);padding-left:.6rem";
       body.appendChild(sp);
     }
 
     var mapArea = (it.area || "").split(/[\/·]/)[0].trim();
     if (!mapArea || /^(全城|全国|夜市|早市|街头|市场|本地人家)/.test(mapArea)) {
-      mapArea = ({ bac: "河内", trung: "越南中部", nam: "越南南部", all: "越南" })[it.region || "all"];
+      mapArea = I18N.areaFallback(it.region || "all");
     }
-    var mapQuery = it.shop || [it.vn, mapArea].filter(Boolean).join(" ");
-    var mapLink = el("a", "btn", "在 Google 地图中搜索");
+    var mapQuery = (it.shop ? APP.shopOf(it) : "") || [it.vn, mapArea].filter(Boolean).join(" ");
+    var mapLink = el("a", "btn", I18N.t("在 Google 地图中搜索"));
     mapLink.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(mapQuery);
     mapLink.target = "_blank";
     mapLink.rel = "noopener noreferrer";
-    mapLink.setAttribute("aria-label", "在 Google 地图中搜索" + it.vn + "：" + mapQuery);
+    mapLink.setAttribute("aria-label", I18N.tf("在 Google 地图中搜索 {0}：{1}", it.vn, mapQuery));
     body.appendChild(mapLink);
 
     var nb = el("div", "note-block");
-    nb.appendChild(el("label", null, "记一笔"));
+    nb.appendChild(el("label", null, I18N.t("记一笔")));
     var ta = el("textarea");
-    ta.placeholder = "吃完了什么感觉，多少钱，下次还来吗";
+    ta.placeholder = I18N.t("吃完了什么感觉，多少钱，下次还来吗");
     ta.value = state.notes[id] || "";
     ta.id = "dNote";
     ta.addEventListener("input", function () {
@@ -698,32 +701,32 @@
     body.appendChild(nb);
 
     var acts = el("div", "drawer-actions");
-    var dTick = el("button", "btn gold", "打卡");
+    var dTick = el("button", "btn gold", I18N.t("打卡"));
     dTick.type = "button";
     dTick.id = "dTick";
     dTick.addEventListener("click", function () { toggleEaten(id); });
     acts.appendChild(dTick);
 
-    var dWant = el("button", "btn", "♡ 加入想吃");
+    var dWant = el("button", "btn", I18N.t("♡ 加入想吃"));
     dWant.type = "button";
     dWant.id = "dWant";
     dWant.addEventListener("click", function () { toggleWanted(id); });
     acts.appendChild(dWant);
 
-    var dPhoto = el("button", "btn", "换照片");
+    var dPhoto = el("button", "btn", I18N.t("换照片"));
     dPhoto.type = "button";
     dPhoto.addEventListener("click", function () { pickPhoto(id); });
     acts.appendChild(dPhoto);
 
-    var dDel = el("button", "btn", "删除照片");
+    var dDel = el("button", "btn", I18N.t("删除照片"));
     dDel.type = "button";
     dDel.id = "dDel";
     var armed = false, armT = null;
     dDel.addEventListener("click", function () {
       if (!armed) {
         armed = true;
-        dDel.textContent = "再点一次确认";
-        armT = setTimeout(function () { armed = false; dDel.textContent = "删除照片"; }, 4000);
+        dDel.textContent = I18N.t("再点一次确认");
+        armT = setTimeout(function () { armed = false; dDel.textContent = I18N.t("删除照片"); }, 4000);
         return;
       }
       clearTimeout(armT);
@@ -736,10 +739,10 @@
         paintPhoto(id);
         paintDrawerPhoto();
         renderAlbum();
-        APP.toast("照片已删");
-      }).catch(function () { APP.toast("删不掉"); });
+        APP.toast(I18N.t("照片已删"));
+      }).catch(function () { APP.toast(I18N.t("删不掉")); });
       armed = false;
-      dDel.textContent = "删除照片";
+      dDel.textContent = I18N.t("删除照片");
     });
     acts.appendChild(dDel);
 
@@ -760,12 +763,12 @@
     var dTick = document.getElementById("dTick");
     if (!dTick) return;
     var done = APP.isEaten(openId);
-    dTick.textContent = done ? "已吃 · 点一下取消" : "打卡吃掉";
+    dTick.textContent = I18N.t(done ? "已吃 · 点一下取消" : "打卡吃掉");
     dTick.className = "btn " + (done ? "jade" : "gold");
     var dWant = document.getElementById("dWant");
     if (dWant) {
       var wanted = !!(state.wanted && state.wanted[openId]);
-      dWant.textContent = wanted ? "♥ 已想吃 · 点一下移除" : "♡ 加入想吃清单";
+      dWant.textContent = I18N.t(wanted ? "♥ 已想吃 · 点一下移除" : "♡ 加入想吃清单");
       dWant.className = "btn " + (wanted ? "gold" : "");
     }
   }
@@ -781,11 +784,11 @@
     if (list.length) {
       var im = el("img");
       im.src = list[0];
-      im.alt = it ? it.zh : "";
+      im.alt = it ? APP.nameOf(it) : "";
       box.appendChild(im);
       document.getElementById("dDel").classList.remove("hidden");
     } else {
-      box.appendChild(document.createTextNode("点这里选照片，或把图片拖进来"));
+      box.appendChild(document.createTextNode(I18N.t("点这里选照片，或把图片拖进来")));
       document.getElementById("dDel").classList.add("hidden");
     }
 
@@ -793,7 +796,7 @@
     if (cov) {
       cov.classList.toggle("hidden", list.length < 2);
       cov.disabled = !list.length || shownPhoto === list[0];
-      cov.textContent = shownPhoto === list[0] ? "当前封面" : "设为封面";
+      cov.textContent = I18N.t(shownPhoto === list[0] ? "当前封面" : "设为封面");
     }
 
     var thumbs = document.getElementById("dThumbs");
@@ -805,7 +808,7 @@
       var b = el("button");
       b.type = "button";
       b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
-      b.setAttribute("aria-label", "第 " + (i + 1) + " 张");
+      b.setAttribute("aria-label", I18N.tf("第 {0} 张", i + 1));
       var tim = el("img");
       tim.src = u;
       tim.alt = "";
@@ -816,7 +819,7 @@
         shownPhoto = u;
         if (cov) {
           cov.disabled = (u === list[0]);
-          cov.textContent = (u === list[0]) ? "当前封面" : "设为封面";
+          cov.textContent = I18N.t((u === list[0]) ? "当前封面" : "设为封面");
         }
         Array.prototype.forEach.call(thumbs.children, function (x) {
           x.setAttribute("aria-pressed", x === b ? "true" : "false");
@@ -862,8 +865,8 @@
       im.decoding = "async";
       im.onerror = function () { im.onerror = null; im.src = p.url; };
       var it = APP.byId(p.id);
-      im.alt = it ? it.zh : "";
-      var cap = el("figcaption", null, it ? it.vn + " · " + it.zh : p.id);
+      im.alt = it ? APP.nameOf(it) : "";
+      var cap = el("figcaption", null, it ? it.vn + " · " + APP.nameOf(it) : p.id);
       fig.appendChild(im);
       fig.appendChild(cap);
       fig.addEventListener("click", function () { openDrawer(p.id); });
@@ -875,12 +878,12 @@
   function renderRoutes() {
     var wrap = document.getElementById("routesWrap");
     var heading = document.querySelector("#routes .section-head h2");
-    if (heading) heading.textContent = HN.ROUTES.length + " 条走法";
-    HN.ROUTES.forEach(function (r) {
+    if (heading) heading.textContent = I18N.tf("{0} 条走法", HN.ROUTES.length);
+    HN.ROUTES.forEach(function (r, ri) {
       var d = el("div", "route");
-      d.appendChild(el("h3", null, r.n));
-      d.appendChild(el("p", "rm", r.meta));
-      d.appendChild(el("p", "rd", r.d));
+      d.appendChild(el("h3", null, I18N.routeField(ri, "n")));
+      d.appendChild(el("p", "rm", I18N.routeField(ri, "meta")));
+      d.appendChild(el("p", "rd", I18N.routeField(ri, "d")));
       var ids = el("div", "rids");
       (r.ids || []).forEach(function (id) {
         var it = APP.byId(id);
@@ -905,10 +908,10 @@
   /* ── 吃之前 ── */
   function renderKnow() {
     var ul = document.getElementById("know");
-    HN.TIPS.forEach(function (t) {
+    HN.TIPS.forEach(function (t, ti) {
       var li = el("li");
-      li.appendChild(el("span", "kk", t.k));
-      li.appendChild(el("span", null, t.v));
+      li.appendChild(el("span", "kk", I18N.tipField(ti, "k")));
+      li.appendChild(el("span", null, I18N.tipField(ti, "v")));
       ul.appendChild(li);
     });
   }
@@ -922,18 +925,18 @@
       box.select();
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text)
-          .then(function () { APP.toast("已复制"); })
-          .catch(function () { APP.toast("已选中，按 Ctrl+C"); });
+          .then(function () { APP.toast(I18N.t("已复制")); })
+          .catch(function () { APP.toast(I18N.t("已选中，按 Ctrl+C")); });
       } else {
-        APP.toast("已选中，按 Ctrl+C");
+        APP.toast(I18N.t("已选中，按 Ctrl+C"));
       }
     });
     document.getElementById("btnRestore").addEventListener("click", function () {
       var raw = box.value.trim();
-      if (!raw) { APP.toast("先把备份粘进来"); return; }
+      if (!raw) { APP.toast(I18N.t("先把备份粘进来")); return; }
       var o;
-      try { o = JSON.parse(raw); } catch (e) { APP.toast("这段读不出来"); return; }
-      if (!o || typeof o !== "object" || !o.eaten) { APP.toast("格式不对"); return; }
+      try { o = JSON.parse(raw); } catch (e) { APP.toast(I18N.t("这段读不出来")); return; }
+      if (!o || typeof o !== "object" || !o.eaten) { APP.toast(I18N.t("格式不对")); return; }
       state.eaten = o.eaten;
       state.wanted = o.wanted || {};
       state.notes = o.notes || {};
@@ -948,22 +951,22 @@
       }
       APP.saveNow();
       renderGrid();
-      APP.toast("已恢复");
+      APP.toast(I18N.t("已恢复"));
     });
     var armed = false, t = null;
     document.getElementById("btnClear").addEventListener("click", function () {
       var b = this;
       if (!armed) {
         armed = true;
-        b.textContent = "再点一次清空";
-        t = setTimeout(function () { armed = false; b.textContent = "清空"; }, 4000);
+        b.textContent = I18N.t("再点一次清空");
+        t = setTimeout(function () { armed = false; b.textContent = I18N.t("清空"); }, 4000);
         return;
       }
-      clearTimeout(t); armed = false; b.textContent = "清空";
+      clearTimeout(t); armed = false; b.textContent = I18N.t("清空");
       state.eaten = {}; state.wanted = {}; state.notes = {}; state.custom = [];
       APP.saveNow();
       renderGrid();
-      APP.toast("已清空");
+      APP.toast(I18N.t("已清空"));
     });
   }
 
@@ -1093,16 +1096,16 @@
     var wrap = document.getElementById("addWrap");
     wrap.textContent = "";
     var box = el("div", "addcard");
-    box.appendChild(el("h3", null, "吃到单子外的东西？加进来"));
-    box.appendChild(el("p", "hint", "会归到「我的发现」，照样能打卡、加照片。"));
+    box.appendChild(el("h3", null, I18N.t("吃到单子外的东西？加进来")));
+    box.appendChild(el("p", "hint", I18N.t("会归到「我的发现」，照样能打卡、加照片。")));
     var row = el("div", "row");
-    var i1 = el("input"); i1.placeholder = "越南语名 / 店名"; i1.autocomplete = "off";
-    var i2 = el("input"); i2.placeholder = "中文叫什么"; i2.autocomplete = "off";
-    var i3 = el("input"); i3.placeholder = "在哪、怎么吃、多少钱"; i3.autocomplete = "off";
+    var i1 = el("input"); i1.placeholder = I18N.t("越南语名 / 店名"); i1.autocomplete = "off";
+    var i2 = el("input"); i2.placeholder = I18N.t("中文叫什么"); i2.autocomplete = "off";
+    var i3 = el("input"); i3.placeholder = I18N.t("在哪、怎么吃、多少钱"); i3.autocomplete = "off";
     row.appendChild(i1); row.appendChild(i2); row.appendChild(i3);
     box.appendChild(row);
     var acts = el("div", "acts");
-    var btn = el("button", "btn gold", "加进食单");
+    var btn = el("button", "btn gold", I18N.t("加进食单"));
     btn.type = "button";
     acts.appendChild(btn);
     box.appendChild(acts);
@@ -1110,7 +1113,7 @@
 
     btn.addEventListener("click", function () {
       var vn = i1.value.trim(), zh = i2.value.trim(), tip = i3.value.trim();
-      if (!vn && !zh) { i1.focus(); APP.toast("至少写个名字"); return; }
+      if (!vn && !zh) { i1.focus(); APP.toast(I18N.t("至少写个名字")); return; }
       var it = { id: "c" + Date.now().toString(36), vn: vn || zh, zh: zh || vn,
                  cat: "mine", area: "", tip: tip, rating: 0 };
       state.custom.push(it);
@@ -1123,7 +1126,7 @@
       state.filter = "mine";
       APP.save();
       applyFilter();
-      APP.toast("加好了");
+      APP.toast(I18N.t("加好了"));
       c.scrollIntoView({ block: "center", behavior: "smooth" });
     });
   }

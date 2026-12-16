@@ -42,7 +42,9 @@
     var q = norm(query);
     var byCat = {};
     items.forEach(function (it) {
-      if (q && norm(it.vn).indexOf(q) < 0 && norm(it.zh).indexOf(q) < 0 && norm(it.area).indexOf(q) < 0) return;
+      if (q && norm(it.vn).indexOf(q) < 0 && norm(APP.nameOf(it)).indexOf(q) < 0 &&
+          norm(it.zh).indexOf(q) < 0 && norm(it.area).indexOf(q) < 0 &&
+          norm(APP.areaOf(it)).indexOf(q) < 0) return;
       var k = it.cat || "mine";
       if (!byCat[k]) byCat[k] = [];
       byCat[k].push(it);
@@ -53,7 +55,7 @@
       if (!group || !group.length) return;
       var head = document.createElement("div");
       head.className = "cat-head";
-      head.textContent = c.n;
+      head.textContent = APP.catName(c.k);
       listEl.appendChild(head);
       group.forEach(function (it) { listEl.appendChild(row(it)); });
     });
@@ -61,7 +63,7 @@
     if (!listEl.children.length) {
       var p = document.createElement("p");
       p.className = "up-foot";
-      p.textContent = "没找到。换个词试试。";
+      p.textContent = I18N.t("没找到。换个词试试。");
       listEl.appendChild(p);
     }
   }
@@ -79,7 +81,7 @@
     var nm = document.createElement("div");
     nm.className = "nm";
     var vn = document.createElement("span"); vn.className = "vn"; vn.textContent = it.vn;
-    var zh = document.createElement("span"); zh.className = "zh"; zh.textContent = it.zh;
+    var zh = document.createElement("span"); zh.className = "zh"; zh.textContent = APP.nameOf(it);
     nm.appendChild(vn); nm.appendChild(zh);
     btn.appendChild(nm);
 
@@ -94,7 +96,7 @@
       th.classList.add("has");
       var cnt = document.createElement("span");
       cnt.className = "cnt";
-      cnt.textContent = (APP.photos[it.id] || []).length + " 张";
+      cnt.textContent = I18N.tf("{0} 张", (APP.photos[it.id] || []).length);
       btn.appendChild(cnt);
     } else {
       th.textContent = "＋";
@@ -122,7 +124,7 @@
     if (!list.length) {
       var e = document.createElement("p");
       e.className = "sheet-empty";
-      e.textContent = "这道菜还没有照片。点下面加一张。";
+      e.textContent = I18N.t("这道菜还没有照片。点下面加一张。");
       sheetBody.appendChild(e);
     }
 
@@ -158,7 +160,7 @@
     var coverBtn = document.createElement("button");
     coverBtn.type = "button";
     coverBtn.className = isCover ? "on" : "";
-    coverBtn.textContent = isCover ? "当前封面" : "设为封面";
+    coverBtn.textContent = I18N.t(isCover ? "当前封面" : "设为封面");
     coverBtn.disabled = isCover;
     coverBtn.addEventListener("click", function () {
       setCover(id, url);
@@ -168,13 +170,13 @@
     var delBtn = document.createElement("button");
     delBtn.type = "button";
     delBtn.className = "del";
-    delBtn.textContent = "删";
+    delBtn.textContent = I18N.t("删");
     var armed = false, t = null;
     delBtn.addEventListener("click", function () {
       if (!armed) {
         armed = true;
-        delBtn.textContent = "确认";
-        t = setTimeout(function () { armed = false; delBtn.textContent = "删"; }, 3500);
+        delBtn.textContent = I18N.t("确认");
+        t = setTimeout(function () { armed = false; delBtn.textContent = I18N.t("删"); }, 3500);
         return;
       }
       clearTimeout(t);
@@ -193,8 +195,8 @@
     }).then(function () {
       render();
       openSheet(id);
-      toast("封面换了");
-    }).catch(function () { toast("换不了，再试一次"); });
+      toast(I18N.t("封面换了"));
+    }).catch(function () { toast(I18N.t("换不了，再试一次")); });
   }
 
   function removePhoto(id, url) {
@@ -205,8 +207,8 @@
       render();
       if (APP.photos[id] && APP.photos[id].length) openSheet(id);
       else closeSheet();
-      toast("删了");
-    }).catch(function () { toast("删不掉"); });
+      toast(I18N.t("删了"));
+    }).catch(function () { toast(I18N.t("删不掉")); });
   }
 
   function pickFor(id) {
@@ -223,7 +225,7 @@
     var id = targetId;
     var btn = listEl.querySelector('.row[data-id="' + id + '"]');
     if (btn) btn.classList.add("busy");
-    toast("处理中…");
+    toast(I18N.t("处理中…"));
 
     APP.processImage(file).then(function (blobs) {
       return APP.addPhoto(id, blobs.big, blobs.small);
@@ -232,16 +234,16 @@
     }).then(function (res) {
       render();
       if (sheetId === id) openSheet(id);
-      toast(res.where === "local" ? "存在这台手机里了" : "传好了");
+      toast(I18N.t(res.where === "local" ? "存在这台手机里了" : "传好了"));
       if (navigator.vibrate) navigator.vibrate(18);
     }).catch(function (e) {
       if (btn) btn.classList.remove("busy");
       var reason = e && e.message;
       toast(reason === "file-too-large"
-        ? "图片不能超过 25 MB，请先压缩后再试"
+        ? I18N.t("图片不能超过 25 MB，请先压缩后再试")
         : reason && reason.indexOf("storage") >= 0
-          ? "这个浏览器不让存，换个浏览器试试"
-          : "这张图读不了，换一张试试");
+          ? I18N.t("这个浏览器不让存，换个浏览器试试")
+          : I18N.t("这张图读不了，换一张试试"));
     });
   });
 
@@ -277,49 +279,49 @@
       var on = APP.hasCloud();
       boxEl.classList.toggle("off", !on);
       if (on) {
-        tagEl.textContent = "已连接 · 同步码 " + APP.uid.slice(0, 8) + "…";
-        nowEl.textContent = "已连接云端。默认服务用同步码保护空间；自建 Worker 可额外要求 X-Key。";
+        tagEl.textContent = I18N.tf("已连接 · 同步码 {0}…", APP.uid.slice(0, 8));
+        nowEl.textContent = I18N.t("已连接云端。默认服务用同步码保护空间；自建 Worker 可额外要求 X-Key。");
       } else {
-        tagEl.textContent = "未登录 —— 点这里，数据才能同步";
+        tagEl.textContent = I18N.t("未登录 —— 点这里，数据才能同步");
         nowEl.textContent = "";
       }
     }
     refreshCloud();
 
     document.getElementById("pwGenerate").addEventListener("click", function () {
-      if (!window.crypto || !crypto.getRandomValues) { toast("当前浏览器不支持随机密码生成"); return; }
+      if (!window.crypto || !crypto.getRandomValues) { toast(I18N.t("当前浏览器不支持随机密码生成")); return; }
       var bytes = new Uint8Array(32);
       crypto.getRandomValues(bytes);
       pwEl.value = Array.prototype.map.call(bytes, function (b) {
         return ("0" + b.toString(16)).slice(-2);
       }).join("");
       pwEl.focus();
-      toast("已生成 64 位随机密码；保存后记得复制同步码");
+      toast(I18N.t("已生成 64 位随机密码；保存后记得复制同步码"));
     });
     document.getElementById("pwSave").addEventListener("click", function () {
       var pw = pwEl.value.trim();
-      if (pw.length < 4) { toast("密码至少 4 位"); return; }
-      if (!window.crypto || !crypto.subtle) { toast("这个浏览器不支持加密，用下面的同步码"); return; }
+      if (pw.length < 4) { toast(I18N.t("密码至少 4 位")); return; }
+      if (!window.crypto || !crypto.subtle) { toast(I18N.t("这个浏览器不支持加密，用下面的同步码")); return; }
       APP.passwordId(pw).then(function (nextId) {
         if (APP.hasCloud() && nextId !== APP.uid &&
-            !window.confirm("这个密码会切换到另一份云端空间；本机当前打卡会同步到新空间，旧空间数据不会删除。继续吗？")) return;
+            !window.confirm(I18N.t("这个密码会切换到另一份云端空间；本机当前打卡会同步到新空间，旧空间数据不会删除。继续吗？"))) return;
         return APP.setPassword(pw).then(function (id) {
-          toast("已连接 " + id.slice(0, 8));
+          toast(I18N.tf("已连接 {0}", id.slice(0, 8)));
           location.reload();
         });
-      }).catch(function (e) { toast("失败了：" + (e && e.message)); });
+      }).catch(function (e) { toast(I18N.t("失败了：") + (e && e.message)); });
     });
     document.getElementById("codeSave").addEventListener("click", function () {
       var c = document.getElementById("codeIn").value.trim();
       APP.setUid(c).then(function () { location.reload(); })
-        .catch(function () { toast("同步码不对，应为 40 位十六进制字符"); });
+        .catch(function () { toast(I18N.t("同步码不对，应为 40 位十六进制字符")); });
     });
     document.getElementById("codeCopy").addEventListener("click", function () {
-      if (!APP.hasCloud()) { toast("先设密码"); return; }
+      if (!APP.hasCloud()) { toast(I18N.t("先设密码")); return; }
       var code = APP.uid;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(code)
-          .then(function () { toast("同步码已复制"); })
+          .then(function () { toast(I18N.t("同步码已复制")); })
           .catch(function () { toast(code); });
       } else {
         toast(code);

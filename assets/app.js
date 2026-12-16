@@ -181,11 +181,13 @@ window.APP = (function () {
     for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i];
     return null;
   }
-  function catName(k) {
-    var c = window.HN.CATS;
-    for (var i = 0; i < c.length; i++) if (c[i].k === k) return c[i].n;
-    return "我的发现";
-  }
+  function catName(k) { return I18N.catName(k); }
+  function nameOf(it) { return I18N.nameOf(it); }
+  function areaOf(it) { return I18N.areaOf(it); }
+  function tipOf(it) { return I18N.tipOf(it); }
+  function shopOf(it) { return I18N.shopOf(it); }
+  function badgeOf(it) { return I18N.badgeOf(it); }
+  function priceOf(it) { return I18N.priceOf(it); }
   /* 已吃判定：手动勾过就听手动的；没动过的，有照片就算吃过 */
   function isEaten(id) {
     if (state.eaten[id]) return true;
@@ -218,14 +220,14 @@ window.APP = (function () {
     if (fill) fill.style.width = s;
     if (dot) dot.style.left = s;
     if (dn) dn.textContent = done;
-    if (tt) tt.textContent = "共 " + total + " 样";
+    if (tt) tt.textContent = I18N.tf("共 {0} 样", total);
   }
 
   /* ── 主题 ── */
   function applyTheme(mode) {
     document.documentElement.setAttribute("data-theme", mode);
     var b = document.getElementById("themeBtn");
-    if (b) b.setAttribute("aria-label", mode === "dark" ? "切换到浅色" : "切换到深色");
+    if (b) b.setAttribute("aria-label", I18N.t(mode === "dark" ? "切换到浅色" : "切换到深色"));
     if (b) b.dataset.mode = mode;
   }
   function initTheme() {
@@ -321,7 +323,7 @@ window.APP = (function () {
       lb = document.createElement("div");
       lb.id = "lightbox";
       lb.className = "lightbox";
-      lb.innerHTML = '<button class="lb-x" aria-label="关闭">×</button><img alt="">';
+      lb.innerHTML = '<button class="lb-x" aria-label="' + I18N.t("关闭") + '">×</button><img alt="">';
       document.body.appendChild(lb);
       lb.addEventListener("click", function (e) {
         if (e.target === lb || e.target.classList.contains("lb-x")) closeLightbox();
@@ -577,13 +579,13 @@ window.APP = (function () {
           var small = frameCanvas(img, 480, 360, 22);
           Promise.all([toBlobP(big, 0.85), toBlobP(small, 0.82)])
             .then(function (b) {
-              if (!b[0] || !b[1]) return reject(new Error("转换失败"));
+              if (!b[0] || !b[1]) return reject(new Error(I18N.t("转换失败")));
               resolve({ big: b[0], small: b[1] });
             })
             .catch(reject);
         } catch (e) { reject(e); }
       };
-      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("这张图读不了")); };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error(I18N.t("这张图读不了"))); };
       img.src = url;
     });
   }
@@ -629,7 +631,7 @@ window.APP = (function () {
       .then(function (n) {
         if (n > 0) {
           try { window.dispatchEvent(new CustomEvent("hn-synced", { detail: { n: n } })); } catch (e) {}
-          toast(n + " 张照片补传好了");
+          toast(I18N.tf("{0} 张照片补传好了", n));
         }
         flushInFlight = false;
         return n;
@@ -706,9 +708,13 @@ window.APP = (function () {
     return allItems().map(function (it, index) {
       var fields = [
         { value: it.vn, weight: 0 },
+        { value: I18N.nameOf(it), weight: 1 },
         { value: it.zh, weight: 1 },
+        { value: I18N.areaOf(it), weight: 2 },
         { value: it.area, weight: 2 },
+        { value: I18N.shopOf(it), weight: 3 },
         { value: it.shop, weight: 3 },
+        { value: I18N.tipOf(it), weight: 4 },
         { value: it.tip, weight: 4 }
       ];
       var score = Infinity;
@@ -754,7 +760,7 @@ window.APP = (function () {
       if (!list.length) {
         var e = document.createElement("div");
         e.className = "empty";
-        e.textContent = "没找到。换个词试试，或直接翻食单。";
+        e.textContent = I18N.t("没找到。换个词试试，或直接翻食单。");
         box.appendChild(e);
       } else {
         list.forEach(function (it, i) {
@@ -764,7 +770,7 @@ window.APP = (function () {
           b.id = box.id + "-" + i;
           b.setAttribute("role", "option");
           var v = document.createElement("span"); v.className = "sv"; v.textContent = it.vn;
-          var z = document.createElement("span"); z.className = "sz"; z.textContent = it.zh;
+          var z = document.createElement("span"); z.className = "sz"; z.textContent = I18N.nameOf(it);
           b.appendChild(v); b.appendChild(z);
           b.addEventListener("click", function () { pick(it); });
           box.appendChild(b);
@@ -819,11 +825,11 @@ window.APP = (function () {
   }
   function ago(ts) {
     var s = Math.floor((Date.now() - ts) / 1000);
-    if (s < 60) return "刚刚";
-    if (s < 3600) return Math.floor(s / 60) + " 分钟前";
-    if (s < 86400) return Math.floor(s / 3600) + " 小时前";
+    if (s < 60) return I18N.t("刚刚");
+    if (s < 3600) return I18N.tf("{0} 分钟前", Math.floor(s / 60));
+    if (s < 86400) return I18N.tf("{0} 小时前", Math.floor(s / 3600));
     var d = Math.floor(s / 86400);
-    return d === 1 ? "昨天" : d + " 天前";
+    return d === 1 ? I18N.t("昨天") : I18N.tf("{0} 天前", d);
   }
   function safeName(s) { return (s || "").replace(/[<>&"]/g, ""); }
 
@@ -847,12 +853,12 @@ window.APP = (function () {
     function paint() {
       if (uid) {
         strip.classList.add("on");
-        msg.textContent = "已登录 · 同步码 " + uid.slice(0, 8) + "…";
-        act.textContent = "退出";
+        msg.textContent = I18N.tf("已登录 · 同步码 {0}…", uid.slice(0, 8));
+        act.textContent = I18N.t("退出");
       } else {
         strip.classList.remove("on");
-        msg.textContent = "还没登录，现在只存在这台设备";
-        act.textContent = "登录同步";
+        msg.textContent = I18N.t("还没登录，现在只存在这台设备");
+        act.textContent = I18N.t("登录同步");
       }
     }
     paint();
@@ -861,11 +867,11 @@ window.APP = (function () {
     wrap.className = "authwrap";
     wrap.innerHTML =
       '<div class="authbox">' +
-      '<button class="x" type="button" aria-label="关闭">×</button>' +
-      '<h2>进入你的食单</h2>' +
-      '<p>输入同步密码，回到自己的照片和打卡。首次使用可在「手机传图」页生成随机密码；同步码不要分享给别人。</p>' +
-      '<input type="password" id="authPw" placeholder="密码（至少 4 位）" autocomplete="current-password">' +
-      '<button class="go" type="button">进入</button>' +
+      '<button class="x" type="button" aria-label="' + I18N.t("关闭") + '">×</button>' +
+      '<h2>' + I18N.t("进入你的食单") + '</h2>' +
+      '<p>' + I18N.t("输入同步密码，回到自己的照片和打卡。首次使用可在「手机传图」页生成随机密码；同步码不要分享给别人。") + '</p>' +
+      '<input type="password" id="authPw" placeholder="' + I18N.t("密码（至少 4 位）") + '" autocomplete="current-password">' +
+      '<button class="go" type="button">' + I18N.t("进入") + '</button>' +
       '<p class="err"></p>' +
       '</div>';
     document.body.appendChild(wrap);
@@ -884,11 +890,11 @@ window.APP = (function () {
     }
     function submit() {
       var pw = input.value.trim();
-      if (pw.length < 4) { err.textContent = "至少 4 位"; return; }
-      if (!window.crypto || !crypto.subtle) { err.textContent = "这个浏览器不支持加密"; return; }
-      err.textContent = "正在进入…";
+      if (pw.length < 4) { err.textContent = I18N.t("至少 4 位"); return; }
+      if (!window.crypto || !crypto.subtle) { err.textContent = I18N.t("这个浏览器不支持加密"); return; }
+      err.textContent = I18N.t("正在进入…");
       setPassword(pw).then(function () { location.reload(); })
-        .catch(function (e) { err.textContent = "失败：" + (e && e.message); });
+        .catch(function (e) { err.textContent = I18N.t("失败：") + (e && e.message); });
     }
 
     act.addEventListener("click", function () {
@@ -905,16 +911,16 @@ window.APP = (function () {
   function mountTabs() {
     var path = (location.pathname.split("/").pop() || "index.html").toLowerCase();
     var TABS = [
-      { href: "index.html", label: "首页",
+      { href: "index.html", label: I18N.t("首页"),
         icon: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/>' },
-      { href: "plan.html", label: "食单",
+      { href: "plan.html", label: I18N.t("食单"),
         icon: '<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>' },
-      { href: "upload.html", label: "传图",
+      { href: "upload.html", label: I18N.t("传图"),
         icon: '<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/>' }
     ];
     var bar = document.createElement("nav");
     bar.className = "tabbar";
-    bar.setAttribute("aria-label", "主导航");
+    bar.setAttribute("aria-label", I18N.t("主导航"));
     TABS.forEach(function (t) {
       var a = document.createElement("a");
       a.href = t.href;
@@ -928,11 +934,32 @@ window.APP = (function () {
     document.body.appendChild(bar);
   }
 
+  /* ── 语言切换按钮：放在顶栏主题按钮左边，点了重载整页 ── */
+  function mountLang() {
+    var bar = document.querySelector(".topbar");
+    if (!bar || document.getElementById("langBtn")) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "iconbtn langbtn";
+    btn.id = "langBtn";
+    btn.textContent = I18N.lang === "en" ? "中文" : "EN";
+    btn.title = I18N.lang === "en" ? "切换到中文" : "Switch to English";
+    btn.setAttribute("aria-label", btn.title);
+    btn.addEventListener("click", function () {
+      I18N.setLang(I18N.lang === "en" ? "zh" : "en");
+      location.reload();
+    });
+    var tb = document.getElementById("themeBtn");
+    if (tb && tb.parentNode === bar) bar.insertBefore(btn, tb);
+    else bar.appendChild(btn);
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", mountAuth);
   } else {
     mountAuth();
   }
+  mountLang();
   mountTabs();
 
   /* 断网拍的照片：回到有网就补传 */
@@ -948,6 +975,7 @@ window.APP = (function () {
   return {
     get state() { return state; },
     allItems: allItems, byId: byId, catName: catName, doneCount: doneCount,
+    nameOf: nameOf, areaOf: areaOf, tipOf: tipOf, shopOf: shopOf, badgeOf: badgeOf, priceOf: priceOf,
     isEaten: isEaten, setEaten: setEaten, setAxis: setAxis,
     load: load, save: save, saveNow: saveNow, pullState: pullState,
     setApi: setApi, setApiKey: setApiKey, passwordId: passwordId, setPassword: setPassword, setUid: setUid, signOut: signOut, hasCloud: hasCloud,
