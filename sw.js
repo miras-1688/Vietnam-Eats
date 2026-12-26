@@ -1,5 +1,5 @@
 /* Offline shell for the static checklist. Personal data stays in IndexedDB / the sync API. */
-const CACHE_NAME = "vietnam-eats-shell-v4";
+const CACHE_NAME = "vietnam-eats-shell-v5";
 const IMAGE_CACHE = "vietnam-eats-images-v1";
 const IMAGE_PREFIX = new URL("./images/", self.location.href).pathname;
 const SHELL = [

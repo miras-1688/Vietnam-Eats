@@ -1,7 +1,7 @@
 {
   "name": "越南食单 · Vietnam Eats",
   "short_name": "越南食单",
-  "description": "102 道越南吃食清单，边吃边打卡",
+  "description": "越南食单：115 道越南美食清单，北中南三区、7 条城市路线，可收藏、打卡、记照片日记；离线可用。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
