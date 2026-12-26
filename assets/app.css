@@ -34,7 +34,7 @@
     --card-bg:#FFFFFF; --card-hover:#FFFDF6;
     --solid:#FFFFFF; --line:rgba(26,23,18,.10); --line-2:rgba(26,23,18,.20);
     --fg:#1A1712; --fg-2:#5F5749; --fg-3:#8A8172;
-    --gold:#A87B14; --gold-2:#8A6410; --chili:#B23A2E; --jade:#12654A;
+    --gold:#8A6410; --gold-2:#7E5A0E; --chili:#B23A2E; --jade:#12654A;
     --shadow:0 22px 55px -36px rgba(26,23,18,.6);
     color-scheme:light;
   }
@@ -44,7 +44,7 @@
   --card-bg:#FFFFFF; --card-hover:#FFFDF6;
   --solid:#FFFFFF; --line:rgba(26,23,18,.10); --line-2:rgba(26,23,18,.20);
   --fg:#1A1712; --fg-2:#5F5749; --fg-3:#8A8172;
-  --gold:#A87B14; --gold-2:#8A6410; --chili:#B23A2E; --jade:#12654A;
+  --gold:#8A6410; --gold-2:#7E5A0E; --chili:#B23A2E; --jade:#12654A;
   --shadow:0 22px 55px -36px rgba(26,23,18,.6);
   color-scheme:light;
 }
@@ -1066,4 +1066,11 @@ footer a:hover{color:var(--fg)}
   .logotype svg{width:15px;height:15px}
   .search input{font-size:.76rem;padding:.44rem .5rem .44rem 1.8rem}
   .search svg{left:.58rem}
+}
+
+/* 触摸目标：页脚链接与手机端标志 */
+footer a{padding:.35rem .1rem}
+@media (max-width:720px){
+  footer a{display:inline-flex;align-items:center;min-height:44px}
+  .logotype{min-width:44px;min-height:44px;justify-content:center}
 }
