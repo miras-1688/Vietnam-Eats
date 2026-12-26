@@ -785,6 +785,7 @@
       var im = el("img");
       im.src = list[0];
       im.alt = it ? APP.nameOf(it) : "";
+      im.decoding = "async";
       box.appendChild(im);
       document.getElementById("dDel").classList.remove("hidden");
     } else {
@@ -812,6 +813,8 @@
       var tim = el("img");
       tim.src = u;
       tim.alt = "";
+      tim.loading = "lazy";
+      tim.decoding = "async";
       b.appendChild(tim);
       b.addEventListener("click", function () {
         var main = box.querySelector("img");

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://miras-1688.github.io/Vietnam-Eats/sitemap.xml

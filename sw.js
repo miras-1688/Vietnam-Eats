@@ -1,5 +1,7 @@
 /* Offline shell for the static checklist. Personal data stays in IndexedDB / the sync API. */
-const CACHE_NAME = "vietnam-eats-shell-v3";
+const CACHE_NAME = "vietnam-eats-shell-v4";
+const IMAGE_CACHE = "vietnam-eats-images-v1";
+const IMAGE_PREFIX = new URL("./images/", self.location.href).pathname;
 const SHELL = [
   "./",
   "./index.html",
@@ -59,6 +61,20 @@ self.addEventListener("fetch", (event) => {
         return cached || caches.match("./index.html");
       })
     );
+    return;
+  }
+
+  // 菜品照片与缩略图：缓存优先 + 后台刷新，看过的图弱网/离线也能直接打开
+  if (url.pathname.startsWith(IMAGE_PREFIX)) {
+    const hit = caches.match(request);
+    const update = fetch(request).then((response) => {
+      if (response.ok) {
+        return caches.open(IMAGE_CACHE).then((cache) => cache.put(request, response.clone())).then(() => response);
+      }
+      return response;
+    }).catch(() => null);
+    event.waitUntil(update.then(() => undefined));
+    event.respondWith(hit.then((response) => response || update).then((response) => response || Response.error()));
     return;
   }
 
