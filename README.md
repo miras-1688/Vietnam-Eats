@@ -5,7 +5,7 @@
 # 越南食单 · Vietnam Eats
 
 <a href="https://miras-1688.github.io/Vietnam-Eats/">
-  <img src="docs/intro-glass.svg" width="920" alt="越南食单：115道越南美食、北中南三区、7条路线；可收藏、打卡和记录照片，按地区找菜，跟路线品尝越南街头美食。">
+  <img src="docs/intro-glass-v2.svg" width="920" alt="越南食单：115道越南美食、北中南三区、7条路线；可收藏、打卡和记录照片，按地区找菜，跟路线品尝越南街头美食。">
 </a>
 
 <a href="https://miras-1688.github.io/Vietnam-Eats/">
