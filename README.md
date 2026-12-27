@@ -4,15 +4,9 @@
 
 # 越南食单 · Vietnam Eats
 
-### 越南旅行的下一顿，从这里开始。
-
-**115 道越南美食 · 北中南分区 · 7 条城市路线 · 收藏、打卡和照片日记**
-
-[🍜 **立即打开在线食单**](https://miras-1688.github.io/Vietnam-Eats/)　·　[先看页面](#页面一览)　·　[自己部署](#部署自己的)
-
-<sub>纯静态 HTML / CSS / JavaScript · 不用注册 · 首次联网打开后可离线查看 · MIT</sub>
-
-<img src="docs/keywords-glass.svg" width="920" alt="关键词：115道越南美食，北中南覆盖，7条路线，五类菜品，纯静态、零依赖，支持云同步和离线传图">
+<a href="https://miras-1688.github.io/Vietnam-Eats/">
+  <img src="docs/intro-glass.svg" width="920" alt="越南食单：115道越南美食、北中南三区、7条路线；可收藏、打卡和记录照片，按地区找菜，跟路线品尝越南街头美食。">
+</a>
 
 <a href="https://miras-1688.github.io/Vietnam-Eats/">
   <img src="docs/home.png" width="920" alt="越南食单首页实机预览，展示越南菜推荐、旅行路线与个人打卡进度">
@@ -23,10 +17,6 @@
 简体中文 · [English](#english) · [Tiếng Việt](README.vi.md)
 
 </div>
-
-| 🥢 按地区和街区找菜 | 🗺️ 跟着路线去吃 | 📸 留下每一顿 |
-|---|---|---|
-| 浏览北部、中部、南部和各城市街区，查看越南语菜名、参考价位与吃法 | 从河内老城到顺化、会安和西贡，挑一条顺路的吃法 | 收藏想吃的菜、打卡已吃的菜，拍照写成自己的美食日记 |
 
 ## 美食展示｜真实菜品案例
 
