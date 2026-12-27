@@ -31,8 +31,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Newsreader:wght@400;500;600&display=swap">
-<link rel="preload" href="assets/data.js?v=20261227-a11y" as="script">
-<link rel="stylesheet" href="assets/app.css?v=20261227-a11y">
+<link rel="preload" href="assets/data.js?v=20261228-travel" as="script">
+<link rel="stylesheet" href="assets/app.css?v=20261228-travel">
+<link rel="stylesheet" href="assets/travel.css?v=20261228-travel">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CollectionPage","name":"食单 · 越南美食探索","url":"https://miras-1688.github.io/Vietnam-Eats/plan.html","description":"115 道越南美食食单：按北中南三区和街区筛选，查看越南语名、参考价位、吃法与店铺。","isPartOf":{"@type":"WebSite","name":"越南食单 · Vietnam Eats","url":"https://miras-1688.github.io/Vietnam-Eats/"}}
 </script>
@@ -57,7 +58,7 @@
       <ellipse cx="32" cy="40" rx="19" ry="5.5" stroke="currentColor" stroke-width="3.2"/>
       <path d="M13 40a19 19 0 0 0 38 0" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
     </svg>
-    <span class="lt">越南美食探索</span>
+    <span class="lt">越南食单</span>
   </a>
   <div class="spacer"></div>
   <div class="search">
@@ -88,6 +89,8 @@
 
     <div class="toolbar">
       <div class="chips" id="chips" aria-label="按类别筛选"></div>
+      <details class="filter-details" open>
+        <summary>筛选与排序</summary>
       <div class="tools-row">
         <span id="shown">—</span>
         <div class="seg" id="regionSeg" style="margin-left:auto">
@@ -118,8 +121,10 @@
           <button type="button" data-w="night" aria-pressed="false">晚上</button>
         </div>
       </div>
+      </details>
     </div>
 
+    <div id="cityFilter" class="city-filter hidden"></div>
     <section class="grid" id="grid" aria-label="食单"></section>
     <section class="hood hidden" id="hoodView" aria-label="按街区"></section>
     <div class="filter-empty hidden" id="gridEmpty">
@@ -139,12 +144,13 @@
 
     <section class="section" id="album">
       <div class="section-head">
-        <h2>相册</h2>
-        <span class="sub">你拍的都在这儿</span>
+      <h2>美食日记</h2>
+      <span class="sub">按日期回看照片和品尝记录</span>
       </div>
-      <p class="lead">在食单里把照片拖到卡片上，或者直接把文件扔进 <b>images</b> 文件夹，刷新就有。</p>
+      <a class="travel-secondary album-action" href="upload.html" data-new-label="添加日记照片">添加日记照片</a>
+    <p class="lead">打开菜品详情记录日期、花费和评分，也可以添加照片。</p>
       <div class="album" id="albumGrid"></div>
-      <div class="album-empty" id="albumEmpty">还没有照片。</div>
+    <div class="album-empty" id="albumEmpty">还没有日记，先在菜品详情里记录一餐。</div>
     </section>
 
     <section class="section" id="about">
@@ -221,10 +227,10 @@
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle"></aside>
 
-<script src="assets/data.js?v=20261227-a11y"></script>
-<script src="assets/data-en.js?v=20261227-a11y"></script>
-<script src="assets/i18n.js?v=20261227-a11y"></script>
-<script src="assets/app.js?v=20261227-a11y"></script>
-<script src="assets/plan.js?v=20261227-a11y"></script>
+<script src="assets/data.js?v=20261228-travel"></script>
+<script src="assets/data-en.js?v=20261228-travel"></script>
+<script src="assets/i18n.js?v=20261228-travel"></script>
+<script src="assets/app.js?v=20261228-travel"></script>
+<script src="assets/plan.js?v=20261228-travel"></script>
 </body>
 </html>

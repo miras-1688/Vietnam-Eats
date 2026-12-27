@@ -88,6 +88,7 @@ window.APP = (function () {
     uneaten: {},
     wanted: {},
     notes: {},
+    journal: {},
     custom: [],
     filter: "all",
     region: "all",
@@ -112,6 +113,8 @@ window.APP = (function () {
       if (o.uneaten && typeof o.uneaten === "object") state.uneaten = o.uneaten;
       if (o.wanted && typeof o.wanted === "object") state.wanted = o.wanted;
       if (o.notes && typeof o.notes === "object") state.notes = o.notes;
+      if (o.journal && typeof o.journal === "object") state.journal = o.journal;
+      if (Number.isFinite(o.updatedAt)) state.updatedAt = o.updatedAt;
       if (Array.isArray(o.custom)) state.custom = o.custom;
       if (typeof o.filter === "string") state.filter = o.filter;
       if (typeof o.region === "string") state.region = o.region;
@@ -163,6 +166,8 @@ window.APP = (function () {
           state.uneaten = remote.uneaten || {};
           state.wanted = remote.wanted || {};
           state.notes = remote.notes || {};
+          state.journal = remote.journal || {};
+          state.rank = remote.rank || {};
           state.custom = remote.custom || [];
           if (remote.target) state.target = remote.target;
           state.updatedAt = rt;
@@ -472,7 +477,7 @@ window.APP = (function () {
             try { name = decodeURIComponent(name); } catch (e) {}
             return {
               url: u, thumb: u.replace("/images/", "/images/thumbs/"),
-              source: "server", name: name
+                source: "server", name: name, ts: photoTime(name)
             };
           });
         });
@@ -507,6 +512,14 @@ window.APP = (function () {
     return (a && a.length) ? a[0].url : null;
   }
   function photoEntries(id) { return entries[id] || []; }
+
+  /* 新上传的文件名包含时间戳，手动命名的照片可能没有日期。 */
+  function photoTime(name) {
+    var m = /__([a-z0-9]{8,10})\.jpg$/i.exec(name || "");
+    if (!m) return 0;
+    var ts = parseInt(m[1], 36);
+    return ts >= 1577836800000 && ts <= Date.now() + 86400000 ? ts : 0;
+  }
 
   /* 卡片和相册走缩略图，抽屉和灯箱才加载原图 */
   function thumb(url) {
@@ -690,7 +703,7 @@ window.APP = (function () {
   function allPhotos() {
     var out = [];
     Object.keys(entries).forEach(function (id) {
-      entries[id].forEach(function (e) { out.push({ id: id, url: e.url }); });
+      entries[id].forEach(function (e) { out.push({ id: id, url: e.url, ts: e.ts || 0 }); });
     });
     return out;
   }
@@ -845,7 +858,7 @@ window.APP = (function () {
     strip.innerHTML =
       '<span class="msg"></span>' +
       '<button type="button" class="act"></button>';
-    bar.parentNode.insertBefore(strip, bar.nextSibling);
+    bar.insertBefore(strip, document.getElementById("themeBtn") || null);
 
     var msg = strip.querySelector(".msg");
     var act = strip.querySelector(".act");
@@ -855,6 +868,7 @@ window.APP = (function () {
         strip.classList.add("on");
         msg.textContent = I18N.tf("已登录 · 同步码 {0}…", uid.slice(0, 8));
         act.textContent = I18N.t("退出");
+        act.title = msg.textContent;
       } else {
         strip.classList.remove("on");
         msg.textContent = I18N.t("还没登录，现在只存在这台设备");
@@ -913,10 +927,12 @@ window.APP = (function () {
     var TABS = [
       { href: "index.html", label: I18N.t("首页"),
         icon: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/>' },
-      { href: "plan.html", label: I18N.t("食单"),
+      { href: "plan.html#list", label: I18N.t("探索"),
         icon: '<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>' },
-      { href: "upload.html", label: I18N.t("传图"),
-        icon: '<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/>' }
+      { href: "plan.html#routes", label: I18N.t("路线"),
+        icon: '<circle cx="5" cy="18" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 18h8a4 4 0 0 0 0-8H9a3 3 0 0 1 0-6h8"/>' },
+      { href: "plan.html#album", label: I18N.t("日记"),
+        icon: '<path d="M5 4h13a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2V6a2 2 0 0 1 1-2zM8 4v16M11 9h5M11 13h5"/>' }
     ];
     var bar = document.createElement("nav");
     bar.className = "tabbar";
@@ -924,7 +940,7 @@ window.APP = (function () {
     TABS.forEach(function (t) {
       var a = document.createElement("a");
       a.href = t.href;
-      if (path === t.href) { a.className = "on"; a.setAttribute("aria-current", "page"); }
+      a.dataset.href = t.href;
       a.innerHTML =
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" ' +
         'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + t.icon + "</svg>" +
@@ -932,6 +948,51 @@ window.APP = (function () {
       bar.appendChild(a);
     });
     document.body.appendChild(bar);
+    var top = document.querySelector(".topbar");
+    var nav = document.createElement("nav");
+    nav.className = "travel-nav";
+    nav.setAttribute("aria-label", I18N.t("主导航"));
+    TABS.forEach(function (t) {
+      var a = document.createElement("a");
+      a.href = t.href; a.dataset.href = t.href; a.textContent = t.label;
+      nav.appendChild(a);
+    });
+    if (top) top.insertBefore(nav, top.querySelector(".spacer"));
+    function updateNav() {
+      var hash = location.hash || "#list";
+      var current = path === "index.html" || !path ? "index.html" :
+        path === "upload.html" || hash === "#album" ? "plan.html#album" :
+        hash === "#routes" || hash.indexOf("#route-") === 0 ? "plan.html#routes" : "plan.html#list";
+      [bar, nav].forEach(function (n) {
+        Array.prototype.forEach.call(n.querySelectorAll("a"), function (a) {
+          var on = a.dataset.href === current;
+          a.classList.toggle("on", on);
+          if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+        });
+      });
+    }
+    updateNav();
+    window.addEventListener("hashchange", updateNav);
+  }
+
+  /* 为没有照片的菜品绘制分类插画。 */
+  function dishArt(cat, id) {
+    var paths = {
+      noodle: '<path d="M22 47q28 32 56 0H22zM26 43q24-11 48 0M31 39q6-10 13 0t13 0 13 0M56 35 82 15M61 37 87 20"/>',
+      rice: '<path d="M20 49q30 26 60 0H20zM28 45q5-22 22-22t22 22M34 39l5-3m7-7 4 3m7 5 5-2"/>',
+      snack: '<path d="M22 51 51 24l27 22-29 24zM29 48l22 17m-13-27 23 17m-15-25 24 17"/>',
+      drink: '<path d="M33 24h31l-4 42H37zM34 34h29M46 23l8-13h13M41 43q8 7 16 0"/>',
+      sweet: '<path d="M20 49q30 26 60 0H20zM29 43q3-12 11-10 1-13 12-14 10 3 12 15 10-1 14 10M39 39l5 3m11-10 5 3"/>'
+    };
+    var wrap = document.createElement("span");
+    wrap.className = "dish-art art-" + (paths[cat] ? cat : "rice");
+    var hash = 0;
+    for (var i = 0; i < (id || "").length; i++) hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
+    wrap.classList.add("art-variation-" + (hash % 4));
+    wrap.setAttribute("aria-hidden", "true");
+    wrap.innerHTML = '<svg viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+      (paths[cat] || paths.rice) + '</svg>';
+    return wrap;
   }
 
   /* ── 语言切换按钮：放在顶栏主题按钮左边，点了重载整页 ── */
@@ -982,7 +1043,7 @@ window.APP = (function () {
     get uid() { return uid; },
     get apiBase() { return apiBase; },
     get apiKey() { return apiKey; },
-    initTheme: initTheme, initSky: initSky,
+    initTheme: initTheme, initSky: initSky, dishArt: dishArt,
     toast: toast, openLightbox: openLightbox, closeLightbox: closeLightbox,
     loadPhotos: loadPhotos, photoOf: photoOf, photoEntries: photoEntries, thumb: thumb,
     addPhoto: addPhoto, deleteByUrl: deleteByUrl, coverByUrl: coverByUrl, allPhotos: allPhotos,

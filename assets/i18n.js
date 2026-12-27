@@ -277,6 +277,58 @@ window.I18N = (function () {
     all: { zh: "越南", en: "Vietnam" }
   };
 
+  Object.assign(D, {
+  "越南旅行美食指南": "Vietnamese food travel guide",
+  "越南食单": "Vietnam Eats",
+  "从街边的一碗粉开始，发现越南的城市与风味。": "Discover Vietnam through its cities and a bowl of street-side noodles.",
+  "开始探索": "Start exploring",
+  "我的日记": "My journal",
+  "按城市探索": "Explore by city",
+  "选一座城市，看看当地值得尝的味道。": "Choose a city to discover its dishes.",
+  "全部食单": "All dishes",
+  "今天吃什么": "What to eat today",
+  "从你的想吃清单和食单中挑选。": "Picked from your wishlist and the food guide.",
+  "浏览食单": "Browse dishes",
+  "我的旅行记录": "My travel record",
+  "查看日记": "View journal",
+  "美食路线": "Food routes",
+  "跟着路线，一站一站品尝。": "Follow a route, one stop at a time.",
+  "查看路线": "View routes",
+  "探索": "Explore",
+  "路线": "Routes",
+  "日记": "Journal",
+  "河内": "Hanoi",
+  "顺化": "Huế",
+  "会安": "Hội An",
+  "岘港": "Đà Nẵng",
+  "胡志明市": "Ho Chi Minh City",
+  "正在探索{0}": "Exploring {0}",
+  "查看全部城市": "All cities",
+  "已品尝 {0} / {1} 道菜": "Tried {0} of {1} dishes",
+  "加入整条路线": "Save route to wishlist",
+  "路线已加入想吃清单": "Route added to your wishlist",
+  "添加日记照片": "Add a journal photo"
+});
+
+  Object.assign(D, {
+    "筛选与排序": "Filters and sorting",
+    "美食日记": "Food journal",
+    "打开菜品详情记录日期、花费和评分，也可以添加照片。": "Open a dish to record its date, cost and rating, or add a photo.",
+    "还没有日记，先在菜品详情里记录一餐。": "Your journal is empty. Open a dish to record your first meal.",
+    "按日期回看照片和品尝记录": "Review photos and tasting records by date",
+    "我的品尝记录": "My tasting record",
+    "品尝日期": "Tasting date",
+    "实际花费": "Amount spent",
+    "个人评分": "My rating",
+    "未评分": "Unrated",
+    "越南盾": "VND",
+    "未记录日期": "Date unknown",
+    "葱与香草": "Scallions and herbs",
+    "牛肉片": "Sliced beef",
+    "牛肉河粉": "Beef pho",
+    "{0} 道菜 · {1} 条路线": "{0} dishes · {1} routes",
+    "最近记录 {0} · {1} 道菜": "Latest records {0} · {1} dishes"
+  });
   function t(s) {
     if (lang !== "en") return s;
     return Object.prototype.hasOwnProperty.call(D, s) ? D[s] : s;

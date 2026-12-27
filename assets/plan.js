@@ -12,6 +12,33 @@
   var query = "";
   var openId = null;
   var shownPhoto = null;
+  var cities = {
+    hanoi: { name: "河内", match: /河内|西湖|纸桥|还剑|文庙|老城/ },
+    hue: { name: "顺化", match: /顺化/ },
+    hoian: { name: "会安", match: /会安/ },
+    danang: { name: "岘港", match: /岘港/ },
+    saigon: { name: "胡志明市", match: /西贡|胡志明/ }
+  };
+  var cityKey = new URLSearchParams(location.search).get("city") || "";
+  if (!Object.prototype.hasOwnProperty.call(cities, cityKey)) cityKey = "";
+  if (cityKey) { state.filter = "all"; state.region = "all"; state.when = "all"; }
+  function showCityFilter() {
+    var banner = document.getElementById("cityFilter");
+    if (!banner) return;
+    banner.textContent = "";
+    banner.classList.toggle("hidden", !cityKey);
+    if (!cityKey) return;
+    banner.appendChild(el("span", null, I18N.tf("正在探索{0}", I18N.t(cities[cityKey].name))));
+    var clear = el("button", "travel-secondary", I18N.t("查看全部城市"));
+    clear.type = "button";
+    clear.addEventListener("click", function () {
+      cityKey = "";
+      var url = new URL(location.href); url.searchParams.delete("city");
+      history.replaceState(null, "", url.href);
+      showCityFilter(); applyFilter();
+    });
+    banner.appendChild(clear);
+  }
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -57,7 +84,8 @@
     c.dataset.cat = it.cat || "mine";
     c.style.animationDelay = Math.min(idx, 14) * 28 + "ms";
 
-    var ph = el("div", "photo hidden");
+    var ph = el("div", "photo");
+    ph.appendChild(APP.dishArt(it.cat, it.id));
     ph.addEventListener("click", function (e) {
       e.stopPropagation();
       openDrawer(it.id);
@@ -77,7 +105,9 @@
     if (it.price && it.price !== "—") top.appendChild(el("span", "price", APP.priceOf(it)));
     body.appendChild(top);
 
-    var names = el("div", "card-names");
+    var names = el("button", "card-names");
+    names.type = "button";
+    names.addEventListener("click", function (e) { e.stopPropagation(); openDrawer(it.id); });
     names.appendChild(el("span", "vn", it.vn));
     names.appendChild(el("span", "zh", APP.nameOf(it)));
     body.appendChild(names);
@@ -173,6 +203,7 @@
     });
     APP.allItems().forEach(function (it) { paintPhoto(it.id); });
     renderAlbum();
+    renderRoutes();
     applyFilter();
     deepLink();
   }
@@ -205,7 +236,8 @@
     var ph = c.querySelector(".photo");
     if (!url) {
       c.classList.add("no-photo");
-      ph.classList.add("hidden");
+      var old = ph.querySelector("img");
+      if (old) old.remove();
       return;
     }
     c.classList.remove("no-photo");
@@ -224,6 +256,7 @@
 
   /* ── 筛选/排序 ── */
   function matches(it) {
+    if (cityKey && !cities[cityKey].match.test(it.area || "")) return false;
     if (state.filter !== "all" && (it.cat || "mine") !== state.filter) return false;
     if (state.region && state.region !== "all" && (it.region || "all") !== state.region) return false;
     if (state.when && state.when !== "all") {
@@ -373,15 +406,21 @@
     wrap.className = "authwrap";
 
     function row(it) {
-      return '<button class="pick" data-w="' + it.id + '"><b>' + it.vn + "</b><span>" + APP.safeName(APP.nameOf(it)) + "</span></button>";
+      var b = el("button", "pick");
+      b.type = "button"; b.dataset.w = it.id;
+      b.appendChild(el("b", null, it.vn));
+      b.appendChild(el("span", null, APP.nameOf(it)));
+      return b;
     }
     wrap.innerHTML =
       '<div class="authbox">' +
       "<h2>" + I18N.t("哪个更想再吃一次？") + "</h2>" +
       "<p>" + I18N.t("刚吃的和最近吃过的比一下。攒够十几次，你的私人榜就出来了。") + "</p>" +
-      row(a) + row(op) +
       '<button class="skip">' + I18N.t("跳过") + "</button>" +
       "</div>";
+    var box = wrap.querySelector(".authbox"), skip = box.querySelector(".skip");
+    box.insertBefore(row(a), skip);
+    box.insertBefore(row(op), skip);
     document.body.appendChild(wrap);
     wrap.classList.add("open");
 
@@ -564,6 +603,7 @@
     APP.saveNow();
     paintCardState(id);
     refreshStats();
+    renderRoutes();
     if (openId === id) paintDrawerState();
   }
 
@@ -699,6 +739,34 @@
     });
     nb.appendChild(ta);
     body.appendChild(nb);
+
+    var journal = state.journal[id] || {};
+    var details = el("fieldset", "journal-fields");
+    details.appendChild(el("legend", null, I18N.t("我的品尝记录")));
+    function field(label, control) {
+      var l = el("label", null, I18N.t(label));
+      l.appendChild(control); details.appendChild(l);
+    }
+    var date = el("input"); date.type = "date"; date.value = journal.date || "";
+    var spent = el("input"); spent.type = "number"; spent.min = "0"; spent.step = "1";
+    spent.placeholder = I18N.t("越南盾"); spent.value = journal.spent == null ? "" : journal.spent;
+    var rating = el("select");
+    for (var score = 0; score <= 5; score++) {
+      var option = el("option", null, score ? String(score) : I18N.t("未评分"));
+      option.value = score; rating.appendChild(option);
+    }
+    rating.value = journal.rating || 0;
+    field("品尝日期", date); field("实际花费", spent); field("个人评分", rating);
+    function saveJournal() {
+      if (!spent.validity.valid) return;
+      var next = { date: date.value, rating: Number(rating.value) };
+      if (spent.value !== "") next.spent = Number(spent.value);
+      if (next.date || next.rating || next.spent != null) state.journal[id] = next;
+      else delete state.journal[id];
+      APP.save(); renderAlbum();
+    }
+    [date, spent, rating].forEach(function (c) { c.addEventListener("change", saveJournal); });
+    body.appendChild(details);
 
     var acts = el("div", "drawer-actions");
     var dTick = el("button", "btn gold", I18N.t("打卡"));
@@ -837,6 +905,7 @@
     drawer.classList.remove("open");
     scrim.classList.remove("open");
     document.body.style.overflow = "";
+    renderAlbum();
   }
   scrim.addEventListener("click", closeDrawer);
   document.addEventListener("keydown", function (e) {
@@ -858,40 +927,91 @@
     var empty = document.getElementById("albumEmpty");
     if (!g) return;
     var list = APP.allPhotos();
+    var withPhotos = {};
+    list.forEach(function (p) { withPhotos[p.id] = true; });
+    APP.allItems().forEach(function (it) {
+      if (!withPhotos[it.id] && (state.journal[it.id] || state.eaten[it.id] || state.notes[it.id])) {
+        list.push({ id: it.id, url: null, ts: state.eaten[it.id] || 0 });
+      }
+    });
     g.textContent = "";
     empty.classList.toggle("hidden", list.length > 0);
+    function dayOf(p) {
+      var j = state.journal[p.id] || {};
+      if (j.date && /^\d{4}-\d{2}-\d{2}$/.test(j.date)) return j.date;
+      if (!p.ts) return "";
+      var d = new Date(p.ts);
+      if (isNaN(d.getTime())) return "";
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+    list.sort(function (a, b) { return dayOf(b).localeCompare(dayOf(a)) || (b.ts || 0) - (a.ts || 0); });
+    var latest = list.length ? dayOf(list[0]).slice(0, 7) : "";
+    if (latest) {
+      var counted = {}, count = 0, spentTotal = 0, hasSpent = false;
+      list.forEach(function (p) {
+        if (dayOf(p).slice(0, 7) !== latest || counted[p.id]) return;
+        counted[p.id] = true; count++;
+        var j = state.journal[p.id] || {};
+        if (j.spent != null && Number.isFinite(Number(j.spent))) {
+          spentTotal += Number(j.spent); hasSpent = true;
+        }
+      });
+      var summary = el("p", "journal-summary", I18N.tf("最近记录 {0} · {1} 道菜", latest, count));
+      if (hasSpent) summary.textContent += " · ₫" + spentTotal.toLocaleString();
+      g.appendChild(summary);
+    }
+    var day = null, group;
     list.forEach(function (p) {
+      var key = dayOf(p);
+      if (key !== day) {
+        day = key;
+        var section = el("section", "album-day");
+        section.appendChild(el("h3", null, key || I18N.t("未记录日期")));
+        group = el("div", "album");
+        section.appendChild(group); g.appendChild(section);
+      }
       var fig = el("figure");
-      var im = el("img");
-      im.src = APP.thumb(p.url);
-      im.loading = "lazy";
-      im.decoding = "async";
-      im.onerror = function () { im.onerror = null; im.src = p.url; };
       var it = APP.byId(p.id);
-      im.alt = it ? APP.nameOf(it) : "";
-      var cap = el("figcaption", null, it ? it.vn + " · " + APP.nameOf(it) : p.id);
-      fig.appendChild(im);
+      if (p.url) {
+        var im = el("img");
+        im.src = APP.thumb(p.url); im.loading = "lazy"; im.decoding = "async";
+        im.onerror = function () { im.onerror = null; im.src = p.url; };
+        im.alt = it ? APP.nameOf(it) : "";
+        fig.appendChild(im);
+      } else fig.appendChild(APP.dishArt(it && it.cat, p.id));
+      var caption = it ? it.vn + " · " + APP.nameOf(it) : p.id;
+      var j = state.journal[p.id] || {};
+      if (j.rating) caption += " · " + j.rating + "/5";
+      if (j.spent != null) caption += " · ₫" + Number(j.spent).toLocaleString();
+      var cap = el("figcaption", null, caption);
       fig.appendChild(cap);
+      fig.tabIndex = 0; fig.setAttribute("role", "button");
       fig.addEventListener("click", function () { openDrawer(p.id); });
-      g.appendChild(fig);
+      fig.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDrawer(p.id); }
+      });
+      group.appendChild(fig);
     });
   }
 
   /* ── 走法 ── */
   function renderRoutes() {
     var wrap = document.getElementById("routesWrap");
+    wrap.textContent = "";
     var heading = document.querySelector("#routes .section-head h2");
     if (heading) heading.textContent = I18N.tf("{0} 条走法", HN.ROUTES.length);
     HN.ROUTES.forEach(function (r, ri) {
       var d = el("div", "route");
+      d.id = "route-" + ri;
       d.appendChild(el("h3", null, I18N.routeField(ri, "n")));
       d.appendChild(el("p", "rm", I18N.routeField(ri, "meta")));
       d.appendChild(el("p", "rd", I18N.routeField(ri, "d")));
-      var ids = el("div", "rids");
+      var ids = el("ol", "route-stops");
       (r.ids || []).forEach(function (id) {
         var it = APP.byId(id);
         if (!it) return;
-        var b = el("button", null, it.vn);
+        var stop = el("li");
+        var b = el("button", null, it.vn + " · " + APP.nameOf(it) + (APP.isEaten(id) ? " ✓" : ""));
         b.type = "button";
         b.addEventListener("click", function () {
           var c = cards[id];
@@ -901,9 +1021,22 @@
           }
           setTimeout(function () { openDrawer(id); }, 420);
         });
-        ids.appendChild(b);
+        stop.appendChild(b);
+        ids.appendChild(stop);
       });
       d.appendChild(ids);
+      var add = el("button", "travel-secondary", I18N.t("加入整条路线"));
+      add.type = "button";
+      add.addEventListener("click", function () {
+        if (!state.wanted) state.wanted = {};
+        (r.ids || []).forEach(function (id) {
+          if (APP.byId(id) && !state.wanted[id]) state.wanted[id] = Date.now();
+        });
+        APP.saveNow();
+        renderGrid();
+        APP.toast(I18N.t("路线已加入想吃清单"));
+      });
+      d.appendChild(add);
       wrap.appendChild(d);
     });
   }
@@ -943,6 +1076,7 @@
       state.eaten = o.eaten;
       state.wanted = o.wanted || {};
       state.notes = o.notes || {};
+      state.journal = o.journal || {};
       if (Array.isArray(o.custom)) {
         var have = {};
         state.custom.forEach(function (c) { have[c.id] = true; });
@@ -966,7 +1100,7 @@
         return;
       }
       clearTimeout(t); armed = false; b.textContent = I18N.t("清空");
-      state.eaten = {}; state.wanted = {}; state.notes = {}; state.custom = [];
+      state.eaten = {}; state.wanted = {}; state.notes = {}; state.journal = {}; state.custom = [];
       APP.saveNow();
       renderGrid();
       APP.toast(I18N.t("已清空"));
@@ -975,6 +1109,13 @@
 
   /* ── 顶部工具 ── */
   function initTools() {
+    var details = document.querySelector(".filter-details");
+    if (details && window.matchMedia) {
+      var compact = window.matchMedia("(max-width:720px)");
+      function setDetails() { details.open = !compact.matches; }
+      setDetails();
+      if (compact.addEventListener) compact.addEventListener("change", setDetails);
+    }
     document.getElementById("regionSeg").addEventListener("click", function (e) {
       var b = e.target.closest("button");
       if (!b) return;
@@ -1027,6 +1168,12 @@
     var q = document.getElementById("q");
     var reset = document.getElementById("resetFilters");
     if (reset) reset.addEventListener("click", function () {
+      if (cityKey) {
+        cityKey = "";
+        var url = new URL(location.href); url.searchParams.delete("city");
+        history.replaceState(null, "", url.href);
+        showCityFilter();
+      }
       state.filter = "all";
       state.region = "all";
       state.when = "all";
@@ -1137,6 +1284,7 @@
   /* ── 启动 ── */
   if (HN.CATS.every(function (c) { return c.k !== state.filter; })) state.filter = "all";
   buildChips();
+  showCityFilter();
   renderRoutes();
   renderKnow();
   renderAddCard();
