@@ -1,16 +1,39 @@
 <div align="center">
 
+<img src="assets/icon-512.png" width="92" alt="越南食单斗笠图标">
+
 # 越南食单 · Vietnam Eats
 
-一本可以随身翻阅的越南美食指南。
-
-[打开在线食单](https://miras-1688.github.io/Vietnam-Eats/) · [English](#english) · [Tiếng Việt](README.vi.md)
-
 <a href="https://miras-1688.github.io/Vietnam-Eats/">
-  <img src="docs/home-travel.png" width="920" alt="越南食单首页，河粉实拍照片、城市入口与液态玻璃界面">
+  <img src="docs/intro-glass-v2.svg" width="920" alt="越南食单：115道越南美食、北中南三区、7条路线；可收藏、打卡和记录照片，按地区找菜，跟路线品尝越南街头美食。">
 </a>
 
+<a href="https://miras-1688.github.io/Vietnam-Eats/">
+  <img src="docs/home-travel.png" width="920" alt="越南食单首页实机预览，展示越南菜推荐、旅行路线与个人打卡进度">
+</a>
+
+<sub>打开网页就能浏览菜品和路线；在手机上添加到主屏幕，随走随查。</sub>
+
+[打开在线食单](https://miras-1688.github.io/Vietnam-Eats/) · 简体中文 · [English](#english) · [Tiếng Việt](README.vi.md)
+
 </div>
+
+## 美食展示｜真实菜品案例
+
+从牛肉河粉到顺化牛肉粉，看看越南各地的经典风味。每张菜品卡都附有越南语名称、参考价位和实用吃法提示。
+
+<table>
+  <tr>
+    <td align="center"><strong>牛肉河粉 · Phở bò</strong><br><img src="docs/showcase/pho-bo.jpg" width="220" alt="越南牛肉河粉 Phở bò 菜品卡片案例"></td>
+    <td align="center"><strong>烤肉米线 · Bún chả</strong><br><img src="docs/showcase/bun-cha.jpg" width="220" alt="越南烤肉米线 Bún chả 菜品卡片案例"></td>
+    <td align="center"><strong>顺化牛肉粉 · Bún bò Huế</strong><br><img src="docs/showcase/bun-bo-hue.jpg" width="220" alt="顺化牛肉粉 Bún bò Huế 菜品卡片案例"></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>鸡肉河粉 · Phở gà</strong><br><img src="docs/showcase/pho-ga.jpg" width="220" alt="越南鸡肉河粉 Phở gà 菜品卡片案例"></td>
+    <td align="center"><strong>鸡丝粉丝 · Miến gà</strong><br><img src="docs/showcase/mien-ga.jpg" width="220" alt="越南鸡丝粉丝 Miến gà 菜品卡片案例"></td>
+    <td align="center"><strong>碎米饭 · Cơm tấm</strong><br><img src="docs/showcase/com-tam.jpg" width="220" alt="越南碎米饭 Cơm tấm 菜品卡片案例"></td>
+  </tr>
+</table>
 
 ## 看看里面
 
