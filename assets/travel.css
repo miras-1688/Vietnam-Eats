@@ -1,21 +1,6 @@
-/* 越南食单 · 旅行指南版式 */
-:root{
-  --bg:#101b16;--bg-2:#17261e;--card-bg:#19271f;--card-hover:#203328;
-  --solid:#19271f;--fg:#f3efdf;--fg-2:#b9c3af;--fg-3:#99a792;
-  --gold:#e7b34d;--gold-2:#f4d28c;--jade:#79c49e;
-  --line:rgba(211,227,197,.15);--line-2:rgba(211,227,197,.28);
-}
-:root[data-theme="light"]{
-  --bg:#f6f3e9;--bg-2:#fffdf5;--card-bg:#fffdf5;--card-hover:#fff9e7;
-  --solid:#fffdf5;--fg:#23352a;--fg-2:#52624f;--fg-3:#586852;
-  --gold:#805a0d;--gold-2:#70500c;--jade:#256645;
-  --line:rgba(35,53,42,.16);--line-2:rgba(35,53,42,.3);
-}
-#sky{opacity:.2}
-.glow{opacity:.25}
+/* 越南食单 · 旅行指南版式（配色沿用 app.css：黑绿夜底 + 招牌金 + 搪瓷绿） */
 .topbar{gap:1rem;border-bottom:1px solid var(--line);border-radius:0;max-width:1240px}
 body.home .topbar,body.home footer{max-width:1240px}
-.logotype{color:var(--fg);letter-spacing:.04em;font-weight:600}
 .travel-nav{display:flex;align-items:center;gap:.2rem}
 .travel-nav a{padding:.45rem .75rem;color:var(--fg-2);font-size:.87rem;border-radius:8px;white-space:nowrap}
 .travel-nav a.on,.travel-nav a:hover{color:var(--fg);background:var(--panel-2)}
@@ -216,13 +201,6 @@ body.home .topbar,body.home footer{max-width:1240px}
   --glass-edge:rgba(62,94,70,.2);
   --glass-shine:rgba(255,255,255,.9);
 }
-body{
-  background:
-    radial-gradient(ellipse at 80% 4%,color-mix(in srgb,var(--jade) 12%,transparent),transparent 38%),
-    radial-gradient(ellipse at 8% 38%,color-mix(in srgb,var(--gold) 7%,transparent),transparent 36%),
-    var(--bg);
-  background-attachment:fixed;
-}
 .topbar,.toolbar,.panel,.card,.city-card,.travel-pick,.travel-personal,
 .travel-route-link,.route,.addcard,.album figure{
   border:1px solid var(--glass-edge);
@@ -235,8 +213,8 @@ body{
 }
 .topbar{border-radius:0 0 16px 16px}
 .travel-hero{
-  position:relative;isolation:isolate;grid-template-columns:.92fr 1.08fr;
-  min-height:0;border:1px solid var(--glass-edge);border-radius:24px;
+  position:relative;isolation:isolate;grid-template-columns:1fr;justify-items:center;
+  text-align:center;min-height:0;border:1px solid var(--glass-edge);border-radius:24px;
   background:
     radial-gradient(ellipse at 91% 0%,color-mix(in srgb,var(--jade) 23%,transparent),transparent 48%),
     linear-gradient(135deg,var(--glass-shine),transparent 43%),
@@ -246,13 +224,14 @@ body{
   -webkit-backdrop-filter:blur(20px) saturate(145%);
   backdrop-filter:blur(20px) saturate(145%);
 }
-.travel-hero-copy{padding:clamp(1.6rem,4vw,3.8rem)}
-.travel-hero h1{color:var(--fg)}
+.travel-hero-copy{padding:clamp(1.6rem,4vw,3.8rem) clamp(1.6rem,4vw,3.8rem) clamp(1.2rem,2.5vw,2rem);text-align:center}
+.travel-hero h1{color:var(--fg);font-family:var(--f-sign);letter-spacing:.12em}
 .travel-kicker{color:var(--gold)}
-.travel-intro{color:var(--fg-2)}
+.travel-intro{color:var(--fg-2);margin-inline:auto}
+.travel-actions{justify-content:center}
 .travel-hero .travel-secondary{color:var(--fg);border-color:var(--glass-edge);background:var(--panel)}
 .travel-hero-art{
-  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;
   min-height:0;margin:0;padding:1rem 1.5rem 1.1rem;
   background:none;aspect-ratio:auto;overflow:visible;
 }
@@ -326,7 +305,7 @@ body{
 .city-region{font-size:.72rem;color:var(--fg-3)}
 .city-card .city-vn{font:600 clamp(1.25rem,2vw,1.65rem) var(--f-vn);color:var(--fg)}
 .city-card strong{font-size:.9rem;font-weight:500;color:var(--fg-2)}
-.card.no-photo .photo{display:none}
+.card.no-photo .photo{display:block;cursor:pointer}
 .card.no-photo .card-body{padding:1.1rem}
 .card:not(.no-photo) .wishbtn{
   position:absolute;top:.55rem;right:.55rem;z-index:3;min-height:40px;
