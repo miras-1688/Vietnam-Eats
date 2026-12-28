@@ -1181,3 +1181,17 @@ footer a{padding:.35rem .1rem}
 .vn-map .city circle{fill:#C99A2E;stroke:#FFFFFF;stroke-width:1.6}
 .vn-map .city text{font-family:var(--f-ui);font-size:10.5px;fill:var(--fg-2)}
 .map-note{font-size:.74rem;color:var(--fg-3);margin-top:.2rem}
+
+/* 越南地图重画：渐变填充、编号城市点、沿海虚线路线和图例 */
+.vn-map .land{fill:url(#vnland);stroke:#2E7D5B;stroke-width:2.2;stroke-linejoin:round}
+.vn-map .island{fill:#E8F5EC;stroke:#2E7D5B;stroke-width:1.6}
+.vn-map .inner{fill:none;stroke:#2E7D5B;stroke-width:1.2;stroke-linecap:round;opacity:.38}
+.vn-map .sea{fill:none;stroke:#2E7D5B;stroke-width:1.2;stroke-linecap:round;opacity:.3}
+.vn-map .route{fill:none;stroke:#C99A2E;stroke-width:1.6;stroke-dasharray:4 5;stroke-linecap:round;opacity:.85}
+.vn-map .cities circle{fill:#C99A2E;stroke:#FFFFFF;stroke-width:2}
+.vn-map .cities text{font-family:var(--f-ui);font-size:10.5px;font-weight:700;fill:#FFFFFF;text-anchor:middle}
+.map-legend{display:flex;flex-direction:column;gap:2px;margin-top:.1rem}
+.map-legend a{display:flex;align-items:center;gap:.45rem;padding:.28rem .1rem;font-size:.8rem;color:var(--fg);border-radius:6px}
+.map-legend a:hover{color:var(--gold)}
+.map-legend i{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#C99A2E;color:#fff;font-style:normal;font-size:.62rem;font-weight:700;flex:0 0 17px}
+.map-legend em{font-style:normal;color:var(--fg-3);font-size:.74rem;margin-left:auto}

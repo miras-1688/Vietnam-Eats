@@ -34,8 +34,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Newsreader:wght@400;500;600&display=swap">
-<link rel="preload" href="assets/data.js?v=20261243" as="script">
-<link rel="stylesheet" href="assets/app.css?v=20261243">
+<link rel="preload" href="assets/data.js?v=20261244" as="script">
+<link rel="stylesheet" href="assets/app.css?v=20261244">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"越南食单 · Vietnam Eats","alternateName":"Vietnam Eats","url":"https://miras-1688.github.io/Vietnam-Eats/","description":"115 道越南美食，北中南三区、7 条城市路线，可收藏打卡、写照片日记；纯静态站点，可离线查看。","inLanguage":["zh-CN","en","vi"],"isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT"}
 </script>
@@ -80,21 +80,36 @@
   <aside class="side side-left">
     <div class="panel map-panel">
       <h3>从北到南</h3>
-      <svg class="vn-map" viewBox="0 0 200 300" role="img" aria-label="越南地图：河内、顺化、岘港、会安、胡志明市">
-        <path class="sea" d="M150 40q10 14 4 30M170 96q8 12 3 26M158 178q8 12 3 26M128 240q8 10 3 22"/>
-        <path class="sea" d="M24 88q-8 12-2 24M22 168q-8 10-2 22"/>
-        <path class="land" d="M78 14C92 10 112 14 124 24C136 34 140 50 132 62C124 72 106 74 94 82C82 90 84 104 92 114C100 124 112 130 112 144C112 158 98 164 96 178C94 192 106 200 108 214C110 230 96 244 78 248C62 252 46 248 40 234C34 220 44 206 54 198C64 190 62 176 56 166C48 154 50 138 60 128C68 120 62 108 54 100C46 92 40 80 44 66C48 52 54 34 66 22Z"/>
-        <path class="inner" d="M72 40q22-14 42 0M62 104q10 10 8 24M62 170q10 14 2 28M58 214q14 14 34 6"/>
-        <ellipse class="land2" cx="36" cy="224" rx="7" ry="10"/>
-        <g class="city">
-          <circle cx="74" cy="46" r="4"/><text x="83" y="50">Hà Nội 河内</text>
-          <circle cx="88" cy="120" r="3.4"/><text x="98" y="116">Huế 顺化</text>
-          <circle cx="96" cy="138" r="3.4"/><text x="106" y="142">Đà Nẵng 岘港</text>
-          <circle cx="98" cy="157" r="3.4"/><text x="108" y="164">Hội An 会安</text>
-          <circle cx="72" cy="214" r="4"/><text x="82" y="218">Sài Gòn 胡志明</text>
+      <svg class="vn-map" viewBox="0 0 220 340" role="img" aria-label="越南地图：河内、顺化、岘港、会安、胡志明市">
+        <defs>
+          <linearGradient id="vnland" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#D6ECDD"/><stop offset="1" stop-color="#F2FAF4"/>
+          </linearGradient>
+        </defs>
+        <g class="sea">
+          <path d="M166 72q11 15 5 32M180 148q9 14 4 28M168 240q7 12 2 24"/>
+          <path d="M28 148q-8 12-3 24M34 226q-7 10-3 20"/>
+        </g>
+        <path class="land" d="M74 22C92 12 118 16 134 28C148 38 152 56 144 70C136 80 116 80 104 88C94 94 96 108 104 118C112 128 126 134 128 148C130 160 116 168 114 182C112 196 124 204 128 220C132 238 118 256 96 266C80 274 58 272 48 258C40 244 50 230 62 222C72 214 70 198 62 188C52 176 54 158 64 146C72 136 66 122 56 112C46 102 40 88 46 72C52 56 60 36 74 22Z"/>
+        <path class="inner" d="M84 46q24-14 44-2M72 94q14 8 16 22M68 160q10 12 4 26M66 204q16 14 36 4"/>
+        <ellipse class="island" cx="46" cy="250" rx="7" ry="11"/>
+        
+        <path class="route" d="M86 58C106 76 106 106 100 130C102 140 108 146 112 150C114 156 114 162 112 168C100 190 110 212 96 236"/>
+        <g class="cities">
+          <g><circle cx="86" cy="54" r="10"/><text x="86" y="58">1</text></g>
+          <g><circle cx="100" cy="132" r="9"/><text x="100" y="136">2</text></g>
+          <g><circle cx="112" cy="152" r="9"/><text x="112" y="156">3</text></g>
+          <g><circle cx="112" cy="170" r="9"/><text x="112" y="174">4</text></g>
+          <g><circle cx="96" cy="236" r="10"/><text x="96" y="240">5</text></g>
         </g>
       </svg>
-      <p class="map-note">北到南 5 城 · 115 道吃食</p>
+      <ol class="map-legend">
+        <li><a href="plan.html?city=hanoi#list"><i>1</i>河内<em>Hà Nội</em></a></li>
+        <li><a href="plan.html?city=hue#list"><i>2</i>顺化<em>Huế</em></a></li>
+        <li><a href="plan.html?city=danang#list"><i>3</i>岘港<em>Đà Nẵng</em></a></li>
+        <li><a href="plan.html?city=hoian#list"><i>4</i>会安<em>Hội An</em></a></li>
+        <li><a href="plan.html?city=saigon#list"><i>5</i>胡志明市<em>Sài Gòn</em></a></li>
+      </ol>
     </div>
   </aside>
   <main class="stage">
@@ -192,10 +207,10 @@
   <span id="fTarget"></span>
 </footer>
 
-<script src="assets/data.js?v=20261243"></script>
-<script src="assets/data-en.js?v=20261243"></script>
-<script src="assets/i18n.js?v=20261243"></script>
-<script src="assets/app.js?v=20261243"></script>
-<script src="assets/home.js?v=20261243"></script>
+<script src="assets/data.js?v=20261244"></script>
+<script src="assets/data-en.js?v=20261244"></script>
+<script src="assets/i18n.js?v=20261244"></script>
+<script src="assets/app.js?v=20261244"></script>
+<script src="assets/home.js?v=20261244"></script>
 </body>
 </html>
