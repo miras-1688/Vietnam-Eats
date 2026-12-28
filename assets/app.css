@@ -1111,9 +1111,15 @@ footer a{padding:.35rem .1rem}
 }
 :root[data-theme="light"] .card .photo{border-bottom:1px solid color-mix(in srgb, var(--gold) 45%, transparent)}
 
-/* 首页城市卡片：沿用 docs/route-*.svg 的城市天际线线稿卡 */
-.city-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.75rem;margin-top:1.3rem;width:100%;max-width:820px}
-.city-card{display:block;border-radius:16px;overflow:hidden;line-height:0;box-shadow:0 14px 28px -22px rgba(0,0,0,.5);transition:transform .2s ease,box-shadow .2s ease}
-.city-card img{display:block;width:100%;aspect-ratio:300/208;object-fit:cover}
-.city-card:hover{transform:translateY(-3px);box-shadow:0 18px 32px -20px rgba(0,0,0,.45)}
-@media (max-width:620px){.city-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}}
+/* 首页城市卡片：浅色版城市天际线线稿卡，白边托底 */
+.city-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,176px),1fr));gap:.65rem;margin-top:1.2rem;width:100%;max-width:600px}
+.city-card{display:block;padding:5px;background:#fff;border:1px solid var(--line);border-radius:15px;line-height:0;box-shadow:0 12px 24px -20px rgba(22,60,40,.45);transition:transform .2s ease,box-shadow .2s ease}
+.city-card img{display:block;width:100%;aspect-ratio:300/208;object-fit:cover;border-radius:10px}
+.city-card:hover{transform:translateY(-3px);box-shadow:0 16px 28px -18px rgba(22,60,40,.4)}
+@media (max-width:620px){.city-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}}
+/* 卡片照片白边：图片不贴边 */
+:root[data-theme="light"] .card .photo{padding:7px;background:#fff}
+:root[data-theme="light"] .card .photo img{border-radius:calc(var(--r) - 8px)}
+:root[data-theme="light"] .card .photo{border-bottom:0}
+/* 顶栏滚过内容时用实色，别透出字来 */
+:root[data-theme="light"] .topbar{background:color-mix(in srgb, var(--bg) 97%, transparent);border-bottom:1px solid var(--line)}

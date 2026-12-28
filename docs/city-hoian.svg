@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="208" viewBox="0 0 300 208" role="img" aria-labelledby="city">
+  <title id="city">Hội An · 会安古镇半日</title>
+  <defs>
+    <linearGradient id="glass" x2=".92" y2="1">
+      <stop stop-color="#F7FCF8"/><stop offset=".56" stop-color="#E6F4EA"/><stop offset="1" stop-color="#FFF5D9"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".68" y2="1">
+      <stop stop-color="#2E7D5B" stop-opacity=".45"/><stop offset=".5" stop-color="#2E7D5B" stop-opacity=".12"/><stop offset=".88" stop-color="#C99A2E" stop-opacity=".6"/><stop offset="1" stop-color="#C99A2E" stop-opacity=".3"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#f5cf7a" stop-opacity=".55"/><stop offset="1" stop-color="#e7b34d" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="window"><rect x="5" y="5" width="290" height="196" rx="23"/></clipPath>
+  </defs>
+  <rect x="5" y="8" width="290" height="196" rx="23" fill="#1a4a36" opacity=".07"/>
+  <g clip-path="url(#window)">
+    <rect width="300" height="208" fill="url(#glass)"/>
+    <path fill="#bfe6d2" opacity=".35" d="M0 0H300V21Q227 85 0 104Z"/>
+    <circle cx="221" cy="109" r="96" fill="url(#light)"/>
+    <circle cx="221" cy="109" r="20" fill="#F2C453"/>
+    <path d="M0 143Q48 108 82 130T167 131T221 123T300 117V202H0Z" fill="#D3EBDD" opacity=".65"/>
+    <g fill="none" stroke="#2A7A5A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+      <path opacity=".52" d="M18 109h40m-28-5h14m183 16h52m-28-5h18"/>
+      <path d="M173 82q5-1 8 3 2-5 7-6m-26 13q4-1 6 2 1-4 5-4" stroke-width="1.2"/>
+      <path fill="#FFFFFF" d="M52 147V124h14v-11q10-13 36-13h96q26 0 36 13v11h14v23Z"/>
+      <path fill="#F2FAF4" d="M70 112q8-20 36-20h88q28 0 36 20Zm-12 6h184"/>
+      <path d="M84 100h132M96 92h108M120 148v-15a10 10 0 0 1 20 0v15m20 0v-15a10 10 0 0 1 20 0v15m20 0v-15a10 10 0 0 1 20 0v15M52 147h196"/>
+      <path d="M122 84V74m56 10V74m-28-6V60"/>
+      <circle cx="122" cy="81" r="4.5" fill="#e5b84d" stroke="#2A7A5A"/><circle cx="150" cy="78" r="4.5" fill="#e5b84d" stroke="#2A7A5A"/><circle cx="178" cy="81" r="4.5" fill="#e5b84d" stroke="#2A7A5A"/>
+      <path d="M64 118v8m172-8v8M76 148v8m148-8v8M104 133h92M110 139h80" stroke-width="1.1"/>
+      <path d="M24 152h58m136 0h58" stroke-width="1.1"/>
+    </g>
+    <path d="M0 164H300V204H0Z" fill="#E1F1E7" opacity=".88"/>
+    <path d="M0 164H300" stroke="url(#edge)"/>
+    <text x="24" y="45" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="30" fill="#17392B">Hội An</text>
+    <text x="25" y="69" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="15" font-weight="600" fill="#3D6653">会安古镇半日</text>
+    <text x="150" y="188" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#234B3A">Cao lầu · Cơm gà · Bánh mì</text>
+    <circle cx="259" cy="40" r="16" fill="#e5b84d" fill-opacity=".2" stroke="#b9862b" stroke-opacity=".75"/>
+    <path d="M253 46l12-12m-11 0h11v11" stroke="#2A7A5A" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+</svg>

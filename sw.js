@@ -1,5 +1,5 @@
 /* Offline shell for the static checklist. Personal data stays in IndexedDB / the sync API. */
-const CACHE_NAME = "vietnam-eats-shell-v13";
+const CACHE_NAME = "vietnam-eats-shell-v14";
 const IMAGE_CACHE = "vietnam-eats-images-v1";
 const IMAGE_PREFIX = new URL("./images/", self.location.href).pathname;
 const SHELL = [
@@ -10,11 +10,11 @@ const SHELL = [
   "./manifest.webmanifest",
   "./assets/app.css",
   "./assets/food-lines.svg",
-  "./docs/route-hanoi.svg",
-  "./docs/route-hue.svg",
-  "./docs/route-hoian.svg",
-  "./docs/route-danang.svg",
-  "./docs/route-saigon.svg",
+  "./docs/city-hanoi.svg",
+  "./docs/city-hue.svg",
+  "./docs/city-hoian.svg",
+  "./docs/city-danang.svg",
+  "./docs/city-saigon.svg",
   "./assets/app.js",
   "./assets/data.js",
   "./assets/data-en.js",
@@ -26,7 +26,7 @@ const SHELL = [
   "./assets/apple-touch-icon.png",
   "./assets/icon-192.png",
   "./assets/icon-512.png"
-].map((path) => /\.(?:js|css)$/.test(path) ? path + "?v=20261234" : path);
+].map((path) => /\.(?:js|css)$/.test(path) ? path + "?v=20261235" : path);
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

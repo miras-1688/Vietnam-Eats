@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="208" viewBox="0 0 300 208" role="img" aria-labelledby="city">
+  <title id="city">Sài Gòn · 西贡一日</title>
+  <defs>
+    <linearGradient id="glass" x2=".92" y2="1">
+      <stop stop-color="#F7FCF8"/><stop offset=".56" stop-color="#E6F4EA"/><stop offset="1" stop-color="#FFF5D9"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".68" y2="1">
+      <stop stop-color="#2E7D5B" stop-opacity=".45"/><stop offset=".5" stop-color="#2E7D5B" stop-opacity=".12"/><stop offset=".88" stop-color="#C99A2E" stop-opacity=".6"/><stop offset="1" stop-color="#C99A2E" stop-opacity=".3"/>
+    </linearGradient>
+    <linearGradient id="shine">
+      <stop stop-color="white" stop-opacity="0"/><stop offset=".23" stop-color="white" stop-opacity=".76"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#f5cf7a" stop-opacity=".55"/><stop offset="1" stop-color="#e7b34d" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="window"><rect x="5" y="5" width="290" height="196" rx="23"/></clipPath>
+  </defs>
+  <rect x="5" y="8" width="290" height="196" rx="23" fill="#1a4a36" opacity=".07"/>
+  <g clip-path="url(#window)">
+    <rect width="300" height="208" fill="url(#glass)"/>
+    <path fill="#bfe6d2" opacity=".35" d="M0 0H300V21Q227 85 0 104Z"/>
+    <circle cx="214" cy="109" r="96" fill="url(#light)"/>
+    <circle cx="214" cy="109" r="20" fill="#F2C453"/>
+    <path d="M0 143Q48 108 82 130T167 131T221 123T300 117V202H0Z" fill="#D3EBDD" opacity=".65"/>
+    <g fill="none" stroke="#2A7A5A" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+      <path opacity=".52" d="M18 109h40m-28-5h14m183 16h52m-28-5h18"/>
+      <path d="M173 82q5-1 8 3 2-5 7-6m-26 13q4-1 6 2 1-4 5-4" stroke-width="1.2"/>
+      <path fill="#FFFFFF" d="M22 149v-19l34-16h79V98l18-12 18 12v16h70l37 16v19Z"/>
+      <path d="M25 129h97m62 0h92m-176-15-16 15m-1-15-21 15m4-15-25 15m157-15 16 15m1-15 21 15m-4-15 25 15M135 98h36m-36 18h36m-36-9v13l-15 9h66l-15-9v-13"/>
+      <circle cx="153" cy="107" r="7"/><path d="M153 102v5l4 2m-44 40v-16h80v16m-69 0v-12h11v12m10 0v-12h16v12m10 0v-12h11v12M32 149v-14h14v14m10 0v-14h14v14m10 0v-14h14v14m115 0v-14h14v14m10 0v-14h14v14m10 0v-14h11v14M14 149h272m-192 5h112"/>
+    </g>
+    <path d="M0 164H300V204H0Z" fill="#E1F1E7" opacity=".88"/>
+    <path d="M0 164H300" stroke="url(#edge)"/>
+    <text x="24" y="45" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="30" fill="#17392B">Sài Gòn</text>
+    <text x="25" y="69" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="15" font-weight="600" fill="#3D6653">西贡一日</text>
+    <text x="150" y="188" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#234B3A">Hủ tiếu   ·   Cơm tấm   ·   Bánh xèo</text>
+    <circle cx="259" cy="40" r="16" fill="#e5b84d" fill-opacity=".2" stroke="#b9862b" stroke-opacity=".75"/>
+    <path d="M253 46l12-12m-11 0h11v11" stroke="#2A7A5A" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <rect x="5" y="5" width="290" height="196" rx="23" fill="none" stroke="url(#edge)" stroke-width="1.4"/>
+  <path d="M26 6H274" stroke="url(#shine)" stroke-width="1.6"/>
+</svg>
