@@ -1132,3 +1132,7 @@ footer a{padding:.35rem .1rem}
   .city-cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(140px,158px);overflow-x:auto;padding-bottom:.25rem;scroll-snap-type:x mandatory}
   .city-card{scroll-snap-align:start}
 }
+
+/* 顶栏和筛选栏不再悬停，避免滚动时压住下面的内容 */
+.topbar{position:relative;top:auto}
+.toolbar{position:static;top:auto}
