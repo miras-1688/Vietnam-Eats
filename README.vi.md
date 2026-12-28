@@ -13,13 +13,19 @@ Sau lần mở online đầu tiên, có thể xem danh sách và lộ trình khi
 
 [简体中文](README.md) · [English](README.md#english) · **Tiếng Việt**
 
-![món](https://img.shields.io/badge/món%20ăn-115-D9A94A?style=flat-square)
-![vùng](https://img.shields.io/badge/vùng-Bắc·Trung·Nam-D9A94A?style=flat-square)
-![lộ trình](https://img.shields.io/badge/lộ%20trình-7-D9A94A?style=flat-square)
-![tĩnh](https://img.shields.io/badge/tĩnh-thuần-2B2B2B?style=flat-square)
-![license](https://img.shields.io/badge/license-MIT-3DA639?style=flat-square)
-
 </div>
+
+## Từ Bắc vào Nam
+
+Chọn một thành phố để xem từng món trên đường đi. Bạn có thể lưu cả lộ trình vào danh sách món muốn thử.
+
+<p align="center">
+  <a href="https://miras-1688.github.io/Vietnam-Eats/plan.html#route-0"><img src="docs/route-hanoi.svg" width="246" alt="Hà Nội, nửa ngày ở phố cổ"></a>
+  <a href="https://miras-1688.github.io/Vietnam-Eats/plan.html#route-2"><img src="docs/route-hue.svg" width="246" alt="Một ngày ăn vặt ở Huế"></a>
+  <a href="https://miras-1688.github.io/Vietnam-Eats/plan.html#route-4"><img src="docs/route-saigon.svg" width="246" alt="Một ngày ở Sài Gòn"></a>
+</p>
+
+[Khám phá cả 7 lộ trình](https://miras-1688.github.io/Vietnam-Eats/plan.html#routes)
 
 > [!NOTE]
 > Mở là dùng được, không cần đăng ký, không cần cài. Muốn đồng bộ lên cloud thì đặt một mật khẩu; không đặt cũng được, dữ liệu chỉ nằm trên thiết bị này.
@@ -28,11 +34,11 @@ Sau lần mở online đầu tiên, có thể xem danh sách và lộ trình khi
 
 ## Giao diện
 
-![trang chủ](docs/home.png)
+![trang chủ](docs/home-travel.png)
 
 | Danh sách món | Tải ảnh trên điện thoại |
 |---|---|
-| ![danh sách](docs/list.png) | ![tải ảnh](docs/upload.png) |
+| ![danh sách](docs/food-travel.png) | ![tải ảnh](docs/upload.png) |
 | 115 món, xem dạng thẻ hoặc theo khu vực, mở ra để xem chi tiết và đánh dấu | Chọn món → chụp ảnh → tự động xoay, thêm viền trắng, nén về 1600×1200 |
 
 ## Có gì bên trong
@@ -43,21 +49,29 @@ Sau lần mở online đầu tiên, có thể xem danh sách và lộ trình khi
 - **7 lộ trình**: phố cổ, Hồ Tây, một ngày ăn vặt Huế, Hội An – Đà Nẵng, một ngày Sài Gòn, khu sinh viên, danh sách "can đảm"
 - **Mẹo gọi món**: không rau, ít đường, phở bán hết là nghỉ
 - **Nhật ký ảnh**: ảnh được xử lý tự động, món có ảnh tự động tính là đã ăn
-- **Tiến độ**: vòng tròn + thanh tiến trình + thanh theo nhóm, cả ba chạy cùng nhau
+- **Nhật ký ăn uống**: lưu ngày ăn, chi phí và đánh giá của bạn
 
 ## Món đã ăn
 
-Vài món đã ăn, đây là thẻ thật trong ứng dụng: ảnh, tên, giá, cách ăn.
+Chọn một món để xem giá tham khảo và cách ăn.
 
-| <img src="docs/card-pho-bo.jpg" width="248"> | <img src="docs/card-bun-cha.jpg" width="248"> | <img src="docs/card-bun-bo-hue.jpg" width="248"> |
-|:--:|:--:|:--:|
-| <img src="docs/card-pho-ga.jpg" width="248"> | <img src="docs/card-mien-ga.jpg" width="248"> | <img src="docs/card-com-tam.jpg" width="248"> |
+<p align="center">
+  <a href="https://miras-1688.github.io/Vietnam-Eats/plan.html?focus=pho-bo"><img src="docs/showcase/pho-bo.jpg" width="238" alt="Phở bò"></a>
+  <a href="https://miras-1688.github.io/Vietnam-Eats/plan.html?focus=bun-bo-hue"><img src="docs/showcase/bun-bo-hue.jpg" width="238" alt="Bún bò Huế"></a>
+  <a href="https://miras-1688.github.io/Vietnam-Eats/plan.html?focus=com-tam"><img src="docs/showcase/com-tam.jpg" width="238" alt="Cơm tấm"></a>
+</p>
+
+<p align="center">
+  <a href="https://miras-1688.github.io/Vietnam-Eats/plan.html?focus=bun-cha"><img src="docs/showcase/bun-cha.jpg" width="238" alt="Bún chả"></a>
+  <a href="https://miras-1688.github.io/Vietnam-Eats/plan.html?focus=pho-ga"><img src="docs/showcase/pho-ga.jpg" width="238" alt="Phở gà"></a>
+  <a href="https://miras-1688.github.io/Vietnam-Eats/plan.html?focus=mien-ga"><img src="docs/showcase/mien-ga.jpg" width="238" alt="Miến gà"></a>
+</p>
 
 ## Cách dùng
 
 Mở [bản online](https://miras-1688.github.io/Vietnam-Eats/), trong Safari/Chrome chọn **Thêm vào màn hình chính**.
 
-1. **Đăng nhập đồng bộ** (thanh trên cùng) — nhập một mật khẩu, ảnh và các món đã ăn sẽ lưu lên cloud
+1. **Đồng bộ (tùy chọn)** — đặt mật khẩu nếu muốn dùng chung nhật ký trên nhiều thiết bị
 2. **Trang danh sách** — chạm vào món, xem cách ăn, bấm "đánh dấu"
 3. **Trang tải ảnh** — chạm món → `＋` → chụp ảnh
 4. Sau lần mở online đầu tiên, danh sách và lộ trình có thể xem offline; ảnh mới được giữ trên máy rồi **tự tải lên khi có mạng**

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="208" viewBox="0 0 300 208" role="img" aria-labelledby="city">
+  <title id="city">Hà Nội · 河内老城半日</title>
+  <defs>
+    <linearGradient id="glass" x2=".92" y2="1">
+      <stop stop-color="#132532"/><stop offset=".56" stop-color="#20505b"/><stop offset="1" stop-color="#58451f"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".68" y2="1">
+      <stop stop-color="#fff"/><stop offset=".42" stop-color="#c8e5ff" stop-opacity=".24"/><stop offset=".87" stop-color="#efc259" stop-opacity=".72"/><stop offset="1" stop-color="#fff" stop-opacity=".42"/>
+    </linearGradient>
+    <linearGradient id="shine">
+      <stop stop-color="white" stop-opacity="0"/><stop offset=".23" stop-color="white" stop-opacity=".76"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#ffda83" stop-opacity=".57"/><stop offset="1" stop-color="#efbf57" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="window"><rect x="5" y="5" width="290" height="196" rx="23"/></clipPath>
+  </defs>
+  <rect x="5" y="8" width="290" height="196" rx="23" fill="#020617" opacity=".2"/>
+  <g clip-path="url(#window)">
+    <rect width="300" height="208" fill="url(#glass)"/>
+    <path fill="#acdfff" opacity=".07" d="M0 0H300V21Q227 85 0 104Z"/>
+    <circle cx="221" cy="109" r="96" fill="url(#light)"/>
+    <circle cx="221" cy="109" r="20" fill="#ffdf91"/>
+    <path d="M0 143Q48 108 82 130T167 131T221 123T300 117V202H0Z" fill="#132532" opacity=".48"/>
+    <g fill="none" stroke="#ffdf96" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+      <path opacity=".52" d="M18 109h40m-28-5h14m183 16h52m-28-5h18"/>
+      <path d="M173 82q5-1 8 3 2-5 7-6m-26 13q4-1 6 2 1-4 5-4" stroke-width="1.2"/>
+      <path fill="#162f39" d="M87 142v-21h5v-16h7V94l-5-4q12 3 18-6h10q6 9 18 6l-5 4v11h7v16h5v21Z"/>
+      <path d="M117 77v7m-16 10h32m-25 10v-4a3 3 0 0 1 6 0v4m6 0v-4a3 3 0 0 1 6 0v4m-36 1h54m-55 4h56m-61 12h66m-67 4h68"/>
+      <path d="M98 121v-6a4 4 0 1 1 8 0v6m7 0v-6a4 4 0 1 1 8 0v6m7 0v-6a4 4 0 1 1 8 0v6M94 142v-9a5 5 0 0 1 10 0v9m8 0v-9a5 5 0 0 1 10 0v9m8 0v-9a5 5 0 0 1 10 0v9"/>
+      <path d="M50 145q13-7 24-4l6 1h74q22-3 35 3Zm-24 4h48m15 1h58m-45 5h30m72-14h36m-30 5h23m-15 5h10m19-13h23" stroke-width="1.1"/>
+    </g>
+    <path d="M0 164H300V204H0Z" fill="#0a1924" opacity=".56"/>
+    <path d="M0 164H300" stroke="url(#edge)"/>
+    <text x="24" y="45" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="30" fill="#fff9eb">Hà Nội</text>
+    <text x="25" y="69" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="15" font-weight="600" fill="#d8e6f2">河内老城半日</text>
+    <text x="150" y="188" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#fff4d5">Phở bò   ·   Bún chả   ·   Trà chanh</text>
+    <circle cx="259" cy="40" r="16" fill="#e5b84d" fill-opacity=".13" stroke="#f0cb6c" stroke-opacity=".68"/>
+    <path d="M253 46l12-12m-11 0h11v11" stroke="#ffdf96" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <rect x="5" y="5" width="290" height="196" rx="23" fill="none" stroke="url(#edge)" stroke-width="1.4"/>
+  <path d="M26 6H274" stroke="url(#shine)" stroke-width="1.6"/>
+</svg>
