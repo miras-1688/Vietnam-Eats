@@ -1,5 +1,5 @@
 /* Offline shell for the static checklist. Personal data stays in IndexedDB / the sync API. */
-const CACHE_NAME = "vietnam-eats-shell-v8";
+const CACHE_NAME = "vietnam-eats-shell-v10";
 const IMAGE_CACHE = "vietnam-eats-images-v1";
 const IMAGE_PREFIX = new URL("./images/", self.location.href).pathname;
 const SHELL = [
@@ -20,7 +20,7 @@ const SHELL = [
   "./assets/apple-touch-icon.png",
   "./assets/icon-192.png",
   "./assets/icon-512.png"
-].map((path) => /\.(?:js|css)$/.test(path) ? path + "?v=20261229" : path);
+].map((path) => /\.(?:js|css)$/.test(path) ? path + "?v=20261231" : path);
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

@@ -435,7 +435,7 @@ img{display:block;max-width:100%}
 .grid{
   display:grid;gap:.8rem;
   grid-template-columns:repeat(auto-fill,minmax(min(100%,252px),1fr));
-  align-items:stretch;
+  align-items:start;
 }
 
 .card{
@@ -1077,7 +1077,7 @@ footer a{padding:.35rem .1rem}
 
 /* ── 新功能样式：城市入口 / 日记字段 / 相册按日分组 ── */
 .city-links{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin-top:1rem}
-.city-links a{display:inline-flex;align-items:center;min-height:36px;padding:.35rem .8rem;font-size:.8rem;color:var(--fg-2);border:1px solid var(--line);border-radius:999px}
+.city-links a{display:inline-flex;align-items:center;min-height:36px;padding:.35rem .8rem;font-size:.8rem;color:var(--fg-2);border:1px solid var(--line-2);border-radius:999px;background:var(--panel)}
 .city-links a:hover{color:var(--gold);border-color:var(--gold)}
 .city-filter{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:.8rem 0;padding:.6rem .9rem;background:var(--panel);border-left:3px solid var(--jade);border-radius:8px;font-size:.88rem}
 #albumGrid{display:block}
