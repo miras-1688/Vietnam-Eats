@@ -1195,3 +1195,11 @@ footer a{padding:.35rem .1rem}
 .map-legend a:hover{color:var(--gold)}
 .map-legend i{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#C99A2E;color:#fff;font-style:normal;font-size:.62rem;font-weight:700;flex:0 0 17px}
 .map-legend em{font-style:normal;color:var(--fg-3);font-size:.74rem;margin-left:auto}
+
+/* 地图线条再细一点 */
+.vn-map .land{stroke-width:1.5}
+.vn-map .island{stroke-width:1.1}
+.vn-map .inner{stroke-width:.9;opacity:.3}
+.vn-map .sea{stroke-width:.9;opacity:.26}
+.vn-map .route{stroke-width:1.2}
+.vn-map .cities circle{stroke-width:1.4}
