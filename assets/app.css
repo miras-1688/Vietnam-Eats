@@ -1140,3 +1140,15 @@ footer a{padding:.35rem .1rem}
 /* 筛选栏和卡片之间留出间距，不再贴住/压住卡片顶部 */
 .topbar{position:relative;top:auto;z-index:auto}
 .toolbar{position:static;top:auto;z-index:auto;margin-bottom:.9rem}
+
+/* 照片统一白边 + 圆角 */
+.card .photo{padding:8px;background:#FFFFFF}
+.card .photo img{border-radius:10px}
+.album figure{padding:6px;background:#FFFFFF}
+.album figure img{border-radius:9px}
+.drawer .d-photo, .drawer .photo-main{padding:6px;background:#FFFFFF;border-radius:14px}
+.card .photo{overflow:hidden;padding:8px;background:#FFFFFF}
+.card .photo img{border-radius:12px !important}
+.album figure img{border-radius:10px !important}
+.drawer-img{padding:6px;background:#FFFFFF;border-radius:14px}
+.drawer-img img{border-radius:10px !important}
