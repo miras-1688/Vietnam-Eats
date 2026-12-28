@@ -1164,3 +1164,20 @@ footer a{padding:.35rem .1rem}
 .card .photo{padding:8px;background:#fff;border-radius:14px 14px 0 0}
 .album figure{padding:6px;background:#fff;border-radius:12px}
 .drawer-img{padding:6px;background:#fff;border-radius:14px}
+
+/* 首页左栏：白底越南地图线稿，与右侧面板同宽同白 */
+.layout-home > .side-left{display:none}
+@media (min-width:1300px){
+  .layout-home > .side-left{display:flex;grid-column:1;grid-row:1}
+  .layout-home > .stage{grid-column:2;grid-row:1}
+  .layout-home > .side:not(.side-left){grid-column:3;grid-row:1}
+}
+.map-panel{background:var(--bg-2);border-color:var(--line-2);width:100%}
+.vn-map{display:block;width:100%;height:auto;margin:.1rem 0 .5rem}
+.vn-map .land{fill:rgba(46,125,91,.10);stroke:#2E7D5B;stroke-width:2;stroke-linejoin:round}
+.vn-map .land2{fill:rgba(46,125,91,.12);stroke:#2E7D5B;stroke-width:1.6}
+.vn-map .inner{fill:none;stroke:#2E7D5B;stroke-width:1.2;stroke-linecap:round;opacity:.45}
+.vn-map .sea{fill:none;stroke:#2E7D5B;stroke-width:1.1;stroke-linecap:round;opacity:.35}
+.vn-map .city circle{fill:#C99A2E;stroke:#FFFFFF;stroke-width:1.6}
+.vn-map .city text{font-family:var(--f-ui);font-size:10.5px;fill:var(--fg-2)}
+.map-note{font-size:.74rem;color:var(--fg-3);margin-top:.2rem}
