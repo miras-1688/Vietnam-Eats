@@ -1203,3 +1203,17 @@ footer a{padding:.35rem .1rem}
 .vn-map .sea{stroke-width:.9;opacity:.26}
 .vn-map .route{stroke-width:1.2}
 .vn-map .cities circle{stroke-width:1.4}
+
+/* 手机/窄屏：左栏地图也显示，排在标题区之后，与右侧面板一致的白底 */
+.layout-home > .side-left{display:flex}
+.map-panel{max-width:none}
+@media (max-width:1299px){
+  .layout-home{display:flex;flex-direction:column}
+  .layout-home > .stage{order:1}
+  .layout-home > .side-left{order:2}
+  .layout-home > .side:not(.side-left){order:3}
+  .map-panel{max-width:360px;margin:0 auto;width:100%}
+  .vn-map{max-width:210px;margin:0 auto .4rem}
+  .map-legend{max-width:240px;margin:0 auto}
+  .map-panel h3,.map-note{text-align:center}
+}
