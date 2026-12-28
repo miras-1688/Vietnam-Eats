@@ -29,7 +29,7 @@
     banner.classList.toggle("hidden", !cityKey);
     if (!cityKey) return;
     banner.appendChild(el("span", null, I18N.tf("正在探索{0}", I18N.t(cities[cityKey].name))));
-    var clear = el("button", "travel-secondary", I18N.t("查看全部城市"));
+    var clear = el("button", "btn", I18N.t("查看全部城市"));
     clear.type = "button";
     clear.addEventListener("click", function () {
       cityKey = "";
@@ -84,8 +84,7 @@
     c.dataset.cat = it.cat || "mine";
     c.style.animationDelay = Math.min(idx, 14) * 28 + "ms";
 
-    var ph = el("div", "photo");
-    ph.appendChild(APP.dishArt(it.cat, it.id));
+    var ph = el("div", "photo hidden");
     ph.addEventListener("click", function (e) {
       e.stopPropagation();
       openDrawer(it.id);
@@ -105,9 +104,7 @@
     if (it.price && it.price !== "—") top.appendChild(el("span", "price", APP.priceOf(it)));
     body.appendChild(top);
 
-    var names = el("button", "card-names");
-    names.type = "button";
-    names.addEventListener("click", function (e) { e.stopPropagation(); openDrawer(it.id); });
+    var names = el("div", "card-names");
     names.appendChild(el("span", "vn", it.vn));
     names.appendChild(el("span", "zh", APP.nameOf(it)));
     body.appendChild(names);
@@ -236,8 +233,7 @@
     var ph = c.querySelector(".photo");
     if (!url) {
       c.classList.add("no-photo");
-      var old = ph.querySelector("img");
-      if (old) old.remove();
+      ph.classList.add("hidden");
       return;
     }
     c.classList.remove("no-photo");
@@ -1006,12 +1002,11 @@
       d.appendChild(el("h3", null, I18N.routeField(ri, "n")));
       d.appendChild(el("p", "rm", I18N.routeField(ri, "meta")));
       d.appendChild(el("p", "rd", I18N.routeField(ri, "d")));
-      var ids = el("ol", "route-stops");
+      var ids = el("div", "rids");
       (r.ids || []).forEach(function (id) {
         var it = APP.byId(id);
         if (!it) return;
-        var stop = el("li");
-        var b = el("button", null, it.vn + " · " + APP.nameOf(it) + (APP.isEaten(id) ? " ✓" : ""));
+        var b = el("button", null, it.vn + (APP.isEaten(id) ? " ✓" : ""));
         b.type = "button";
         b.addEventListener("click", function () {
           var c = cards[id];
@@ -1021,11 +1016,11 @@
           }
           setTimeout(function () { openDrawer(id); }, 420);
         });
-        stop.appendChild(b);
-        ids.appendChild(stop);
+        ids.appendChild(b);
       });
       d.appendChild(ids);
-      var add = el("button", "travel-secondary", I18N.t("加入整条路线"));
+      var add = el("button", "btn route-add", I18N.t("加入整条路线"));
+      add.style.marginTop = ".7rem";
       add.type = "button";
       add.addEventListener("click", function () {
         if (!state.wanted) state.wanted = {};
@@ -1109,13 +1104,6 @@
 
   /* ── 顶部工具 ── */
   function initTools() {
-    var details = document.querySelector(".filter-details");
-    if (details && window.matchMedia) {
-      var compact = window.matchMedia("(max-width:720px)");
-      function setDetails() { details.open = !compact.matches; }
-      setDetails();
-      if (compact.addEventListener) compact.addEventListener("change", setDetails);
-    }
     document.getElementById("regionSeg").addEventListener("click", function (e) {
       var b = e.target.closest("button");
       if (!b) return;

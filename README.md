@@ -47,7 +47,7 @@
 出发前按城市挑菜，点「想吃」存起来。到店后可以把越南语菜名给店家看。吃完在[美食日记](https://miras-1688.github.io/Vietnam-Eats/plan.html#album)里记下日期、花费和评分，也可以[用手机传照片](https://miras-1688.github.io/Vietnam-Eats/upload.html)。
 
 <p align="center">
-  <a href="https://miras-1688.github.io/Vietnam-Eats/"><img src="docs/home-travel.png" width="920" alt="越南食单首页，河粉实拍与城市入口"></a>
+  <a href="https://miras-1688.github.io/Vietnam-Eats/"><img src="docs/home-travel.png" width="920" alt="越南食单首页，进度、食单入口与今日推荐"></a>
 </p>
 
 <details>
