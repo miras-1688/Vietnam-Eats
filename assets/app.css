@@ -1123,3 +1123,12 @@ footer a{padding:.35rem .1rem}
 :root[data-theme="light"] .card .photo{border-bottom:0}
 /* 顶栏滚过内容时用实色，别透出字来 */
 :root[data-theme="light"] .topbar{background:color-mix(in srgb, var(--bg) 97%, transparent);border-bottom:1px solid var(--line)}
+
+/* 城市卡片：五个一行，缩小 */
+.city-cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:.55rem;max-width:760px}
+.city-card{padding:4px;border-radius:13px}
+.city-card img{border-radius:9px}
+@media (max-width:620px){
+  .city-cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(140px,158px);overflow-x:auto;padding-bottom:.25rem;scroll-snap-type:x mandatory}
+  .city-card{scroll-snap-align:start}
+}
