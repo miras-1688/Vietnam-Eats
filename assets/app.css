@@ -1136,3 +1136,7 @@ footer a{padding:.35rem .1rem}
 /* 顶栏和筛选栏不再悬停，避免滚动时压住下面的内容 */
 .topbar{position:relative;top:auto}
 .toolbar{position:static;top:auto}
+
+/* 筛选栏和卡片之间留出间距，不再贴住/压住卡片顶部 */
+.topbar{position:relative;top:auto;z-index:auto}
+.toolbar{position:static;top:auto;z-index:auto;margin-bottom:.9rem}
