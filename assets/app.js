@@ -858,8 +858,7 @@ window.APP = (function () {
     strip.innerHTML =
       '<span class="msg"></span>' +
       '<button type="button" class="act"></button>';
-    if (document.body.classList.contains("home")) bar.parentNode.insertBefore(strip, bar.nextSibling);
-    else bar.insertBefore(strip, document.getElementById("themeBtn") || null);
+    bar.insertBefore(strip, document.getElementById("themeBtn") || null);
 
     var msg = strip.querySelector(".msg");
     var act = strip.querySelector(".act");
@@ -950,25 +949,21 @@ window.APP = (function () {
     });
     document.body.appendChild(bar);
     var top = document.querySelector(".topbar");
-    var nav = null;
-    if (!document.body.classList.contains("home")) {
-      nav = document.createElement("nav");
-      nav.className = "travel-nav";
-      nav.setAttribute("aria-label", I18N.t("主导航"));
-      TABS.forEach(function (t) {
-        var a = document.createElement("a");
-        a.href = t.href; a.dataset.href = t.href; a.textContent = t.label;
-        nav.appendChild(a);
-      });
-      if (top) top.insertBefore(nav, top.querySelector(".spacer"));
-    }
+    var nav = document.createElement("nav");
+    nav.className = "travel-nav";
+    nav.setAttribute("aria-label", I18N.t("主导航"));
+    TABS.forEach(function (t) {
+      var a = document.createElement("a");
+      a.href = t.href; a.dataset.href = t.href; a.textContent = t.label;
+      nav.appendChild(a);
+    });
+    if (top) top.insertBefore(nav, top.querySelector(".spacer"));
     function updateNav() {
       var hash = location.hash || "#list";
       var current = path === "index.html" || !path ? "index.html" :
         path === "upload.html" || hash === "#album" ? "plan.html#album" :
         hash === "#routes" || hash.indexOf("#route-") === 0 ? "plan.html#routes" : "plan.html#list";
       [bar, nav].forEach(function (n) {
-        if (!n) return;
         Array.prototype.forEach.call(n.querySelectorAll("a"), function (a) {
           var on = a.dataset.href === current;
           a.classList.toggle("on", on);
