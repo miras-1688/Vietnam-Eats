@@ -1074,20 +1074,3 @@ footer a{padding:.35rem .1rem}
   footer a{display:inline-flex;align-items:center;min-height:44px}
   .logotype{min-width:44px;min-height:44px;justify-content:center}
 }
-
-/* ── 新功能样式：城市入口 / 日记字段 / 相册按日分组 ── */
-.city-links{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin-top:1rem}
-.city-links a{display:inline-flex;align-items:center;min-height:36px;padding:.35rem .8rem;font-size:.8rem;color:var(--fg-2);border:1px solid var(--line);border-radius:999px}
-.city-links a:hover{color:var(--gold);border-color:var(--gold)}
-.city-filter{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:.8rem 0;padding:.6rem .9rem;background:var(--panel);border-left:3px solid var(--jade);border-radius:8px;font-size:.88rem}
-#albumGrid{display:block}
-.album-day{margin:1.4rem 0}
-.album-day h3{font-size:.95rem;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:.4rem;color:var(--fg-2)}
-.album-day .album{margin-top:.7rem}
-.journal-summary{margin-top:1rem;padding:.6rem .85rem;border-left:3px solid var(--jade);color:var(--fg-2);background:var(--panel);border-radius:0 8px 8px 0;font-size:.85rem}
-.journal-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;border:1px solid var(--line);border-radius:12px;padding:.8rem;margin:1rem 0}
-.journal-fields legend{padding:0 .35rem;font-weight:600;font-size:.85rem}
-.journal-fields label{display:flex;flex-direction:column;gap:.25rem;font-size:.76rem;color:var(--fg-3)}
-.journal-fields input,.journal-fields select{min-width:0;width:100%;min-height:42px;padding:.45rem;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);font:inherit}
-.album figure .dish-art{display:grid;place-items:center;aspect-ratio:4/3;background:var(--panel-2);color:var(--fg-3)}
-.album figure .dish-art svg{width:60%;height:70%}

@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="越南食单 · Vietnam Eats">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="越南食单 · Vietnam Eats">
+<meta property="og:title" content="Vietnam Eats · 越南食单">
 <meta property="og:description" content="115 道越南美食 · 北中南三区 · 7 条城市路线 · 收藏、打卡与照片日记。越南旅行的下一顿，从这里开始。">
 <meta property="og:url" content="https://miras-1688.github.io/Vietnam-Eats/">
 <meta property="og:image" content="https://miras-1688.github.io/Vietnam-Eats/docs/og-cover.jpg">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="越南食单首页：115 道菜、7 条走法、相册与打卡进度">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="越南食单 · Vietnam Eats">
+<meta name="twitter:title" content="Vietnam Eats · 越南食单">
 <meta name="twitter:description" content="115 道越南美食 · 北中南三区 · 7 条城市路线 · 收藏、打卡与照片日记。">
 <meta name="twitter:image" content="https://miras-1688.github.io/Vietnam-Eats/docs/og-cover.jpg">
 <meta name="theme-color" content="#0B0E0C">
@@ -28,14 +28,15 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="越南食单">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Newsreader:wght@400;500;600&display=swap">
-<link rel="preload" href="assets/data.js?v=20261229" as="script">
-<link rel="stylesheet" href="assets/app.css?v=20261229">
+<link rel="preload" href="assets/data.js?v=20261228-travel" as="script">
+<link rel="stylesheet" href="assets/app.css?v=20261228-travel">
+<link rel="stylesheet" href="assets/travel.css?v=20261228-travel">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"越南食单 · Vietnam Eats","alternateName":"Vietnam Eats","url":"https://miras-1688.github.io/Vietnam-Eats/","description":"115 道越南美食，北中南三区、7 条城市路线，可收藏打卡、写照片日记；纯静态站点，可离线查看。","inLanguage":["zh-CN","en","vi"],"isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT"}
 </script>
@@ -60,7 +61,7 @@
       <ellipse cx="32" cy="40" rx="19" ry="5.5" stroke="currentColor" stroke-width="3.2"/>
       <path d="M13 40a19 19 0 0 0 38 0" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
     </svg>
-    <span class="lt">越南美食探索</span>
+    <span class="lt">越南食单</span>
   </a>
   <div class="spacer"></div>
   <div class="search">
@@ -76,93 +77,55 @@
   </button>
 </header>
 
-<div class="layout layout-home">
-  <main class="stage">
-    <div class="mark">
-      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <path d="M32 8C32.9 14.2 34.8 16.1 41 17C34.8 17.9 32.9 19.8 32 26C31.1 19.8 29.2 17.9 23 17C29.2 16.1 31.1 14.2 32 8Z" fill="currentColor"/>
-        <ellipse cx="32" cy="40" rx="19" ry="5.5" stroke="currentColor" stroke-width="3.2"/>
-        <path d="M13 40a19 19 0 0 0 38 0" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
-      </svg>
+<main class="travel-home">
+  <section class="travel-hero" aria-labelledby="travelTitle">
+    <div class="travel-hero-copy">
+      <p class="travel-kicker" id="heroCounts"></p>
+      <h1 id="travelTitle" data-travel-i18n>越南食单</h1>
+      <p class="travel-intro" data-travel-i18n>从街边的一碗粉开始，发现越南的城市与风味。</p>
+      <div class="travel-actions">
+        <a class="travel-primary" href="plan.html#list" data-travel-i18n>开始探索</a>
+        <a class="travel-secondary" href="plan.html#album" data-travel-i18n>我的日记</a>
+      </div>
     </div>
-    <h1 class="site-title">越南食单</h1>
-    <p class="tagline">四星期 · 把这条街吃穿</p>
-
-    <div class="stage-rule"></div>
-
-    <div class="entries">
-      <a class="entry" href="plan.html#list">
-        <span class="en">食单<em id="eCount">115</em></span>
-        <span class="ec">按街区筛，点开看怎么吃</span>
-      </a>
-      <a class="entry" href="plan.html#routes">
-        <span class="en">走法<em id="eRoutes">7</em></span>
-        <span class="ec">按街区串起路线，一次出门吃一串</span>
-      </a>
-      <a class="entry" href="plan.html#album">
-        <span class="en">相册</span>
-        <span class="ec">你拍的照片都在这儿</span>
-      </a>
-    </div>
-
-    <nav class="city-links" aria-label="按城市">
-      <a href="plan.html?city=hanoi">河内</a>
-      <a href="plan.html?city=hue">顺化</a>
-      <a href="plan.html?city=hoian">会安</a>
-      <a href="plan.html?city=danang">岘港</a>
-      <a href="plan.html?city=saigon">胡志明市</a>
-    </nav>
-
-    <nav class="subnav" aria-label="栏目">
-      <a href="plan.html#list">食单</a>
-      <a href="plan.html#routes">走法</a>
-      <a href="plan.html#album">相册</a>
-      <a href="plan.html#about">吃之前<span class="k">?</span></a>
-    </nav>
-
-    <section class="picks" aria-labelledby="picksTitle">
-      <h2 id="picksTitle">今天吃哪样</h2>
-      <div class="pick-row" id="picks"></div>
-    </section>
-  </main>
-
-  <aside class="side">
-    <div class="panel">
-      <h3>进度</h3>
-      <div class="ring-wrap">
-        <svg class="ring" viewBox="0 0 80 80" aria-hidden="true">
-          <circle class="tr" cx="40" cy="40" r="34"/>
-          <circle class="ba" id="ringBar" cx="40" cy="40" r="34"
-                  stroke-dasharray="213.63" stroke-dashoffset="213.63"/>
+    <figure class="travel-hero-art">
+      <div class="hero-photo-frame">
+        <img class="hero-photo" src="assets/pho-hero.jpg" alt="Phở bò">
+        <svg class="photo-leaders" viewBox="0 0 1000 750" preserveAspectRatio="none" aria-hidden="true">
+          <g class="leader-shadow"><path d="M135 115H225L365 255M865 615H770L570 425"/></g>
+          <g class="leader-line"><path d="M135 115H225L365 255M865 615H770L570 425"/>
+            <circle cx="365" cy="255" r="6"/><circle cx="570" cy="425" r="6"/></g>
         </svg>
-        <div class="ring-num">
-          <b id="doneNum">—</b>
-          <span>共 <span id="totalNum">115</span> 样</span>
-          <span id="daysNum" style="display:block;margin-top:.2rem"></span>
-        </div>
+        <span class="photo-label label-herbs" data-travel-i18n>葱与香草</span>
+        <span class="photo-label label-beef" data-travel-i18n>牛肉片</span>
       </div>
-      <div class="axis">
-        <div class="axis-track">
-          <i class="axis-fill" id="axisFill"></i>
-          <i class="axis-tick" style="left:25%"></i>
-          <i class="axis-tick" style="left:50%"></i>
-          <i class="axis-tick" style="left:75%"></i>
-          <b class="axis-dot" id="axisDot"></b>
-        </div>
-        <div class="axis-meta">
-          <span><b id="axisDone">—</b> 已吃</span>
-          <span id="axisTotal">共 — 样</span>
-        </div>
-      </div>
-      <div class="bars" id="bars"></div>
-    </div>
-
-    <div class="panel">
-      <h3>最近打卡</h3>
-      <ul class="recent" id="recent"></ul>
-    </div>
-  </aside>
-</div>
+      <figcaption><span>Phở bò</span><span data-travel-i18n>牛肉河粉</span></figcaption>
+    </figure>
+  </section>
+  <section class="travel-section" aria-labelledby="cityTitle">
+    <div class="travel-section-head"><div><h2 id="cityTitle" data-travel-i18n>按城市探索</h2>
+      <p data-travel-i18n>选一座城市，看看当地值得尝的味道。</p></div>
+      <a href="plan.html#list" data-travel-i18n>全部食单</a></div>
+    <div class="city-grid" id="cityGrid"></div>
+  </section>
+  <section class="travel-section" aria-labelledby="picksTitle">
+    <div class="travel-section-head"><div><h2 id="picksTitle" data-travel-i18n>今天吃什么</h2>
+      <p data-travel-i18n>从你的想吃清单和食单中挑选。</p></div>
+      <a href="plan.html#list" data-travel-i18n>浏览食单</a></div>
+    <div class="travel-picks" id="picks"></div>
+  </section>
+  <section class="travel-section travel-personal" aria-labelledby="progressTitle">
+    <div><h2 id="progressTitle" data-travel-i18n>我的旅行记录</h2>
+      <p id="homeProgressText"></p><div class="travel-progress"><span id="homeProgressFill"></span></div></div>
+    <a class="travel-secondary" href="plan.html#album" data-travel-i18n>查看日记</a>
+  </section>
+  <section class="travel-section">
+    <div class="travel-section-head"><div><h2 data-travel-i18n>美食路线</h2>
+      <p data-travel-i18n>跟着路线，一站一站品尝。</p></div>
+      <a href="plan.html#routes" data-travel-i18n>查看路线</a></div>
+    <div class="travel-route-links" id="homeRoutes"></div>
+  </section>
+</main>
 
 <footer>
   <span>越南美食探索计划</span>
@@ -172,10 +135,10 @@
   <span id="fTarget"></span>
 </footer>
 
-<script src="assets/data.js?v=20261229"></script>
-<script src="assets/data-en.js?v=20261229"></script>
-<script src="assets/i18n.js?v=20261229"></script>
-<script src="assets/app.js?v=20261229"></script>
-<script src="assets/home.js?v=20261229"></script>
+<script src="assets/data.js?v=20261228-travel"></script>
+<script src="assets/data-en.js?v=20261228-travel"></script>
+<script src="assets/i18n.js?v=20261228-travel"></script>
+<script src="assets/app.js?v=20261228-travel"></script>
+<script src="assets/home.js?v=20261228-travel"></script>
 </body>
 </html>

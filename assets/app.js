@@ -858,7 +858,7 @@ window.APP = (function () {
     strip.innerHTML =
       '<span class="msg"></span>' +
       '<button type="button" class="act"></button>';
-    bar.parentNode.insertBefore(strip, bar.nextSibling);
+    bar.insertBefore(strip, document.getElementById("themeBtn") || null);
 
     var msg = strip.querySelector(".msg");
     var act = strip.querySelector(".act");
@@ -927,10 +927,12 @@ window.APP = (function () {
     var TABS = [
       { href: "index.html", label: I18N.t("首页"),
         icon: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/>' },
-      { href: "plan.html", label: I18N.t("食单"),
+      { href: "plan.html#list", label: I18N.t("探索"),
         icon: '<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>' },
-      { href: "upload.html", label: I18N.t("传图"),
-        icon: '<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/>' }
+      { href: "plan.html#routes", label: I18N.t("路线"),
+        icon: '<circle cx="5" cy="18" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 18h8a4 4 0 0 0 0-8H9a3 3 0 0 1 0-6h8"/>' },
+      { href: "plan.html#album", label: I18N.t("日记"),
+        icon: '<path d="M5 4h13a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2V6a2 2 0 0 1 1-2zM8 4v16M11 9h5M11 13h5"/>' }
     ];
     var bar = document.createElement("nav");
     bar.className = "tabbar";
@@ -938,7 +940,7 @@ window.APP = (function () {
     TABS.forEach(function (t) {
       var a = document.createElement("a");
       a.href = t.href;
-      if (path === t.href) { a.className = "on"; a.setAttribute("aria-current", "page"); }
+      a.dataset.href = t.href;
       a.innerHTML =
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" ' +
         'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + t.icon + "</svg>" +
@@ -946,6 +948,31 @@ window.APP = (function () {
       bar.appendChild(a);
     });
     document.body.appendChild(bar);
+    var top = document.querySelector(".topbar");
+    var nav = document.createElement("nav");
+    nav.className = "travel-nav";
+    nav.setAttribute("aria-label", I18N.t("主导航"));
+    TABS.forEach(function (t) {
+      var a = document.createElement("a");
+      a.href = t.href; a.dataset.href = t.href; a.textContent = t.label;
+      nav.appendChild(a);
+    });
+    if (top) top.insertBefore(nav, top.querySelector(".spacer"));
+    function updateNav() {
+      var hash = location.hash || "#list";
+      var current = path === "index.html" || !path ? "index.html" :
+        path === "upload.html" || hash === "#album" ? "plan.html#album" :
+        hash === "#routes" || hash.indexOf("#route-") === 0 ? "plan.html#routes" : "plan.html#list";
+      [bar, nav].forEach(function (n) {
+        Array.prototype.forEach.call(n.querySelectorAll("a"), function (a) {
+          var on = a.dataset.href === current;
+          a.classList.toggle("on", on);
+          if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+        });
+      });
+    }
+    updateNav();
+    window.addEventListener("hashchange", updateNav);
   }
 
   /* 为没有照片的菜品绘制分类插画。 */
