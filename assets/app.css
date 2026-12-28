@@ -1152,3 +1152,15 @@ footer a{padding:.35rem .1rem}
 .album figure img{border-radius:10px !important}
 .drawer-img{padding:6px;background:#FFFFFF;border-radius:14px}
 .drawer-img img{border-radius:10px !important}
+
+/* 照片四角圆角：再加 clip-path，Safari/iOS 上也能裁出圆角 */
+.card .photo img,
+.album figure img,
+.drawer-img img{
+  border-radius:14px !important;
+  -webkit-clip-path:inset(0 round 14px);
+  clip-path:inset(0 round 14px);
+}
+.card .photo{padding:8px;background:#fff;border-radius:14px 14px 0 0}
+.album figure{padding:6px;background:#fff;border-radius:12px}
+.drawer-img{padding:6px;background:#fff;border-radius:14px}
