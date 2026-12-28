@@ -238,14 +238,7 @@ window.APP = (function () {
   function initTheme() {
     var saved = null;
     try { saved = localStorage.getItem("hn-theme"); } catch (e) {}
-    applyTheme(saved || (MEDIA.matches ? "dark" : "light"));
-    if (MEDIA.addEventListener) {
-      MEDIA.addEventListener("change", function (e) {
-        var s = null;
-        try { s = localStorage.getItem("hn-theme"); } catch (err) {}
-        if (!s) applyTheme(e.matches ? "dark" : "light");
-      });
-    }
+    applyTheme(saved || "light");
     var btn = document.getElementById("themeBtn");
     if (btn) btn.addEventListener("click", function () {
       var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
